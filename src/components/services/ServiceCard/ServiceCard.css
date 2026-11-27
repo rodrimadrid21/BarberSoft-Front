@@ -1,0 +1,14 @@
+.service-card__status--active {
+  color: var(--color-success);
+  background-color: var(--color-success-soft);
+}
+
+.service-card__status--inactive {
+  color: var(--color-danger-text);
+  background-color: var(--color-danger-soft);
+}
+
+.service-card__price {
+  color: var(--color-text);
+  font-weight: 600;
+}

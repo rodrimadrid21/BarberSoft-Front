@@ -1,0 +1,151 @@
+import { useState } from "react";
+import useServices from "../../../hooks/useServices";
+import DataState from "../../common/DataState/DataState";
+import Modal from "../../common/Modal/Modal";
+import ConfirmModal from "../../common/ConfirmModal/ConfirmModal";
+import ServiceList from "../ServiceList/ServiceList";
+import ServiceForm from "../ServiceForm/ServiceForm";
+
+// Vista de /services. Usa los estilos compartidos de index.css
+// (.page, .panel, .stat-card), por eso no tiene .css propio.
+const ServiceView = () => {
+  const { items: services, loading, error, addItem, editItem, removeItem } = useServices();
+
+  const [search, setSearch] = useState("");
+  const [formOpen, setFormOpen] = useState(false);
+  const [serviceToEdit, setServiceToEdit] = useState(null);
+  const [serviceToDelete, setServiceToDelete] = useState(null);
+
+  // Estados derivados: se calculan en cada render
+  const filteredServices = services.filter((service) =>
+    service.name.toLowerCase().includes(search.toLowerCase())
+  );
+  const activeCount = services.filter((service) => service.isActive).length;
+  const showCount = (count) => (loading || error ? "—" : count);
+
+  const openCreateForm = () => {
+    setServiceToEdit(null);
+    setFormOpen(true);
+  };
+
+  const openEditForm = (service) => {
+    setServiceToEdit(service);
+    setFormOpen(true);
+  };
+
+  const closeForm = () => {
+    setFormOpen(false);
+    setServiceToEdit(null);
+  };
+
+  const handleSave = async (values) => {
+    if (serviceToEdit) {
+      await editItem(serviceToEdit.id, values);
+    } else {
+      await addItem(values);
+    }
+
+    closeForm();
+  };
+
+  const handleDelete = async () => {
+    await removeItem(serviceToDelete.id);
+    setServiceToDelete(null);
+  };
+
+  return (
+    <main className="page">
+      <div className="page__content">
+        <header className="page-header d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+          <div>
+            <p className="page-header__label">Administración</p>
+            <h1 className="page-header__title">Servicios</h1>
+            <p className="page-header__description">
+              Gestioná los servicios disponibles, su duración y precio.
+            </p>
+          </div>
+
+          <button className="btn btn-primary px-4 py-2" type="button" onClick={openCreateForm}>
+            <i className="bi bi-plus-lg me-2" aria-hidden="true" />
+            Nuevo servicio
+          </button>
+        </header>
+
+        <div className="row g-3 mb-4">
+          <div className="col-6 col-lg-3">
+            <article className="stat-card">
+              <p className="stat-card__label">Servicios</p>
+              <h2 className="stat-card__value">{showCount(services.length)}</h2>
+            </article>
+          </div>
+          <div className="col-6 col-lg-3">
+            <article className="stat-card">
+              <p className="stat-card__label">Activos</p>
+              <h2 className="stat-card__value">{showCount(activeCount)}</h2>
+            </article>
+          </div>
+          <div className="col-6 col-lg-3">
+            <article className="stat-card">
+              <p className="stat-card__label">Inactivos</p>
+              <h2 className="stat-card__value">{showCount(services.length - activeCount)}</h2>
+            </article>
+          </div>
+        </div>
+
+        <section className="panel">
+          <div className="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4">
+            <div>
+              <p className="panel__label">Catálogo</p>
+              <h2 className="panel__title">Servicios disponibles</h2>
+            </div>
+
+            <input
+              className="form-control search-input"
+              type="search"
+              placeholder="Buscar servicio..."
+              aria-label="Buscar servicio"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+            />
+          </div>
+
+          <DataState
+            loading={loading}
+            error={error}
+            isEmpty={filteredServices.length === 0}
+            emptyMessage={
+              search
+                ? "Ningún servicio coincide con la búsqueda."
+                : "Todavía no hay servicios cargados."
+            }
+          >
+            <ServiceList services={filteredServices} onEdit={openEditForm} onDelete={setServiceToDelete} />
+          </DataState>
+        </section>
+      </div>
+
+      {formOpen && (
+        <Modal
+          label={serviceToEdit ? "Editar servicio" : "Nuevo servicio"}
+          title={serviceToEdit ? "Modificar servicio" : "Crear servicio"}
+          onClose={closeForm}
+        >
+          <ServiceForm service={serviceToEdit} onSubmit={handleSave} onCancel={closeForm} />
+        </Modal>
+      )}
+
+      {serviceToDelete && (
+        <ConfirmModal
+          title="Eliminar servicio"
+          onConfirm={handleDelete}
+          onCancel={() => setServiceToDelete(null)}
+        >
+          ¿Seguro que querés eliminar el servicio <strong>{serviceToDelete.name}</strong>? Si ya se
+          usó en turnos, conviene marcarlo como inactivo en lugar de eliminarlo.
+        </ConfirmModal>
+      )}
+    </main>
+  );
+};
+
+export default ServiceView;

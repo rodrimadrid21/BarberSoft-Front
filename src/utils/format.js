@@ -9,8 +9,16 @@ export const getInitials = (name) =>
     .join("")
     .toUpperCase();
 
-// 9000 → "$9.000"
-export const formatPrice = (price) => `$${Number(price).toLocaleString("es-AR")}`;
+// 9000 → "$9.000" | 5500.5 → "$5.500,50"
+export const formatPrice = (price) => {
+  const number = Number(price);
+  const decimals = Number.isInteger(number) ? 0 : 2;
+
+  return `$${number.toLocaleString("es-AR", {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: 2,
+  })}`;
+};
 
 // ISO string → "27/11/2026"
 export const formatDate = (isoString) =>

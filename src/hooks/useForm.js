@@ -1,10 +1,13 @@
 import { useState } from "react";
 
-// Estado de un formulario controlado + sus errores.
-// validate es una función de src/utils/validations.js
-const useForm = (initialValues, validate) => {
+// Formulario controlado: valores, errores, validación y envío.
+// - validate: función de src/utils/validations.js
+// - onSubmit: recibe los valores ya validados (puede ser async).
+//   Si falla, su mensaje se muestra como error general del formulario.
+const useForm = (initialValues, validate, onSubmit) => {
   const [values, setValues] = useState(initialValues);
   const [errors, setErrors] = useState({});
+  const [saving, setSaving] = useState(false);
 
   const handleChange = (event) => {
     const { name, value, type, checked } = event.target;
@@ -15,14 +18,27 @@ const useForm = (initialValues, validate) => {
     });
   };
 
-  // Devuelve true si no hay errores
-  const validateForm = () => {
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+
     const newErrors = validate(values);
     setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
+
+    if (Object.keys(newErrors).length > 0) {
+      return;
+    }
+
+    setSaving(true);
+
+    try {
+      await onSubmit(values);
+    } catch (error) {
+      setErrors({ general: error.message });
+      setSaving(false);
+    }
   };
 
-  return { values, errors, setErrors, handleChange, validateForm };
+  return { values, errors, saving, handleChange, handleSubmit };
 };
 
 export default useForm;

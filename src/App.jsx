@@ -2,9 +2,9 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import Login from "./components/login/Login";
 import Dashboard from "./components/dashboard/Dashboard/Dashboard";
 import MainLayout from "./components/layout/MainLayout/MainLayout";
-import Services from "./components/services/Service/Service";
+import ServiceView from "./components/services/ServiceView/ServiceView";
 import ClientView from "./components/clients/ClientView/ClientView";
-import User from "./components/users/User/User";
+import UserView from "./components/users/UserView/UserView";
 import ComingSoon from "./components/comingSoon/ComingSoon";
 
 const App = () => {
@@ -16,9 +16,9 @@ const App = () => {
 
       <Route element={<MainLayout />}>
         <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/services" element={<Services />} />
+        <Route path="/services" element={<ServiceView />} />
         <Route path="/clients" element={<ClientView />} />
-        <Route path="/users" element={<User />} />
+        <Route path="/users" element={<UserView />} />
         <Route path="/agenda" element={<ComingSoon />} />
         <Route path="/billing" element={<ComingSoon />} />
         <Route path="/reports" element={<ComingSoon />} />

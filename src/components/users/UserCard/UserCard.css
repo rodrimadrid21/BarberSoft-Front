@@ -1,0 +1,4 @@
+.user-card__role {
+  color: var(--color-primary);
+  background-color: var(--color-primary-soft);
+}
