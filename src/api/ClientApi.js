@@ -1,53 +1,24 @@
-const API_URL = "https://localhost:7284/api/client";
+import { apiRequest } from "./apiClient";
 
-export const getClient = async () => {
-  const response = await fetch(API_URL);
+const ENDPOINT = "/client";
 
-  if (!response.ok) {
-    throw new Error("Error getting client");
-  }
+export const getClients = () => apiRequest(ENDPOINT);
 
-  return await response.json();
-};
+export const getClientById = (id) => apiRequest(`${ENDPOINT}/${id}`);
 
-export const createClient = async (client) => {
-  const response = await fetch(API_URL, {
+export const createClient = (client) =>
+  apiRequest(ENDPOINT, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
     body: JSON.stringify(client),
   });
 
-  if (!response.ok) {
-    throw new Error("Error creating client");
-  }
-
-  return await response.json();
-};
-
-export const updateClient = async (id, client) => {
-  const response = await fetch(`${API_URL}/${id}`, {
+export const updateClient = (id, client) =>
+  apiRequest(`${ENDPOINT}/${id}`, {
     method: "PUT",
-    headers: {
-      "Content-Type": "application/json",
-    },
     body: JSON.stringify(client),
   });
 
-  if (!response.ok) {
-    throw new Error("Error updating client");
-  }
-
-  return await response.json();
-};
-
-export const deleteClient = async (id) => {
-  const response = await fetch(`${API_URL}/${id}`, {
+export const deleteClient = (id) =>
+  apiRequest(`${ENDPOINT}/${id}`, {
     method: "DELETE",
   });
-
-  if (!response.ok) {
-    throw new Error("Error deleting client");
-  }
-};

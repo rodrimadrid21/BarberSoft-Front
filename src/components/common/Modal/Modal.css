@@ -1,0 +1,34 @@
+/* Se personaliza el modal de Bootstrap cambiando sus variables */
+.app-modal {
+  --bs-modal-bg: var(--color-surface);
+  --bs-modal-color: var(--color-text);
+  --bs-modal-border-color: var(--color-border);
+  --bs-modal-border-radius: var(--radius-lg);
+  --bs-modal-inner-border-radius: var(--radius-lg);
+  --bs-modal-padding: 1.75rem;
+  --bs-modal-header-padding: 1.75rem 1.75rem 0;
+  --bs-modal-header-border-width: 0;
+
+  /* Fondo oscuro detrás del modal */
+  background-color: var(--color-overlay);
+  backdrop-filter: blur(6px);
+}
+
+.app-modal .modal-content {
+  box-shadow: var(--shadow-modal);
+}
+
+.app-modal__label {
+  margin-bottom: 6px;
+  color: var(--color-primary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.app-modal__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+}

@@ -1,0 +1,24 @@
+/* Mobile first: ocupa todo el ancho y en pantallas medianas tiene ancho fijo */
+.search-input {
+  position: relative;
+  width: 100%;
+}
+
+.search-input__icon {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  transform: translateY(-50%);
+  color: var(--color-placeholder);
+  pointer-events: none;
+}
+
+.search-input__field {
+  padding-left: 40px;
+}
+
+@media (min-width: 768px) {
+  .search-input {
+    width: 280px;
+  }
+}

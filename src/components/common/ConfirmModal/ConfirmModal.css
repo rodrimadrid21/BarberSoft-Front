@@ -1,0 +1,4 @@
+.confirm-modal__message {
+  color: var(--color-text);
+  font-size: 0.95rem;
+}

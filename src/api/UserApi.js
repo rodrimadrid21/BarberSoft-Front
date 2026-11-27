@@ -1,67 +1,24 @@
-const API_URL = "https://localhost:7284/api/user";
+import { apiRequest } from "./apiClient";
 
-export const getUsers = async () => {
-  const response = await fetch(API_URL);
+const ENDPOINT = "/user";
 
-  if (!response.ok) {
-    throw new Error("Error getting users");
-  }
+export const getUsers = () => apiRequest(ENDPOINT);
 
-  return await response.json();
-};
+export const getUserById = (id) => apiRequest(`${ENDPOINT}/${id}`);
 
-export const getUserById = async (id) => {
-  const response = await fetch(`${API_URL}/${id}`);
-
-  if (!response.ok) {
-    throw new Error("Error getting user");
-  }
-
-  return await response.json();
-};
-
-export const createUser = async (user) => {
-  const response = await fetch(API_URL, {
+export const createUser = (user) =>
+  apiRequest(ENDPOINT, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
     body: JSON.stringify(user),
   });
 
-  if (!response.ok) {
-      const errorData = await response.json();
-
-      throw new Error(errorData.message);
-    }
-
-    return await response.json();
-  };
-
-export const updateUser = async (id, user) => {
-  const response = await fetch(`${API_URL}/${id}`, {
+export const updateUser = (id, user) =>
+  apiRequest(`${ENDPOINT}/${id}`, {
     method: "PUT",
-    headers: {
-      "Content-Type": "application/json",
-    },
     body: JSON.stringify(user),
   });
 
-  if (!response.ok) {
-  const errorData = await response.json();
-
-  throw new Error(errorData.message);
-  }
-
-  return await response.json();
-};
-
-export const deleteUser = async (id) => {
-  const response = await fetch(`${API_URL}/${id}`, {
+export const deleteUser = (id) =>
+  apiRequest(`${ENDPOINT}/${id}`, {
     method: "DELETE",
   });
-
-  if (!response.ok) {
-    throw new Error("Error deleting user");
-  }
-};
