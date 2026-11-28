@@ -1,326 +1,195 @@
-/* =========================
-   SIDEBAR
-========================= */
+/* Mobile first: barra de navegación fija abajo, solo íconos.
+   Desde 851px: barra lateral a la izquierda con logo, textos y footer. */
 
 .sidebar {
   position: fixed;
-  inset: 0 auto 0 0;
-
+  inset: auto 0 0 0;
   z-index: 100;
-
-  width: 240px;
-  height: 100dvh;
-
+  height: 70px;
   display: flex;
-  flex-direction: column;
-
-  padding: 28px 18px 22px;
-
-  border-right: 1px solid var(--color-border);
-
-  background:
-    linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.015),
-      transparent 30%
-    ),
-    #111113;
+  padding: 10px 14px;
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-sidebar);
 }
 
-
-/* =========================
-   HEADER
-========================= */
-
-.sidebar-header {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-
-  gap: 12px;
-
-  padding: 10px 18px 26px;
-
-  border-bottom: 1px solid var(--color-border);
+.sidebar-header,
+.sidebar-footer {
+  display: none;
 }
-
-.sidebar-logo {
-  width: 54px;
-  height: 54px;
-
-  display: grid;
-  place-items: center;
-
-  border: 1px solid rgba(212, 168, 83, 0.55);
-  border-radius: 10px;
-
-  color: var(--color-primary);
-  background-color: rgba(212, 168, 83, 0.03);
-
-  font-family: "Playfair Display", serif;
-  font-size: 1.7rem;
-  font-weight: 700;
-
-  box-shadow:
-    0 0 20px rgba(212, 168, 83, 0.06);
-}
-
-.sidebar-header h2 {
-  margin: 0;
-
-  color: var(--color-text);
-
-  font-family: "DM Sans", sans-serif;
-  font-size: 1.05rem;
-  font-weight: 700;
-
-  letter-spacing: 0.02em;
-}
-
-.sidebar-header p {
-  margin: 3px 0 0;
-
-  color: var(--color-text-muted);
-
-  font-size: 0.7rem;
-}
-
-
-/* =========================
-   NAVEGACIÓN
-========================= */
 
 .sidebar-navigation {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
   gap: 5px;
-
-  padding-top: 20px;
 }
 
-.sidebar-link {
+/* ===== Links ===== */
+
+.sidebar-link,
+.sidebar-logout {
   position: relative;
-
-  min-height: 46px;
-
+  min-height: 48px;
   display: flex;
   align-items: center;
-
+  justify-content: center;
   gap: 14px;
-
-  padding: 0 16px;
-
+  padding: 5px;
   border: 1px solid transparent;
   border-radius: 8px;
-
-  color: #b6b6bd;
-
-  text-decoration: none;
-
+  color: var(--color-text-soft);
+  background-color: transparent;
   font-size: 0.84rem;
   font-weight: 500;
-
-  transition:
-    color var(--transition),
-    background-color var(--transition),
-    border-color var(--transition);
+  text-decoration: none;
+  transition: var(--transition);
 }
 
-.sidebar-link i {
+.sidebar-link i,
+.sidebar-logout i {
   width: 20px;
-
-  color: #9a9aa3;
-
+  color: var(--color-text-muted);
   font-size: 1rem;
   text-align: center;
+  transition: var(--transition);
+}
 
-  transition:
-    color var(--transition);
+/* En el celular solo se ven los íconos de las primeras 5 secciones */
+.sidebar-link span {
+  display: none;
+}
+
+.sidebar-link:nth-of-type(n + 6) {
+  display: none;
 }
 
 .sidebar-link:hover {
   color: var(--color-text);
-
-  background-color: rgba(255, 255, 255, 0.035);
+  background-color: var(--color-hover);
 }
 
 .sidebar-link:hover i {
   color: var(--color-text);
 }
 
-
-/* =========================
-   ACTIVO
-========================= */
-
 .sidebar-link.active {
-  border-color: rgba(212, 168, 83, 0.17);
-
+  border-color: var(--color-primary-soft);
   color: var(--color-primary);
-
-  background:
-    linear-gradient(
-      90deg,
-      rgba(212, 168, 83, 0.17),
-      rgba(212, 168, 83, 0.07)
-    );
-}
-
-.sidebar-link.active::before {
-  content: "";
-
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: -1px;
-
-  width: 3px;
-
-  border-radius: 0 3px 3px 0;
-
-  background-color: var(--color-primary);
+  background-color: var(--color-primary-soft);
 }
 
 .sidebar-link.active i {
   color: var(--color-primary);
 }
 
-
-/* =========================
-   FOOTER
-========================= */
-
-.sidebar-footer {
-  display: flex;
-  flex-direction: column;
-
-  gap: 5px;
-
-  padding-top: 18px;
-
-  border-top: 1px solid var(--color-border);
-}
-
-.sidebar-logout {
-  position: relative;
-
-  min-height: 46px;
-
-  display: flex;
-  align-items: center;
-
-  gap: 14px;
-
-  padding: 0 16px;
-
-  border: 1px solid transparent;
-  border-radius: 8px;
-
-  color: #b6b6bd;
-  background-color: transparent;
-
-  font-size: 0.84rem;
-  font-weight: 500;
-
-  text-align: left;
-
-  transition:
-    color var(--transition),
-    background-color var(--transition);
-}
-
-.sidebar-logout i {
-  width: 20px;
-
-  color: #9a9aa3;
-
-  font-size: 1rem;
-  text-align: center;
+/* Marca del link activo: abajo en el celular, a la izquierda en escritorio */
+.sidebar-link.active::before {
+  content: "";
+  position: absolute;
+  right: 10px;
+  bottom: -10px;
+  left: 10px;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background-color: var(--color-primary);
 }
 
 .sidebar-logout:hover {
-  color: #ef8d8d;
-
-  background-color: rgba(205, 83, 83, 0.08);
+  color: var(--color-danger-text);
+  background-color: var(--color-danger-soft);
 }
 
 .sidebar-logout:hover i {
-  color: #ef8d8d;
+  color: var(--color-danger-text);
 }
 
+/* ===== Escritorio ===== */
 
-/* =========================
-   RESPONSIVE
-========================= */
-
-@media (max-width: 850px) {
+@media (min-width: 851px) {
   .sidebar {
-    inset: auto 0 0 0;
-
-    width: 100%;
-    height: 70px;
-
-    flex-direction: row;
-
-    padding: 10px 14px;
-
-    border-top: 1px solid var(--color-border);
-    border-right: 0;
+    inset: 0 auto 0 0;
+    width: var(--sidebar-width);
+    height: 100dvh;
+    flex-direction: column;
+    padding: 28px 18px 22px;
+    border-top: 0;
+    border-right: 1px solid var(--color-border);
   }
 
-  .sidebar-header,
-  .sidebar-footer {
-    display: none;
+  .sidebar-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 18px 26px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .sidebar-logo {
+    width: 54px;
+    height: 54px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--color-primary);
+    border-radius: 10px;
+    color: var(--color-primary);
+    background-color: var(--color-primary-soft);
+    font-family: var(--font-display);
+    font-size: 1.7rem;
+    font-weight: 700;
+  }
+
+  .sidebar-header h2 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .sidebar-header p {
+    margin: 3px 0 0;
+    color: var(--color-text-muted);
+    font-size: 0.7rem;
   }
 
   .sidebar-navigation {
-    width: 100%;
-
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-
-    gap: 5px;
-
-    padding: 0;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding-top: 20px;
   }
 
-  .sidebar-link {
-    min-height: 48px;
-
-    justify-content: center;
-
-    gap: 5px;
-
-    padding: 5px;
-
-    font-size: 0.66rem;
-  }
-
-  .sidebar-link i {
-    width: auto;
-
-    font-size: 1rem;
+  .sidebar-link,
+  .sidebar-logout {
+    min-height: 46px;
+    justify-content: flex-start;
+    padding: 0 16px;
+    text-align: left;
   }
 
   .sidebar-link span {
-    display: none;
+    display: inline;
   }
 
   .sidebar-link:nth-of-type(n + 6) {
-    display: none;
+    display: flex;
   }
 
   .sidebar-link.active::before {
-    top: auto;
-    right: 10px;
-    bottom: -10px;
-    left: 10px;
+    top: 0;
+    right: auto;
+    bottom: 0;
+    left: -1px;
+    width: 3px;
+    height: auto;
+    border-radius: 0 3px 3px 0;
+  }
 
-    width: auto;
-    height: 2px;
-
-    border-radius: 2px 2px 0 0;
+  .sidebar-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding-top: 18px;
+    border-top: 1px solid var(--color-border);
   }
 }

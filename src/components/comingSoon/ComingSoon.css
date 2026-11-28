@@ -3,7 +3,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 40px;
+  padding: 40px 16px;
   color: var(--color-text);
   background-color: var(--color-background);
 }
@@ -23,7 +23,7 @@
 
 .coming-soon-content h1 {
   margin-bottom: 14px;
-  font-family: "Playfair Display", serif;
+  font-family: var(--font-display);
   font-size: 2.5rem;
 }
 
@@ -31,17 +31,4 @@
   display: block;
   margin-bottom: 28px;
   color: var(--color-text-muted);
-}
-
-.coming-soon-button {
-  padding: 12px 20px;
-  border: 0;
-  color: #151515;
-  background-color: var(--color-primary);
-  font-weight: 700;
-}
-
-.coming-soon-button:hover {
-  color: #151515;
-  filter: brightness(1.05);
 }

@@ -17,6 +17,7 @@
   --color-primary-soft: rgba(212, 168, 83, 0.1);
   --color-on-primary: #151515;
   --color-text: #f8f8f8;
+  --color-text-soft: #b6b6bd;
   --color-text-muted: #9d9da7;
   --color-placeholder: #72727b;
   --color-border: #303037;
@@ -27,6 +28,9 @@
   --color-success: #8bd5aa;
   --color-success-soft: rgba(64, 180, 110, 0.12);
   --color-overlay: rgba(0, 0, 0, 0.72);
+  --color-hover: rgba(255, 255, 255, 0.04);
+  --color-sidebar: #111113;
+  --color-hero: #050506;
 
   /* Tipografías */
   --font-body: "DM Sans", sans-serif;
@@ -37,6 +41,9 @@
   --radius-lg: 20px;
   --shadow-modal: 0 30px 80px rgba(0, 0, 0, 0.55);
   --transition: 0.2s ease;
+
+  /* Layout */
+  --sidebar-width: 240px;
 
   /* ===== Bootstrap personalizado con sus propias variables ===== */
   --bs-body-font-family: var(--font-body);
@@ -63,6 +70,13 @@ body {
 
   color: var(--color-text);
   background-color: var(--color-background);
+}
+
+/* Foco visible con teclado en links y botones propios (accesibilidad) */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 /* Botón principal dorado */
@@ -136,10 +150,11 @@ body {
    (Clientes, Servicios, Usuarios). Mobile first.
    ===================================================================== */
 
-/* Página: fondo, márgenes y ancho máximo */
+/* Página: fondo, márgenes y ancho máximo
+   (el espacio para la barra de abajo en el celular lo deja MainLayout) */
 .page {
   min-height: 100vh;
-  padding: 26px 16px 100px;
+  padding: 26px 16px;
   background:
     radial-gradient(circle at top right, var(--color-primary-soft), transparent 28%),
     var(--color-background);

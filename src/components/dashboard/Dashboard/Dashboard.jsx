@@ -56,9 +56,9 @@ const Dashboard = () => {
             <span> BarberSoft</span>
           </h1>
           <p className="dashboard-hero-description">
-            {isLoading || loadError ? (
-              "Cargando el resumen de la barbería..."
-            ) : (
+            {isLoading && "Cargando el resumen de la barbería..."}
+            {!isLoading && loadError && "No se pudo cargar el resumen de la barbería."}
+            {!isLoading && !loadError && (
               <>
                 Hoy tenés {todayAppointments.length} turnos,
                 <br />
@@ -66,7 +66,7 @@ const Dashboard = () => {
               </>
             )}
           </p>
-          <button className="btn dashboard-agenda-button" type="button" onClick={() => navigate("/agenda")}>
+          <button className="btn btn-primary" type="button" onClick={() => navigate("/agenda")}>
             Ver agenda completa
           </button>
         </div>

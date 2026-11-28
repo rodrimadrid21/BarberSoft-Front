@@ -149,9 +149,9 @@ const Login = () => {
             </div>
 
             {error && (
-              <div className="login-error">
-                <span className="login-error-icon">!</span>
-                <span>{error}</span>
+              <div className="alert alert-danger py-2 mb-0" role="alert">
+                <i className="bi bi-exclamation-circle me-2" aria-hidden="true" />
+                {error}
               </div>
             )}
 
@@ -171,7 +171,7 @@ const Login = () => {
             </div>
 
             <button
-              className="btn login-button"
+              className="btn btn-primary login-button"
               type="submit"
             >
               Ingresar

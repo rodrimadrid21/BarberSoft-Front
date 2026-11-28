@@ -1,208 +1,113 @@
-/* =========================
-   PAGE
-========================= */
+/* Mobile first: todo en una columna.
+   768px: hero con la imagen a la derecha y resumen en 4 columnas.
+   1100px: agenda a la izquierda y columna lateral a la derecha. */
 
 .dashboard-page {
   min-height: 100dvh;
-
-  display: grid;
-  grid-template-rows:
-    clamp(240px, 29vh, 280px)
-    clamp(82px, 10vh, 95px)
-    auto;
-
-  align-content: start;
-
+  display: flex;
+  flex-direction: column;
   gap: 12px;
-
-  padding: 16px 20px;
-
-  color: var(--color-text);
-  background-color: var(--color-background);
+  padding: 12px;
 }
 
-.dashboard-hero-image {
-  position: absolute;
-  top: 0;
-  right: 0;
-
-  width: 50%;
-  height: 100%;
-
-  object-fit: cover;
-  object-position: center;
-
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    rgba(0, 0, 0, 0.25) 12%,
-    rgba(0, 0, 0, 0.7) 28%,
-    black 45%,
-    black 100%
-  );
-
-  mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    rgba(0, 0, 0, 0.25) 12%,
-    rgba(0, 0, 0, 0.7) 28%,
-    black 45%,
-    black 100%
-  );
-}
-/* =========================
-   HERO
-========================= */
+/* ===== Hero ===== */
 
 .dashboard-hero {
   position: relative;
-
-  width: 100%;
-  min-height: 0;
-
+  min-height: 300px;
   display: flex;
-  align-items: center;
-
+  align-items: flex-end;
   overflow: hidden;
-
-  border: 0 solid var(--color-border);
   border-radius: 18px;
+  background-color: var(--color-hero);
+}
 
-  background-color: #050506;
+/* En el celular la imagen queda de fondo, apagada para que se lea el texto */
+.dashboard-hero-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.3;
 }
 
 .dashboard-hero-content {
   position: relative;
   z-index: 1;
-
   max-width: 480px;
-
-  padding: clamp(22px, 3vh, 32px) 42px;
-}
-
-.dashboard-date,
-.panel-label {
-  margin-bottom: 4px;
-
-  font-size: 0.7rem;
-  font-weight: 700;
-
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  padding: 24px;
 }
 
 .dashboard-hero h1 {
   margin-bottom: 12px;
-
-  font-family: "DM Sans", sans-serif;
-
-  font-size: clamp(2.5rem, 3.5vw, 3.8rem);
+  font-size: clamp(2.3rem, 3.5vw, 3.8rem);
   font-weight: 600;
-
   line-height: 0.98;
   letter-spacing: -0.05em;
 }
 
 .dashboard-hero h1 span {
   display: block;
-
   color: var(--color-primary);
 }
 
 .dashboard-hero-description {
   margin-bottom: 18px;
-
-  color: #b5b5bd;
-
+  color: var(--color-text-soft);
   font-size: 0.9rem;
   line-height: 1.5;
 }
 
-.dashboard-agenda-button {
-  padding: 10px 16px;
-
-  border: 0;
-
-  color: #151515;
-
-  background:
-    linear-gradient(
-      135deg,
-      var(--color-primary),
-      #efcf8c
-    );
-
-  font-size: 0.8rem;
-  font-weight: 700;
-}
-
-.dashboard-agenda-button:hover {
-  color: #151515;
-
-  filter: brightness(1.05);
-}
-
-
-
-
-/* =========================
-   RESUMEN
-========================= */
+/* ===== Resumen: el gap de 1px con fondo de borde dibuja las líneas divisorias ===== */
 
 .dashboard-summary {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  overflow: hidden;
   border: 1px solid var(--color-border);
   border-radius: 16px;
-
-  overflow: hidden;
-
-  background-color: var(--color-surface);
+  background-color: var(--color-border);
 }
 
-/* =========================
-   CONTENIDO INFERIOR
-========================= */
+/* ===== Paneles ===== */
 
-.dashboard-content {
-  height: clamp(300px, 38vh, 360px);
-
+.dashboard-content,
+.dashboard-side-column {
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(320px, 0.9fr);
-
   gap: 12px;
 }
 
 .dashboard-panel {
   min-width: 0;
-  min-height: 0;
-
   padding: 18px 22px;
-
   border: 1px solid var(--color-border);
   border-radius: 16px;
-
   background-color: var(--color-surface);
+}
+
+.panel-label {
+  margin-bottom: 4px;
+  color: var(--color-text-muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .panel-header h2 {
   margin: 0;
-
   font-size: 0.85rem;
   font-weight: 600;
-
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
 .agenda-link {
   padding: 0;
-
   border: 0;
-
   color: var(--color-primary);
-
   font-size: 0.72rem;
 }
 
@@ -210,142 +115,41 @@
   color: var(--color-primary-hover);
 }
 
-
-/* =========================
-   COLUMNA DERECHA
-========================= */
-
-.dashboard-side-column {
-  min-height: 330px;
-
-  display: grid;
-  grid-template-rows: repeat(2, minmax(0, 1fr));
-
-  gap: 12px;
-}
-
-
-/* Agenda de hoy: si hay muchos turnos, la lista scrollea dentro del panel */
-.agenda-panel {
-  display: flex;
-  flex-direction: column;
-}
-
+/* Si hay muchos turnos, la lista scrollea dentro del panel */
 .agenda-panel__list {
-  min-height: 0;
-  flex: 1;
+  max-height: 340px;
   overflow-y: auto;
 }
 
-/* =========================
-   PANTALLAS CON POCA ALTURA
-========================= */
-
-@media (max-height: 800px) and (min-width: 1101px) {
+@media (min-width: 768px) {
   .dashboard-page {
-    grid-template-rows:
-  clamp(220px, 28vh, 280px)
-  clamp(80px, 10vh, 95px)
-  auto;
-
-  align-content: start;
-
-    padding-top: 12px;
-    padding-bottom: 12px;
-  }
-
-  .dashboard-hero-content {
-    padding-top: 18px;
-    padding-bottom: 18px;
-  }
-
-  .dashboard-hero h1 {
-    font-size: 2.7rem;
-  }
-
-  .dashboard-hero-description {
-    margin-bottom: 12px;
-
-    font-size: 0.8rem;
-  }
-
-  .dashboard-agenda-button {
-    padding: 8px 14px;
-  }
-
-  .dashboard-panel {
-    padding: 14px 18px;
-  }
-
-}
-
-
-/* =========================
-   TABLET
-========================= */
-
-@media (max-width: 1100px) {
-  .dashboard-page {
-    min-height: 100vh;
-
-    display: block;
-  }
-
-  .dashboard-hero,
-  .dashboard-summary,
-  .dashboard-content {
-    margin-bottom: 12px;
+    padding: 16px 20px;
   }
 
   .dashboard-hero {
     min-height: 260px;
+    align-items: center;
   }
 
-  .dashboard-summary {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  /* En una columna el alto deja de ser fijo para que no se pisen los paneles */
-  .dashboard-content {
-    height: auto;
-    grid-template-columns: 1fr;
-  }
-
-  .dashboard-side-column {
-    grid-template-rows: auto;
-  }
-}
-
-
-/* =========================
-   MOBILE
-========================= */
-
-@media (max-width: 700px) {
-  .dashboard-page {
-    padding: 12px;
-  }
-
-  .dashboard-hero {
-    min-height: 390px;
-
-    align-items: flex-end;
+  /* La imagen ocupa la mitad derecha y se funde con el fondo */
+  .dashboard-hero-image {
+    left: auto;
+    width: 50%;
+    opacity: 1;
+    mask-image: linear-gradient(to right, transparent 0%, black 45%);
   }
 
   .dashboard-hero-content {
-    padding: 24px;
+    padding: 32px 42px;
   }
 
   .dashboard-summary {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(4, 1fr);
   }
+}
 
+@media (min-width: 1100px) {
   .dashboard-content {
-    display: block;
-  }
-
-  .agenda-panel,
-  .dashboard-side-column {
-    margin-bottom: 12px;
+    grid-template-columns: minmax(0, 1.6fr) minmax(320px, 0.9fr);
   }
 }
