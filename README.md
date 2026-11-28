@@ -1,16 +1,35 @@
-# React + Vite
+# BarberSoft (front)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+App web para gestionar una barbería: turnos, clientes, servicios y usuarios.
+Hecha con React + JavaScript, Vite, React Router y Bootstrap.
 
-Currently, two official plugins are available:
+## Cómo levantarlo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev     # servidor de desarrollo
+npm run build   # build de producción
+npm run lint    # revisa el código con ESLint
+```
 
-## React Compiler
+El back (ASP.NET) tiene que estar corriendo en `https://localhost:7284`.
+La URL se cambia en un solo lugar: `src/api/apiClient.js`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Estructura
 
-## Expanding the ESLint configuration
+```
+src/
+  api/         una función por operación contra el back (listar, obtener, crear, editar, borrar)
+  hooks/       custom hooks: useFetch, useForm, useCrud y uno por entidad (useClients, ...)
+  constants/   enums del back (roles y estados del turno) con sus etiquetas
+  utils/       helpers de fechas, formato y validaciones de formularios
+  components/  un componente por carpeta (.jsx + .css), agrupados por entidad
+    common/        Modal, ConfirmModal y DataState (cargando / error / vacío)
+    layout/        MainLayout y Sidebar
+    appointments/  agenda de turnos
+    clients/  services/  users/  dashboard/  login/
+  index.css    variables de colores y estilos compartidos (personalización de Bootstrap)
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Cada entidad sigue el mismo patrón: `XView` (la ruta) → `XList` → `XCard`, más `XForm`
+dentro de un `Modal` para alta y edición, y `ConfirmModal` para la baja.
