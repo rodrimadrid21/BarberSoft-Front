@@ -1,0 +1,26 @@
+/* Bloque de fecha y hora a la izquierda (reemplaza al avatar) */
+.appointment-card__time {
+  min-width: 74px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: 12px;
+  color: var(--color-on-primary);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+}
+
+.appointment-card__time strong {
+  font-size: 1.1rem;
+}
+
+.appointment-card__date {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.appointment-card__amount {
+  color: var(--color-text);
+  font-weight: 600;
+}

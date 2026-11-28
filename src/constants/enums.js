@@ -27,9 +27,9 @@ export const APPOINTMENT_STATUS_LABELS = {
   3: "Cancelado",
 };
 
-// Color del badge de Bootstrap para cada estado
+// Color del badge de Bootstrap para cada estado (clase text-bg-<color>)
 export const APPOINTMENT_STATUS_COLORS = {
-  0: "primary",
+  0: "info",
   1: "warning",
   2: "success",
   3: "secondary",

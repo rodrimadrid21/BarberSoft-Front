@@ -40,6 +40,7 @@
 
   /* ===== Bootstrap personalizado con sus propias variables ===== */
   --bs-body-font-family: var(--font-body);
+  --bs-secondary-color: var(--color-text-muted);
   --bs-primary: var(--color-primary);
   --bs-primary-rgb: 212, 168, 83;
   --bs-form-invalid-color: var(--color-danger-text);

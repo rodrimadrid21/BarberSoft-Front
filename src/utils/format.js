@@ -1,4 +1,4 @@
-// Helpers para mostrar datos. Todo el formateo de la app pasa por acá.
+// Helpers para mostrar datos (las fechas están en dates.js)
 
 // "Juan Pérez" → "JP"
 export const getInitials = (name) =>
@@ -19,14 +19,3 @@ export const formatPrice = (price) => {
     maximumFractionDigits: 2,
   })}`;
 };
-
-// ISO string → "27/11/2026"
-export const formatDate = (isoString) =>
-  new Date(isoString).toLocaleDateString("es-AR");
-
-// ISO string → "16:30"
-export const formatTime = (isoString) =>
-  new Date(isoString).toLocaleTimeString("es-AR", {
-    hour: "2-digit",
-    minute: "2-digit",
-  });

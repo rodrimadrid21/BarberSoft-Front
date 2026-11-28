@@ -73,16 +73,6 @@ const Sidebar = () => {
         </NavLink>
 
         <NavLink
-          to="/billing"
-          className={({ isActive }) =>
-            isActive ? "sidebar-link active" : "sidebar-link"
-          }
-        >
-          <i className="bi bi-credit-card"></i>
-          <span>Cobros</span>
-        </NavLink>
-
-        <NavLink
           to="/reports"
           className={({ isActive }) =>
             isActive ? "sidebar-link active" : "sidebar-link"

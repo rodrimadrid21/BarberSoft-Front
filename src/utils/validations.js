@@ -95,3 +95,24 @@ export const validateUser = (values, isEditing) => {
 
   return errors;
 };
+
+// En edición se permite dejar la fecha original aunque ya haya pasado
+export const validateAppointment = (values, isEditing) => {
+  const errors = {};
+
+  if (values.clientId === "") {
+    errors.clientId = "Elegí un cliente.";
+  }
+
+  if (values.serviceId === "") {
+    errors.serviceId = "Elegí un servicio.";
+  }
+
+  if (values.start === "") {
+    errors.start = "Elegí la fecha y la hora.";
+  } else if (!isEditing && new Date(values.start) < new Date()) {
+    errors.start = "El turno no puede ser en el pasado.";
+  }
+
+  return errors;
+};
