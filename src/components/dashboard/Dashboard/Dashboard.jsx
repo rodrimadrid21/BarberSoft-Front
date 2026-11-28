@@ -1,88 +1,54 @@
-import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Dashboard.css";
 import dashboardImage from "../../../assets/ImgBarberSoft1.png";
 
-import SummaryCard from "../SummaryCard/SummaryCard";
-import AppointmentCard from "../AppointmentCard/AppointmentCard";
+import useAppointments from "../../../hooks/useAppointments";
+import useClients from "../../../hooks/useClients";
+import useServices from "../../../hooks/useServices";
+import { APPOINTMENT_STATUS } from "../../../constants/enums";
+import { isToday, formatTime } from "../../../utils/dates";
 
-import { getClients } from "../../../api/ClientApi";
-import { getServices } from "../../../api/ServiceApi";
+import DataState from "../../common/DataState/DataState";
+import SummaryCard from "../SummaryCard/SummaryCard";
+import AgendaItem from "../AgendaItem/AgendaItem";
+import NextAppointment from "../NextAppointment/NextAppointment";
+import WeeklyBilling from "../WeeklyBilling/WeeklyBilling";
 
 const Dashboard = () => {
   const navigate = useNavigate();
 
-  const [clients, setClients] = useState([]);
-  const [services, setServices] = useState([]);
+  const { items: appointments, loading, error } = useAppointments();
+  const { items: clients, loading: loadingClients, error: errorClients } = useClients();
+  const { items: services, loading: loadingServices, error: errorServices } = useServices();
 
-  // CARGAR DATOS
-  const loadDashboardData = async () => {
-    try {
-      const clientsData = await getClients();
-      const servicesData = await getServices();
+  const isLoading = loading || loadingClients || loadingServices;
+  const loadError = error || errorClients || errorServices;
 
-      setClients(clientsData);
-      setServices(servicesData);
-    } catch (error) {
-      console.error("Error al cargar el dashboard:", error);
-    }
-  };
+  const getClientName = (id) => clients.find((client) => client.id === id)?.name || "Cliente eliminado";
+  const getServiceName = (id) => services.find((service) => service.id === id)?.name || "Servicio eliminado";
 
-  useEffect(() => {
-    loadDashboardData();
-  }, []);
+  // Datos calculados (estado derivado)
+  const activeServices = services.filter((service) => service.isActive).length;
 
-  // DATOS CALCULADOS
-  const servicesActive = services.filter((service) => service.isActive).length;
-  const servicesInactive = services.filter((service) => !service.isActive).length;
+  const todayAppointments = appointments
+    .filter((item) => isToday(item.start) && item.status !== APPOINTMENT_STATUS.CANCELLED)
+    .sort((a, b) => new Date(a.start) - new Date(b.start));
 
-  // DATOS TEMPORALES (Appointment)
-  const nextAppointments = [
-    {
-      id: 1,
-      hour: "16:30",
-      client: "Juan Pérez",
-      service: "Corte clásico",
-      state: "Confirmado",
-    },
-    {
-      id: 2,
-      hour: "17:15",
-      client: "Martín López",
-      service: "Corte y barba",
-      state: "Pendiente",
-    },
-    {
-      id: 3,
-      hour: "18:00",
-      client: "Lucas Gómez",
-      service: "Barba",
-      state: "Confirmado",
-    },
-    {
-      id: 4,
-      hour: "19:00",
-      client: "Tomás Díaz",
-      service: "Degradado",
-      state: "Pendiente",
-    },
-  ];
+  const completedToday = todayAppointments.filter(
+    (item) => item.status === APPOINTMENT_STATUS.COMPLETED
+  ).length;
 
-  // DATOS TEMPORALES (Transaction)
-  const weeklyBilling = [
-    { day: "LUN", value: 42 },
-    { day: "MAR", value: 68 },
-    { day: "MIÉR", value: 48 },
-    { day: "JUE", value: 56 },
-    { day: "VIE", value: 61 },
-    { day: "SÁB", value: 82 },
-  ];
+  // El primer turno agendado a partir de ahora
+  const nextAppointment = appointments
+    .filter((item) => item.status === APPOINTMENT_STATUS.SCHEDULED && new Date(item.start) > new Date())
+    .sort((a, b) => new Date(a.start) - new Date(b.start))[0];
+
+  const showValue = (value) => (isLoading || loadError ? "—" : value);
 
   return (
     <main className="dashboard-page">
-
       <section className="dashboard-hero">
-        <img className="dashboard-hero-image" src={dashboardImage} alt=""/>
+        <img className="dashboard-hero-image" src={dashboardImage} alt="" />
 
         <div className="dashboard-hero-content">
           <h1>
@@ -90,30 +56,32 @@ const Dashboard = () => {
             <span> BarberSoft</span>
           </h1>
           <p className="dashboard-hero-description">
-            Actualmente tenés {clients.length} clientes registrados
-            <br />
-            y {servicesActive} servicios activos.
+            {isLoading || loadError ? (
+              "Cargando el resumen de la barbería..."
+            ) : (
+              <>
+                Hoy tenés {todayAppointments.length} turnos,
+                <br />
+                {clients.length} clientes registrados y {activeServices} servicios activos.
+              </>
+            )}
           </p>
           <button className="btn dashboard-agenda-button" type="button" onClick={() => navigate("/agenda")}>
             Ver agenda completa
           </button>
         </div>
-
-        <button className="btn dashboard-profile" type="button">
-          BS
-        </button>
       </section>
 
       <section className="dashboard-summary">
-        <SummaryCard title="Clientes" value={clients.length} detail="Registrados"/>
-        <SummaryCard title="Servicios" value={services.length} detail="Disponibles"/>
-        <SummaryCard title="Servicios" value={servicesActive} detail="Activos"/>
-        <SummaryCard title="Servicios" value={servicesInactive} detail="Inactivos"/>
+        <SummaryCard title="Turnos de hoy" value={showValue(todayAppointments.length)} detail="Sin contar cancelados" />
+        <SummaryCard title="Completados hoy" value={showValue(completedToday)} detail="Ya atendidos" />
+        <SummaryCard title="Clientes" value={showValue(clients.length)} detail="Registrados" />
+        <SummaryCard title="Servicios" value={showValue(activeServices)} detail="Activos" />
       </section>
 
       <section className="dashboard-content">
         <article className="dashboard-panel agenda-panel">
-          <div className="d-flex justify-content-between align-items-center mb-3 panel-header">
+          <div className="d-flex justify-content-between align-items-center mb-2 panel-header">
             <h2>Agenda de hoy</h2>
 
             <button className="btn agenda-link" type="button" onClick={() => navigate("/agenda")}>
@@ -121,91 +89,34 @@ const Dashboard = () => {
             </button>
           </div>
 
-          <div>
-            {nextAppointments.map((appointment) => (
-              <AppointmentCard
-                key={appointment.id}
-                hour={appointment.hour}
-                client={appointment.client}
-                service={appointment.service}
-                state={appointment.state}
-              />
-            ))}
+          <div className="agenda-panel__list">
+            <DataState
+              loading={isLoading}
+              error={loadError}
+              isEmpty={todayAppointments.length === 0}
+              emptyMessage="No hay turnos para hoy."
+            >
+              {todayAppointments.map((appointment) => (
+                <AgendaItem
+                  key={appointment.id}
+                  time={formatTime(appointment.start)}
+                  clientName={getClientName(appointment.clientId)}
+                  serviceName={getServiceName(appointment.serviceId)}
+                  status={appointment.status}
+                />
+              ))}
+            </DataState>
           </div>
         </article>
 
         <div className="dashboard-side-column">
-          <article className="dashboard-panel next-appointment">
-            <p className="panel-label">Próximo turno</p>
+          <NextAppointment
+            appointment={nextAppointment}
+            clientName={nextAppointment && getClientName(nextAppointment.clientId)}
+            serviceName={nextAppointment && getServiceName(nextAppointment.serviceId)}
+          />
 
-            <div className="next-appointment-content">
-              <div>
-                <p className="next-time">16:30</p>
-                <h2>Juan Pérez</h2>
-                <span className="appointment-status confirmed">
-                  Confirmado
-                </span>
-              </div>
-
-              <div className="next-details">
-                <div>
-                  <span>Duración</span>
-                  <strong>45 min</strong>
-                </div>
-                <div>
-                  <span>Servicio</span>
-                  <strong>Corte clásico</strong>
-                </div>
-                <div>
-                  <span>Barbero</span>
-                  <strong>Rodrigo</strong>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article className="dashboard-panel billing-panel">
-            <div className="d-flex justify-content-between align-items-start">
-              <div>
-                <p className="panel-label">Facturación de la semana</p>
-                <h2>$432.000</h2>
-              </div>
-
-              <div className="billing-growth">
-                ▲ 12%
-                <small>vs semana anterior</small>
-              </div>
-            </div>
-
-            <div className="billing-chart">
-              <div className="billing-scale">
-                <span>$90k</span>
-                <span>$60k</span>
-                <span>$30k</span>
-              </div>
-
-            <div className="billing-bars">
-              {weeklyBilling.map((day) => (
-                <div
-                  className="billing-column"
-                  key={day.day}
-                >
-                  <div className="billing-bar-container">
-                    <div
-                      className={
-                        day.day === "SÁB" ? "billing-bar active" : "billing-bar"
-                      }
-                      style={{
-                        height: `${day.value}%`,
-                      }}
-                    />
-                  </div>
-
-                  <span>{day.day}</span>
-                </div>
-              ))}
-            </div></div>
-          </article>
+          <WeeklyBilling appointments={appointments} />
         </div>
       </section>
     </main>

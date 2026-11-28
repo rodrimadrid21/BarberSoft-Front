@@ -1,0 +1,58 @@
+/* Mobile first: una columna; en pantallas medianas, hora a la izquierda y detalle a la derecha */
+.next-appointment__content {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.next-appointment__time {
+  margin-bottom: 6px;
+  color: var(--color-primary);
+  font-size: 1.7rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.next-appointment__client {
+  margin-bottom: 8px;
+  font-size: 1rem;
+}
+
+.next-appointment__details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.next-appointment__details div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.68rem;
+}
+
+.next-appointment__details span {
+  color: var(--color-text-muted);
+}
+
+.next-appointment__details strong {
+  font-weight: 500;
+  text-align: right;
+}
+
+.next-appointment__empty {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}
+
+@media (min-width: 701px) {
+  .next-appointment__content {
+    grid-template-columns: minmax(120px, 0.8fr) minmax(160px, 1.2fr);
+  }
+
+  .next-appointment__details {
+    padding-left: 18px;
+    border-left: 1px solid var(--color-border);
+  }
+}

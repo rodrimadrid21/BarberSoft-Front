@@ -1,0 +1,45 @@
+.agenda-item {
+  display: grid;
+  grid-template-columns: 55px 1fr;
+  align-items: center;
+  gap: 6px 14px;
+  padding: clamp(8px, 1.2vh, 11px) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.agenda-item:last-child {
+  border-bottom: 0;
+}
+
+.agenda-item__time {
+  color: var(--color-primary);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.agenda-item__info h3 {
+  margin-bottom: 2px;
+  font-size: 0.85rem;
+}
+
+.agenda-item__info p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.72rem;
+}
+
+/* En el celular el badge baja debajo del nombre */
+.agenda-item .badge {
+  grid-column: 2;
+  width: fit-content;
+}
+
+@media (min-width: 701px) {
+  .agenda-item {
+    grid-template-columns: 62px minmax(0, 1fr) auto;
+  }
+
+  .agenda-item .badge {
+    grid-column: auto;
+  }
+}

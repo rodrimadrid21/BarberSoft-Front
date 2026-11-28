@@ -1,0 +1,55 @@
+.weekly-billing {
+  display: flex;
+  flex-direction: column;
+}
+
+.weekly-billing__total {
+  margin-bottom: 0;
+  color: var(--color-primary);
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.weekly-billing__bars {
+  flex: 1;
+  min-height: 90px;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  margin-top: 10px;
+}
+
+.weekly-billing__column {
+  height: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 5px;
+}
+
+.weekly-billing__column span {
+  color: var(--color-text-muted);
+  font-size: 0.58rem;
+}
+
+.weekly-billing__bar-container {
+  width: 100%;
+  height: 72px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+/* Barra apagada; la de hoy se resalta en dorado */
+.weekly-billing__bar {
+  width: clamp(12px, 2vw, 24px);
+  min-height: 2px;
+  border-radius: 3px 3px 0 0;
+  background-color: var(--color-border-hover);
+}
+
+.weekly-billing__bar--today {
+  background: linear-gradient(180deg, var(--color-primary-light), var(--color-primary));
+}
