@@ -96,8 +96,8 @@ export const validateUser = (values, isEditing) => {
   return errors;
 };
 
-// En edición se permite dejar la fecha original aunque ya haya pasado
-export const validateAppointment = (values, isEditing) => {
+// needsBarber: true cuando agenda un Admin o SysAdmin (tienen que elegir el barbero)
+export const validateAppointment = (values, needsBarber) => {
   const errors = {};
 
   if (values.clientId === "") {
@@ -108,9 +108,14 @@ export const validateAppointment = (values, isEditing) => {
     errors.serviceId = "Elegí un servicio.";
   }
 
+  if (needsBarber && values.userId === "") {
+    errors.userId = "Elegí un barbero.";
+  }
+
+  // El back no acepta fechas pasadas, ni al crear ni al reprogramar
   if (values.start === "") {
     errors.start = "Elegí la fecha y la hora.";
-  } else if (!isEditing && new Date(values.start) < new Date()) {
+  } else if (new Date(values.start) < new Date()) {
     errors.start = "El turno no puede ser en el pasado.";
   }
 

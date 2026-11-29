@@ -38,12 +38,12 @@ export const formatTime = (dateTime) =>
 export const isSameDay = (dateA, dateB) =>
   new Date(dateA).toDateString() === new Date(dateB).toDateString();
 
-// Días de lunes a sábado de la semana actual (la barbería no abre domingo)
+// Días de lunes a domingo de la semana actual
 export const getCurrentWeekDays = () => {
   const monday = new Date();
   monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
 
-  return [0, 1, 2, 3, 4, 5].map((offset) => {
+  return [0, 1, 2, 3, 4, 5, 6].map((offset) => {
     const day = new Date(monday);
     day.setDate(monday.getDate() + offset);
     return day;

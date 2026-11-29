@@ -26,7 +26,8 @@ const useCrud = ({ getAll, create, update, remove }) => {
     setItems(items.filter((current) => current.id !== id));
   };
 
-  return { items, loading, error, addItem, editItem, removeItem };
+  // setItems se expone para operaciones propias de una entidad (ej. cambiar el estado de un turno)
+  return { items, setItems, loading, error, addItem, editItem, removeItem };
 };
 
 export default useCrud;

@@ -7,21 +7,31 @@ import { formatDate, formatTime } from "../../../utils/dates";
 import { formatPrice } from "../../../utils/format";
 import "./AppointmentCard.css";
 
-// Los botones dependen del estado:
-// Agendado → Iniciar / Cancelar / Editar · En curso → Completar / Cancelar
+// Los botones siguen las reglas del back:
+// - "En curso" es automático (no hay botón Iniciar).
+// - Completar (= cobrar): en curso, o agendado cuyo horario ya empezó.
+// - Editar: agendado. Cancelar: agendado o en curso.
+// - Eliminar: solo Admin/SysAdmin (canDelete), y si está cancelado o todavía no empezó.
 const AppointmentCard = ({
   appointment,
   clientName,
   serviceName,
-  onChangeStatus,
+  barberName,
+  canDelete,
+  onComplete,
   onCancel,
   onEdit,
   onDelete,
 }) => {
   const { start, end, totalAmount, status } = appointment;
 
+  const hasStarted = new Date(start) <= new Date();
   const isScheduled = status === APPOINTMENT_STATUS.SCHEDULED;
   const isInProgress = status === APPOINTMENT_STATUS.IN_PROGRESS;
+  const isCancelled = status === APPOINTMENT_STATUS.CANCELLED;
+
+  const showComplete = isInProgress || (isScheduled && hasStarted);
+  const showDelete = canDelete && (isCancelled || (isScheduled && !hasStarted));
 
   return (
     <article className="item-card d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
@@ -40,6 +50,10 @@ const AppointmentCard = ({
               {serviceName}
             </span>
             <span>
+              <i className="bi bi-person-badge me-1" aria-hidden="true" />
+              {barberName}
+            </span>
+            <span>
               <i className="bi bi-clock me-1" aria-hidden="true" />
               hasta {formatTime(end)}
             </span>
@@ -52,27 +66,13 @@ const AppointmentCard = ({
       </div>
 
       <div className="d-flex flex-wrap gap-2">
-        {isScheduled && (
-          <button
-            className="btn btn-sm btn-primary flex-fill"
-            type="button"
-            onClick={() => onChangeStatus(appointment, APPOINTMENT_STATUS.IN_PROGRESS)}
-          >
-            Iniciar
-          </button>
-        )}
-
-        {isInProgress && (
-          <button
-            className="btn btn-sm btn-success flex-fill"
-            type="button"
-            onClick={() => onChangeStatus(appointment, APPOINTMENT_STATUS.COMPLETED)}
-          >
+        {showComplete && (
+          <button className="btn btn-sm btn-success flex-fill" type="button" onClick={() => onComplete(appointment)}>
             Completar
           </button>
         )}
 
-        {isScheduled && (
+        {isScheduled && !hasStarted && (
           <button className="btn btn-sm btn-outline-light flex-fill" type="button" onClick={() => onEdit(appointment)}>
             Editar
           </button>
@@ -84,9 +84,11 @@ const AppointmentCard = ({
           </button>
         )}
 
-        <button className="btn btn-sm btn-outline-danger flex-fill" type="button" onClick={() => onDelete(appointment)}>
-          Eliminar
-        </button>
+        {showDelete && (
+          <button className="btn btn-sm btn-outline-danger flex-fill" type="button" onClick={() => onDelete(appointment)}>
+            Eliminar
+          </button>
+        )}
       </div>
     </article>
   );

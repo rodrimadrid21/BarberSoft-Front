@@ -1,9 +1,9 @@
 import AppointmentCard from "../AppointmentCard/AppointmentCard";
 
-// getClientName / getServiceName vienen de la vista para mostrar nombres en vez de ids.
-// El resto de las props (callbacks de los botones) se pasan tal cual a cada tarjeta.
+// getClientName / getServiceName / getBarberName vienen de la vista para mostrar
+// nombres en vez de ids. El resto de las props se pasan tal cual a cada tarjeta.
 // Solo usa utilidades de Bootstrap, por eso no tiene .css propio.
-const AppointmentList = ({ appointments, getClientName, getServiceName, ...actions }) => {
+const AppointmentList = ({ appointments, getClientName, getServiceName, getBarberName, ...actions }) => {
   return (
     <div className="d-flex flex-column gap-3">
       {appointments.map((appointment) => (
@@ -12,6 +12,7 @@ const AppointmentList = ({ appointments, getClientName, getServiceName, ...actio
           appointment={appointment}
           clientName={getClientName(appointment.clientId)}
           serviceName={getServiceName(appointment.serviceId)}
+          barberName={getBarberName(appointment.userId)}
           {...actions}
         />
       ))}

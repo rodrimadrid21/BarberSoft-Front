@@ -1,59 +1,52 @@
 import useForm from "../../../hooks/useForm";
 import { validateAppointment } from "../../../utils/validations";
-import { APPOINTMENT_STATUS } from "../../../constants/enums";
 import { toDateTimeInputValue, addMinutes, formatTime } from "../../../utils/dates";
 import { formatPrice } from "../../../utils/format";
 
-const EMPTY_APPOINTMENT = { clientId: "", serviceId: "", start: "" };
-
-// Alta y edición de turnos. El fin y el monto no se cargan a mano:
-// salen del servicio elegido (start + duración, precio).
-// VERIFICAR con el back: si los calcula él, se pueden dejar de mandar.
+// Alta y reprogramación de turnos. El fin y el monto los calcula el back a
+// partir del servicio; acá solo se muestran como resumen antes de guardar.
+// "barbers" llega solo si agenda un Admin o SysAdmin: ahí hay que elegir el barbero
+// (si agenda un barbero, el back le asigna el turno a él mismo).
 // Solo usa clases de Bootstrap, por eso no tiene .css propio.
-const AppointmentForm = ({ appointment, clients, services, onSubmit, onCancel }) => {
+const AppointmentForm = ({ appointment, clients, services, barbers, onSubmit, onCancel }) => {
   const isEditing = Boolean(appointment);
+  const needsBarber = Boolean(barbers);
 
   // Los selects y el input de fecha trabajan con texto
   const initialValues = isEditing
     ? {
         clientId: String(appointment.clientId),
         serviceId: String(appointment.serviceId),
+        userId: String(appointment.userId),
         start: toDateTimeInputValue(new Date(appointment.start)),
       }
-    : EMPTY_APPOINTMENT;
+    : { clientId: "", serviceId: "", userId: "", start: "" };
 
-  // Turno nuevo: solo servicios activos. Edición: también el que ya tenía el turno.
+  // Solo servicios activos (en edición también el que ya tenía el turno)
   const availableServices = services.filter(
     (service) => service.isActive || service.id === appointment?.serviceId
   );
 
   const submitAppointment = (values) => {
-    const service = services.find((item) => item.id === Number(values.serviceId));
-    const keepsService = isEditing && service.id === appointment.serviceId;
-
-    return onSubmit({
+    const appointmentData = {
       clientId: Number(values.clientId),
-      serviceId: service.id,
+      serviceId: Number(values.serviceId),
       start: `${values.start}:00`,
-      end: addMinutes(values.start, service.durationInMinutes),
-      // Si no se cambió el servicio se respeta el monto original del turno
-      totalAmount: keepsService ? appointment.totalAmount : service.price,
-      status: isEditing ? appointment.status : APPOINTMENT_STATUS.SCHEDULED,
-    });
+    };
+
+    return onSubmit(
+      needsBarber ? { ...appointmentData, userId: Number(values.userId) } : appointmentData
+    );
   };
 
   const { values, errors, saving, handleChange, handleSubmit } = useForm(
     initialValues,
-    (formValues) => validateAppointment(formValues, isEditing),
+    (formValues) => validateAppointment(formValues, needsBarber),
     submitAppointment
   );
 
-  // Resumen calculado (estado derivado) para que se vea antes de guardar
+  // Resumen calculado igual que en el back (estado derivado)
   const selectedService = services.find((service) => service.id === Number(values.serviceId));
-  const shownTotal =
-    isEditing && selectedService?.id === appointment.serviceId
-      ? appointment.totalAmount
-      : selectedService?.price;
 
   return (
     <form className="d-flex flex-column gap-3" onSubmit={handleSubmit} noValidate>
@@ -73,7 +66,7 @@ const AppointmentForm = ({ appointment, clients, services, onSubmit, onCancel })
           </option>
           {clients.map((client) => (
             <option key={client.id} value={client.id}>
-              {client.name}
+              {client.name} · {client.phone}
             </option>
           ))}
         </select>
@@ -103,6 +96,31 @@ const AppointmentForm = ({ appointment, clients, services, onSubmit, onCancel })
         {errors.serviceId && <div className="invalid-feedback">{errors.serviceId}</div>}
       </div>
 
+      {needsBarber && (
+        <div>
+          <label className="form-label" htmlFor="appointment-barber">
+            Barbero
+          </label>
+          <select
+            className={`form-select ${errors.userId ? "is-invalid" : ""}`}
+            id="appointment-barber"
+            name="userId"
+            value={values.userId}
+            onChange={handleChange}
+          >
+            <option value="" disabled>
+              Elegí un barbero
+            </option>
+            {barbers.map((barber) => (
+              <option key={barber.id} value={barber.id}>
+                {barber.name}
+              </option>
+            ))}
+          </select>
+          {errors.userId && <div className="invalid-feedback">{errors.userId}</div>}
+        </div>
+      )}
+
       <div>
         <label className="form-label" htmlFor="appointment-start">
           Fecha y hora
@@ -112,7 +130,7 @@ const AppointmentForm = ({ appointment, clients, services, onSubmit, onCancel })
           id="appointment-start"
           name="start"
           type="datetime-local"
-          min={isEditing ? undefined : toDateTimeInputValue(new Date())}
+          min={toDateTimeInputValue(new Date())}
           value={values.start}
           onChange={handleChange}
         />
@@ -122,7 +140,7 @@ const AppointmentForm = ({ appointment, clients, services, onSubmit, onCancel })
       {selectedService && values.start && (
         <p className="mb-0 text-body-secondary">
           Termina a las {formatTime(addMinutes(values.start, selectedService.durationInMinutes))} ·
-          Total {formatPrice(shownTotal)}
+          Total {formatPrice(selectedService.price)}
         </p>
       )}
 

@@ -2,7 +2,9 @@ import { useState } from "react";
 import useAppointments from "../../../hooks/useAppointments";
 import useClients from "../../../hooks/useClients";
 import useServices from "../../../hooks/useServices";
-import { APPOINTMENT_STATUS, APPOINTMENT_STATUS_LABELS } from "../../../constants/enums";
+import useUsers from "../../../hooks/useUsers";
+import useAuth from "../../../hooks/useAuth";
+import { APPOINTMENT_STATUS, APPOINTMENT_STATUS_LABELS, USER_ROLE } from "../../../constants/enums";
 import DataState from "../../common/DataState/DataState";
 import Modal from "../../common/Modal/Modal";
 import ConfirmModal from "../../common/ConfirmModal/ConfirmModal";
@@ -12,10 +14,13 @@ import AppointmentForm from "../AppointmentForm/AppointmentForm";
 
 // Vista de /agenda. Usa los estilos compartidos de index.css, por eso no tiene .css propio.
 const AppointmentView = () => {
-  const { items: appointments, loading, error, addItem, editItem, removeItem } = useAppointments();
+  const { items: appointments, loading, error, addItem, editItem, removeItem, changeStatus } =
+    useAppointments();
   // Se necesitan para mostrar nombres y para los selects del formulario
   const { items: clients, loading: loadingClients, error: errorClients } = useClients();
   const { items: services, loading: loadingServices, error: errorServices } = useServices();
+  const { items: users, loading: loadingUsers, error: errorUsers } = useUsers();
+  const { isAdminOrAbove } = useAuth();
 
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
@@ -25,11 +30,15 @@ const AppointmentView = () => {
   const [appointmentToDelete, setAppointmentToDelete] = useState(null);
   const [actionError, setActionError] = useState("");
 
-  const isLoading = loading || loadingClients || loadingServices;
-  const loadError = error || errorClients || errorServices;
+  const isLoading = loading || loadingClients || loadingServices || loadingUsers;
+  const loadError = error || errorClients || errorServices || errorUsers;
 
   const getClientName = (id) => clients.find((client) => client.id === id)?.name || "Cliente eliminado";
   const getServiceName = (id) => services.find((service) => service.id === id)?.name || "Servicio eliminado";
+  const getBarberName = (id) => users.find((user) => user.id === id)?.name || "Barbero";
+
+  // Admin y SysAdmin eligen el barbero del turno; para un barbero es él mismo
+  const barbers = users.filter((user) => user.role === USER_ROLE.BARBER);
 
   // Estados derivados: filtro por estado y cliente, ordenados por fecha
   const filteredAppointments = appointments
@@ -64,22 +73,19 @@ const AppointmentView = () => {
     closeForm();
   };
 
-  // Iniciar / Completar: se manda el turno completo con el nuevo estado
-  const handleChangeStatus = async (appointment, status) => {
+  // Completar = cobrar el turno (el monto es totalAmount)
+  const handleComplete = async (appointment) => {
     setActionError("");
 
     try {
-      await editItem(appointment.id, { ...appointment, status });
+      await changeStatus(appointment.id, APPOINTMENT_STATUS.COMPLETED);
     } catch (err) {
       setActionError(err.message);
     }
   };
 
   const handleCancel = async () => {
-    await editItem(appointmentToCancel.id, {
-      ...appointmentToCancel,
-      status: APPOINTMENT_STATUS.CANCELLED,
-    });
+    await changeStatus(appointmentToCancel.id, APPOINTMENT_STATUS.CANCELLED);
     setAppointmentToCancel(null);
   };
 
@@ -96,7 +102,7 @@ const AppointmentView = () => {
             <p className="page-header__label">Turnos</p>
             <h1 className="page-header__title">Agenda</h1>
             <p className="page-header__description">
-              Agendá turnos, seguí su estado y registrá lo cobrado.
+              Agendá turnos, seguí su estado y cobrá al completarlos.
             </p>
           </div>
 
@@ -161,7 +167,9 @@ const AppointmentView = () => {
               appointments={filteredAppointments}
               getClientName={getClientName}
               getServiceName={getServiceName}
-              onChangeStatus={handleChangeStatus}
+              getBarberName={getBarberName}
+              canDelete={isAdminOrAbove}
+              onComplete={handleComplete}
               onCancel={setAppointmentToCancel}
               onEdit={openEditForm}
               onDelete={setAppointmentToDelete}
@@ -180,6 +188,7 @@ const AppointmentView = () => {
             appointment={appointmentToEdit}
             clients={clients}
             services={services}
+            barbers={isAdminOrAbove ? barbers : null}
             onSubmit={handleSave}
             onCancel={closeForm}
           />
@@ -205,7 +214,7 @@ const AppointmentView = () => {
           onCancel={() => setAppointmentToDelete(null)}
         >
           ¿Eliminar el turno de <strong>{getClientName(appointmentToDelete.clientId)}</strong>? Se
-          borra del historial y deja de contar en lo cobrado.
+          borra de la agenda.
         </ConfirmModal>
       )}
     </main>

@@ -1,7 +1,6 @@
 import { apiRequest } from "./apiClient";
 
-// VERIFICAR con el back: nombre del endpoint (asumido en singular como /client y /user)
-const ENDPOINT = "/appointment";
+const ENDPOINT = "/appointments";
 
 export const getAppointments = () => apiRequest(ENDPOINT);
 
@@ -17,6 +16,13 @@ export const updateAppointment = (id, appointment) =>
   apiRequest(`${ENDPOINT}/${id}`, {
     method: "PUT",
     body: JSON.stringify(appointment),
+  });
+
+// Completar (= cobrar) o cancelar. "En curso" lo pone el back solo.
+export const changeAppointmentStatus = (id, status) =>
+  apiRequest(`${ENDPOINT}/${id}/status`, {
+    method: "PUT",
+    body: JSON.stringify({ status }),
   });
 
 export const deleteAppointment = (id) =>
