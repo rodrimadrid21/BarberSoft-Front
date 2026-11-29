@@ -22,7 +22,7 @@ const CLIENT_NAME_MAX = 100;
 const CLIENT_PHONE_MAX = 20;
 const SERVICE_NAME_MAX = 150;
 const USER_NAME_MAX = 100;
-const USER_PASSWORD_MIN = 6;
+const USER_PASSWORD_MIN = 8;
 
 export const validateClient = (values) => {
   const errors = {};
@@ -67,7 +67,7 @@ export const validateService = (values) => {
   return errors;
 };
 
-// En edición no se pide contraseña (no se cambia desde este formulario)
+// En edición no se piden rol ni contraseña (el back no cambia el rol)
 export const validateUser = (values, isEditing) => {
   const errors = {};
   const name = values.name.trim();
@@ -85,7 +85,7 @@ export const validateUser = (values, isEditing) => {
     errors.email = "Ingresá un email válido (ej: juan@email.com).";
   }
 
-  if (values.role === "") {
+  if (!isEditing && values.role === "") {
     errors.role = "Elegí un rol.";
   }
 

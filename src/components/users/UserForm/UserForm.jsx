@@ -1,28 +1,28 @@
 import useForm from "../../../hooks/useForm";
 import { validateUser } from "../../../utils/validations";
-import { USER_ROLE_LABELS } from "../../../constants/enums";
-
-const EMPTY_USER = { name: "", email: "", password: "", role: "" };
+import { USER_ROLE, USER_ROLE_LABELS } from "../../../constants/enums";
+import useAuth from "../../../hooks/useAuth";
 
 // Alta y edición de usuarios (misma idea que ClientForm).
-// La contraseña solo se pide al crear.
+// Rol y contraseña solo se piden al crear: el back no cambia el rol.
+// Un Admin solo puede crear barberos; un SysAdmin, cualquier rol.
 // Solo usa clases de Bootstrap, por eso no tiene .css propio.
 const UserForm = ({ user, onSubmit, onCancel }) => {
+  const { isSysAdmin } = useAuth();
   const isEditing = Boolean(user);
 
-  // El rol viaja como texto ("Barber", "Admin", "SysAdmin")
+  const roleOptions = isSysAdmin ? Object.keys(USER_ROLE_LABELS) : [USER_ROLE.BARBER];
+
   const initialValues = isEditing
     ? { name: user.name, email: user.email, password: "", role: user.role }
-    : EMPTY_USER;
+    : { name: "", email: "", password: "", role: isSysAdmin ? "" : USER_ROLE.BARBER };
 
   const submitUser = (values) => {
-    const userData = {
-      name: values.name.trim(),
-      email: values.email.trim(),
-      role: values.role,
-    };
+    const userData = { name: values.name.trim(), email: values.email.trim() };
 
-    return onSubmit(isEditing ? userData : { ...userData, password: values.password });
+    return onSubmit(
+      isEditing ? userData : { ...userData, password: values.password, role: values.role }
+    );
   };
 
   const { values, errors, saving, handleChange, handleSubmit } = useForm(
@@ -65,28 +65,30 @@ const UserForm = ({ user, onSubmit, onCancel }) => {
         {errors.email && <div className="invalid-feedback">{errors.email}</div>}
       </div>
 
-      <div>
-        <label className="form-label" htmlFor="user-role">
-          Rol
-        </label>
-        <select
-          className={`form-select ${errors.role ? "is-invalid" : ""}`}
-          id="user-role"
-          name="role"
-          value={values.role}
-          onChange={handleChange}
-        >
-          <option value="" disabled>
-            Elegí un rol
-          </option>
-          {Object.entries(USER_ROLE_LABELS).map(([value, label]) => (
-            <option key={value} value={value}>
-              {label}
+      {!isEditing && (
+        <div>
+          <label className="form-label" htmlFor="user-role">
+            Rol
+          </label>
+          <select
+            className={`form-select ${errors.role ? "is-invalid" : ""}`}
+            id="user-role"
+            name="role"
+            value={values.role}
+            onChange={handleChange}
+          >
+            <option value="" disabled>
+              Elegí un rol
             </option>
-          ))}
-        </select>
-        {errors.role && <div className="invalid-feedback">{errors.role}</div>}
-      </div>
+            {roleOptions.map((role) => (
+              <option key={role} value={role}>
+                {USER_ROLE_LABELS[role]}
+              </option>
+            ))}
+          </select>
+          {errors.role && <div className="invalid-feedback">{errors.role}</div>}
+        </div>
+      )}
 
       {!isEditing && (
         <div>
@@ -98,7 +100,7 @@ const UserForm = ({ user, onSubmit, onCancel }) => {
             id="user-password"
             name="password"
             type="password"
-            placeholder="Mínimo 6 caracteres"
+            placeholder="Mínimo 8 caracteres"
             autoComplete="new-password"
             value={values.password}
             onChange={handleChange}
