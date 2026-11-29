@@ -1,5 +1,6 @@
 import { useState } from "react";
 import useClients from "../../../hooks/useClients";
+import useAuth from "../../../hooks/useAuth";
 import DataState from "../../common/DataState/DataState";
 import Modal from "../../common/Modal/Modal";
 import ConfirmModal from "../../common/ConfirmModal/ConfirmModal";
@@ -10,6 +11,8 @@ import ClientForm from "../ClientForm/ClientForm";
 // (.page, .panel, .stat-card), por eso no tiene .css propio.
 const ClientView = () => {
   const { items: clients, loading, error, addItem, editItem, removeItem } = useClients();
+  // Solo Admin y SysAdmin pueden borrar clientes
+  const { isAdminOrAbove } = useAuth();
 
   const [search, setSearch] = useState("");
   const [formOpen, setFormOpen] = useState(false);
@@ -107,7 +110,7 @@ const ClientView = () => {
                 : "Todavía no hay clientes registrados."
             }
           >
-            <ClientList clients={filteredClients} onEdit={openEditForm} onDelete={setClientToDelete} />
+            <ClientList clients={filteredClients} onEdit={openEditForm} onDelete={isAdminOrAbove ? setClientToDelete : null} />
           </DataState>
         </section>
       </div>

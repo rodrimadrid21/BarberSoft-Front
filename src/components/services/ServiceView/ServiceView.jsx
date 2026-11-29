@@ -1,5 +1,6 @@
 import { useState } from "react";
 import useServices from "../../../hooks/useServices";
+import useAuth from "../../../hooks/useAuth";
 import DataState from "../../common/DataState/DataState";
 import Modal from "../../common/Modal/Modal";
 import ConfirmModal from "../../common/ConfirmModal/ConfirmModal";
@@ -10,6 +11,8 @@ import ServiceForm from "../ServiceForm/ServiceForm";
 // (.page, .panel, .stat-card), por eso no tiene .css propio.
 const ServiceView = () => {
   const { items: services, loading, error, addItem, editItem, removeItem } = useServices();
+  // El barbero solo ve los servicios; Admin y SysAdmin los gestionan
+  const { isAdminOrAbove } = useAuth();
 
   const [search, setSearch] = useState("");
   const [formOpen, setFormOpen] = useState(false);
@@ -65,10 +68,12 @@ const ServiceView = () => {
             </p>
           </div>
 
-          <button className="btn btn-primary px-4 py-2" type="button" onClick={openCreateForm}>
-            <i className="bi bi-plus-lg me-2" aria-hidden="true" />
-            Nuevo servicio
-          </button>
+          {isAdminOrAbove && (
+            <button className="btn btn-primary px-4 py-2" type="button" onClick={openCreateForm}>
+              <i className="bi bi-plus-lg me-2" aria-hidden="true" />
+              Nuevo servicio
+            </button>
+          )}
         </header>
 
         <div className="row g-3 mb-4">
@@ -119,7 +124,11 @@ const ServiceView = () => {
                 : "Todavía no hay servicios cargados."
             }
           >
-            <ServiceList services={filteredServices} onEdit={openEditForm} onDelete={setServiceToDelete} />
+            <ServiceList
+              services={filteredServices}
+              onEdit={isAdminOrAbove ? openEditForm : null}
+              onDelete={isAdminOrAbove ? setServiceToDelete : null}
+            />
           </DataState>
         </section>
       </div>

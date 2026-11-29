@@ -2,6 +2,7 @@ import { getInitials } from "../../../utils/format";
 import { USER_ROLE_LABELS } from "../../../constants/enums";
 import "./UserCard.css";
 
+// Editar y Eliminar solo se muestran si la vista pasa los callbacks (según permisos)
 const UserCard = ({ user, onEdit, onDelete }) => {
   const { name, email, role } = user;
 
@@ -25,13 +26,17 @@ const UserCard = ({ user, onEdit, onDelete }) => {
       </div>
 
       <div className="d-flex gap-2">
-        <button className="btn btn-sm btn-primary flex-fill" type="button" onClick={() => onEdit(user)}>
-          Editar
-        </button>
+        {onEdit && (
+          <button className="btn btn-sm btn-primary flex-fill" type="button" onClick={() => onEdit(user)}>
+            Editar
+          </button>
+        )}
 
-        <button className="btn btn-sm btn-outline-danger flex-fill" type="button" onClick={() => onDelete(user)}>
-          Eliminar
-        </button>
+        {onDelete && (
+          <button className="btn btn-sm btn-outline-danger flex-fill" type="button" onClick={() => onDelete(user)}>
+            Eliminar
+          </button>
+        )}
       </div>
     </article>
   );

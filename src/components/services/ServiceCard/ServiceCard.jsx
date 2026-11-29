@@ -1,6 +1,7 @@
 import { formatPrice } from "../../../utils/format";
 import "./ServiceCard.css";
 
+// Editar y Eliminar solo se muestran si la vista pasa los callbacks (el barbero solo ve)
 const ServiceCard = ({ service, onEdit, onDelete }) => {
   const { name, durationInMinutes, price, isActive } = service;
 
@@ -34,13 +35,17 @@ const ServiceCard = ({ service, onEdit, onDelete }) => {
       </div>
 
       <div className="d-flex gap-2">
-        <button className="btn btn-sm btn-primary flex-fill" type="button" onClick={() => onEdit(service)}>
-          Editar
-        </button>
+        {onEdit && (
+          <button className="btn btn-sm btn-primary flex-fill" type="button" onClick={() => onEdit(service)}>
+            Editar
+          </button>
+        )}
 
-        <button className="btn btn-sm btn-outline-danger flex-fill" type="button" onClick={() => onDelete(service)}>
-          Eliminar
-        </button>
+        {onDelete && (
+          <button className="btn btn-sm btn-outline-danger flex-fill" type="button" onClick={() => onDelete(service)}>
+            Eliminar
+          </button>
+        )}
       </div>
     </article>
   );

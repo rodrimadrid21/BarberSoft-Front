@@ -1,6 +1,7 @@
 import { getInitials } from "../../../utils/format";
 
-// Usa los estilos compartidos .item-card de index.css, por eso no tiene .css propio
+// Usa los estilos compartidos .item-card de index.css, por eso no tiene .css propio.
+// "Eliminar" solo se muestra si la vista pasa onDelete (el barbero no puede borrar clientes).
 const ClientCard = ({ client, onEdit, onDelete }) => {
   const { name, phone } = client;
 
@@ -24,9 +25,11 @@ const ClientCard = ({ client, onEdit, onDelete }) => {
           Editar
         </button>
 
-        <button className="btn btn-sm btn-outline-danger flex-fill" type="button" onClick={() => onDelete(client)}>
-          Eliminar
-        </button>
+        {onDelete && (
+          <button className="btn btn-sm btn-outline-danger flex-fill" type="button" onClick={() => onDelete(client)}>
+            Eliminar
+          </button>
+        )}
       </div>
     </article>
   );

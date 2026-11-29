@@ -1,5 +1,7 @@
 import { useState } from "react";
 import useUsers from "../../../hooks/useUsers";
+import useAuth from "../../../hooks/useAuth";
+import { USER_ROLE } from "../../../constants/enums";
 import DataState from "../../common/DataState/DataState";
 import Modal from "../../common/Modal/Modal";
 import ConfirmModal from "../../common/ConfirmModal/ConfirmModal";
@@ -10,6 +12,10 @@ import UserForm from "../UserForm/UserForm";
 // (.page, .panel, .stat-card), por eso no tiene .css propio.
 const UserView = () => {
   const { items: users, loading, error, addItem, editItem, removeItem } = useUsers();
+  const { isBarber, isSysAdmin, isAdminOrAbove } = useAuth();
+
+  // SysAdmin gestiona a todos; Admin solo a los barberos; el barbero solo mira la lista
+  const canManage = (user) => isSysAdmin || (isAdminOrAbove && user.role === USER_ROLE.BARBER);
 
   const [search, setSearch] = useState("");
   const [formOpen, setFormOpen] = useState(false);
@@ -65,10 +71,12 @@ const UserView = () => {
             </p>
           </div>
 
-          <button className="btn btn-primary px-4 py-2" type="button" onClick={openCreateForm}>
-            <i className="bi bi-plus-lg me-2" aria-hidden="true" />
-            Nuevo usuario
-          </button>
+          {!isBarber && (
+            <button className="btn btn-primary px-4 py-2" type="button" onClick={openCreateForm}>
+              <i className="bi bi-plus-lg me-2" aria-hidden="true" />
+              Nuevo usuario
+            </button>
+          )}
         </header>
 
         <div className="row g-3 mb-4">
@@ -107,7 +115,12 @@ const UserView = () => {
                 : "Todavía no hay usuarios registrados."
             }
           >
-            <UserList users={filteredUsers} onEdit={openEditForm} onDelete={setUserToDelete} />
+            <UserList
+              users={filteredUsers}
+              canManage={canManage}
+              onEdit={openEditForm}
+              onDelete={setUserToDelete}
+            />
           </DataState>
         </section>
       </div>
