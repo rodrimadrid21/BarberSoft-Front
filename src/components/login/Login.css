@@ -153,19 +153,6 @@
   font-size: 0.76rem;
 }
 
-.forgot-password {
-  padding: 0;
-  border: 0;
-  color: var(--color-primary);
-  background-color: transparent;
-  font-size: 0.7rem;
-  font-weight: 600;
-}
-
-.forgot-password:hover {
-  color: var(--color-primary-hover);
-}
-
 .login-button {
   min-height: 46px;
 }

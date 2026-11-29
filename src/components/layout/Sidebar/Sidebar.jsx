@@ -1,19 +1,32 @@
 import { NavLink, useNavigate } from "react-router-dom";
+import useAuth from "../../../hooks/useAuth";
+import { USER_ROLE_LABELS } from "../../../constants/enums";
 import "./Sidebar.css";
+
+const LINKS = [
+  { to: "/dashboard", icon: "bi-house-door", label: "Dashboard" },
+  { to: "/agenda", icon: "bi-calendar3", label: "Agenda" },
+  { to: "/clients", icon: "bi-person", label: "Clientes" },
+  { to: "/users", icon: "bi-people", label: "Usuarios" },
+  { to: "/services", icon: "bi-scissors", label: "Servicios" },
+  { to: "/reports", icon: "bi-bar-chart", label: "Reportes" },
+];
+
+const getLinkClass = ({ isActive }) => (isActive ? "sidebar-link active" : "sidebar-link");
 
 const Sidebar = () => {
   const navigate = useNavigate();
+  const { user, logout } = useAuth();
 
   const handleLogout = () => {
+    logout();
     navigate("/login");
   };
 
   return (
     <aside className="sidebar">
       <div className="sidebar-header">
-        <div className="sidebar-logo">
-          BS
-        </div>
+        <div className="sidebar-logo">BS</div>
 
         <div>
           <h2>BarberSoft</h2>
@@ -22,84 +35,27 @@ const Sidebar = () => {
       </div>
 
       <nav className="sidebar-navigation">
-        <NavLink
-          to="/dashboard"
-          className={({ isActive }) =>
-            isActive ? "sidebar-link active" : "sidebar-link"
-          }
-        >
-          <i className="bi bi-house-door"></i>
-          <span>Dashboard</span>
-        </NavLink>
-
-        <NavLink
-          to="/agenda"
-          className={({ isActive }) =>
-            isActive ? "sidebar-link active" : "sidebar-link"
-          }
-        >
-          <i className="bi bi-calendar3"></i>
-          <span>Agenda</span>
-        </NavLink>
-
-        <NavLink
-          to="/clients"
-          className={({ isActive }) =>
-            isActive ? "sidebar-link active" : "sidebar-link"
-          }
-        >
-          <i className="bi bi-person"></i>
-          <span>Clientes</span>
-        </NavLink>
-
-        <NavLink
-          to="/users"
-          className={({ isActive }) =>
-            isActive ? "sidebar-link active" : "sidebar-link"
-          }
-        >
-          <i className="bi bi-people"></i>
-          <span>Usuarios</span>
-        </NavLink>
-
-        <NavLink
-          to="/services"
-          className={({ isActive }) =>
-            isActive ? "sidebar-link active" : "sidebar-link"
-          }
-        >
-          <i className="bi bi-scissors"></i>
-          <span>Servicios</span>
-        </NavLink>
-
-        <NavLink
-          to="/reports"
-          className={({ isActive }) =>
-            isActive ? "sidebar-link active" : "sidebar-link"
-          }
-        >
-          <i className="bi bi-bar-chart"></i>
-          <span>Reportes</span>
-        </NavLink>
+        {LINKS.map((link) => (
+          <NavLink key={link.to} to={link.to} className={getLinkClass}>
+            <i className={`bi ${link.icon}`} aria-hidden="true"></i>
+            <span>{link.label}</span>
+          </NavLink>
+        ))}
       </nav>
 
       <div className="sidebar-footer">
-        <NavLink
-          to="/configuration"
-          className={({ isActive }) =>
-            isActive ? "sidebar-link active" : "sidebar-link"
-          }
-        >
-          <i className="bi bi-gear"></i>
+        <div className="sidebar-user">
+          <strong>{user.name}</strong>
+          <span>{USER_ROLE_LABELS[user.role]}</span>
+        </div>
+
+        <NavLink to="/configuration" className={getLinkClass}>
+          <i className="bi bi-gear" aria-hidden="true"></i>
           <span>Configuración</span>
         </NavLink>
 
-        <button
-          className="sidebar-logout"
-          type="button"
-          onClick={handleLogout}
-        >
-          <i className="bi bi-box-arrow-right"></i>
+        <button className="sidebar-logout" type="button" onClick={handleLogout} aria-label="Cerrar sesión">
+          <i className="bi bi-box-arrow-right" aria-hidden="true"></i>
           <span>Cerrar sesión</span>
         </button>
       </div>

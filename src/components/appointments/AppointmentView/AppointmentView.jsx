@@ -33,7 +33,7 @@ const AppointmentView = () => {
 
   // Estados derivados: filtro por estado y cliente, ordenados por fecha
   const filteredAppointments = appointments
-    .filter((appointment) => statusFilter === "all" || appointment.status === Number(statusFilter))
+    .filter((appointment) => statusFilter === "all" || appointment.status === statusFilter)
     .filter((appointment) =>
       getClientName(appointment.clientId).toLowerCase().includes(search.toLowerCase())
     )

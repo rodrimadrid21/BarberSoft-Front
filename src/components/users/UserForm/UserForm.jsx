@@ -10,16 +10,16 @@ const EMPTY_USER = { name: "", email: "", password: "", role: "" };
 const UserForm = ({ user, onSubmit, onCancel }) => {
   const isEditing = Boolean(user);
 
-  // El select trabaja con texto, por eso el rol se guarda como String
+  // El rol viaja como texto ("Barber", "Admin", "SysAdmin")
   const initialValues = isEditing
-    ? { name: user.name, email: user.email, password: "", role: String(user.role) }
+    ? { name: user.name, email: user.email, password: "", role: user.role }
     : EMPTY_USER;
 
   const submitUser = (values) => {
     const userData = {
       name: values.name.trim(),
       email: values.email.trim(),
-      role: Number(values.role),
+      role: values.role,
     };
 
     return onSubmit(isEditing ? userData : { ...userData, password: values.password });

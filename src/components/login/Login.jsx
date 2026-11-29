@@ -1,22 +1,32 @@
 import { useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Navigate, useNavigate } from "react-router-dom";
+import useAuth from "../../hooks/useAuth";
 import "./Login.css";
 
 import loginImage from "../../assets/ImgBarberSoft0.png";
 
 const Login = () => {
   const navigate = useNavigate();
+  const { user, login } = useAuth();
 
+  // Inputs no controlados: se leen con useRef recién al enviar
   const emailRef = useRef(null);
   const passwordRef = useRef(null);
+  const rememberRef = useRef(null);
 
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (event) => {
+  // Si ya hay sesión, no tiene sentido mostrar el login
+  if (user) {
+    return <Navigate to="/dashboard" replace />;
+  }
+
+  const handleSubmit = async (event) => {
     event.preventDefault();
 
     const email = emailRef.current.value.trim();
-    const password = passwordRef.current.value.trim();
+    const password = passwordRef.current.value;
 
     if (email === "" || password === "") {
       setError("Todos los campos son obligatorios.");
@@ -28,13 +38,16 @@ const Login = () => {
       return;
     }
 
-    if (password.length < 4) {
-      setError("La contraseña debe tener al menos 4 caracteres.");
-      return;
-    }
-
     setError("");
-    navigate("/dashboard");
+    setLoading(true);
+
+    try {
+      await login(email, password, rememberRef.current.checked);
+      navigate("/dashboard");
+    } catch (err) {
+      setError(err.message);
+      setLoading(false);
+    }
   };
 
   return (
@@ -121,21 +134,12 @@ const Login = () => {
             </div>
 
             <div>
-              <div className="d-flex justify-content-between align-items-center mb-2">
-                <label
-                  className="form-label mb-0"
-                  htmlFor="password"
-                >
-                  Contraseña
-                </label>
-
-                <button
-                  className="forgot-password"
-                  type="button"
-                >
-                  ¿Olvidaste tu contraseña?
-                </button>
-              </div>
+              <label
+                className="form-label"
+                htmlFor="password"
+              >
+                Contraseña
+              </label>
 
               <input
                 ref={passwordRef}
@@ -157,6 +161,7 @@ const Login = () => {
 
             <div className="form-check">
               <input
+                ref={rememberRef}
                 className="form-check-input"
                 id="remember"
                 type="checkbox"
@@ -173,7 +178,9 @@ const Login = () => {
             <button
               className="btn btn-primary login-button"
               type="submit"
+              disabled={loading}
             >
+              {loading && <span className="spinner-border spinner-border-sm me-2" aria-hidden="true" />}
               Ingresar
             </button>
           </form>
