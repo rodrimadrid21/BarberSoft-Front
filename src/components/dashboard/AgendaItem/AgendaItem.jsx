@@ -1,4 +1,5 @@
 import { APPOINTMENT_STATUS_LABELS, APPOINTMENT_STATUS_COLORS } from "../../../constants/enums";
+import { softBadge } from "../../../utils/format";
 import "./AgendaItem.css";
 
 // Fila compacta de la "Agenda de hoy" del dashboard
@@ -12,7 +13,7 @@ const AgendaItem = ({ time, clientName, serviceName, status }) => {
         <p>{serviceName}</p>
       </div>
 
-      <span className={`badge rounded-pill text-bg-${APPOINTMENT_STATUS_COLORS[status]}`}>
+      <span className={softBadge(APPOINTMENT_STATUS_COLORS[status])}>
         {APPOINTMENT_STATUS_LABELS[status]}
       </span>
     </div>

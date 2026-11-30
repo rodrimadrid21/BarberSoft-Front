@@ -4,7 +4,7 @@ import {
   APPOINTMENT_STATUS_COLORS,
 } from "../../../constants/enums";
 import { formatDate, formatTime } from "../../../utils/dates";
-import { formatPrice } from "../../../utils/format";
+import { formatPrice, softBadge } from "../../../utils/format";
 import "./AppointmentCard.css";
 
 // Los botones siguen las reglas del back:
@@ -58,7 +58,7 @@ const AppointmentCard = ({
               hasta {formatTime(end)}
             </span>
             <span className="appointment-card__amount">{formatPrice(totalAmount)}</span>
-            <span className={`badge rounded-pill text-bg-${APPOINTMENT_STATUS_COLORS[status]}`}>
+            <span className={softBadge(APPOINTMENT_STATUS_COLORS[status])}>
               {APPOINTMENT_STATUS_LABELS[status]}
             </span>
           </div>
@@ -67,25 +67,29 @@ const AppointmentCard = ({
 
       <div className="d-flex flex-wrap gap-2">
         {showComplete && (
-          <button className="btn btn-sm btn-success flex-fill" type="button" onClick={() => onComplete(appointment)}>
+          <button className="btn btn-sm btn-success flex-fill text-nowrap" type="button" onClick={() => onComplete(appointment)}>
+            <i className="bi bi-check2-circle me-1" aria-hidden="true" />
             Completar
           </button>
         )}
 
         {isScheduled && !hasStarted && (
-          <button className="btn btn-sm btn-outline-light flex-fill" type="button" onClick={() => onEdit(appointment)}>
+          <button className="btn btn-sm btn-outline-secondary flex-fill text-nowrap" type="button" onClick={() => onEdit(appointment)}>
+            <i className="bi bi-pencil me-1" aria-hidden="true" />
             Editar
           </button>
         )}
 
         {(isScheduled || isInProgress) && (
-          <button className="btn btn-sm btn-outline-warning flex-fill" type="button" onClick={() => onCancel(appointment)}>
+          <button className="btn btn-sm btn-outline-warning flex-fill text-nowrap" type="button" onClick={() => onCancel(appointment)}>
+            <i className="bi bi-x-circle me-1" aria-hidden="true" />
             Cancelar
           </button>
         )}
 
         {showDelete && (
-          <button className="btn btn-sm btn-outline-danger flex-fill" type="button" onClick={() => onDelete(appointment)}>
+          <button className="btn btn-sm btn-outline-danger flex-fill text-nowrap" type="button" onClick={() => onDelete(appointment)}>
+            <i className="bi bi-trash me-1" aria-hidden="true" />
             Eliminar
           </button>
         )}

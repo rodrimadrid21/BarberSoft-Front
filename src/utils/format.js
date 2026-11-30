@@ -1,5 +1,10 @@
 // Helpers para mostrar datos (las fechas están en dates.js)
 
+// Clases de un badge "soft" de Bootstrap: fondo semitransparente, texto y borde del color.
+// softBadge("success") → "badge rounded-pill bg-success bg-opacity-10 text-success ..."
+export const softBadge = (color) =>
+  `badge rounded-pill bg-${color} bg-opacity-10 text-${color} border border-${color} border-opacity-25`;
+
 // "Juan Pérez" → "JP"
 export const getInitials = (name) =>
   name

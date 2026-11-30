@@ -2,7 +2,7 @@
 .app-modal {
   --bs-modal-bg: var(--color-modal);
   --bs-modal-color: var(--color-text);
-  --bs-modal-border-color: var(--color-border);
+  --bs-modal-border-color: var(--color-border-hover);
   --bs-modal-border-radius: var(--radius-lg);
   --bs-modal-inner-border-radius: var(--radius-lg);
   --bs-modal-padding: 1.75rem;
@@ -11,7 +11,7 @@
 
   /* Fondo oscuro detrás del modal */
   background-color: var(--color-overlay);
-  backdrop-filter: blur(6px);
+  backdrop-filter: blur(8px);
 }
 
 .app-modal .modal-content {

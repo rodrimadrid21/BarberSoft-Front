@@ -2,6 +2,7 @@ import "./Modal.css";
 
 // Modal de Bootstrap manejado con React: se ve mientras el padre lo renderiza.
 // El contenido (formulario, mensaje, botones) llega por children.
+// La X sale clara sola por el modo oscuro de Bootstrap.
 const Modal = ({ label, title, onClose, children }) => {
   return (
     <div className="modal d-block app-modal" role="dialog" aria-modal="true" aria-label={title}>
@@ -14,7 +15,7 @@ const Modal = ({ label, title, onClose, children }) => {
             </div>
 
             <button
-              className="btn-close btn-close-white"
+              className="btn-close"
               type="button"
               aria-label="Cerrar"
               onClick={onClose}

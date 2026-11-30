@@ -21,12 +21,14 @@ const ClientCard = ({ client, onEdit, onDelete }) => {
       </div>
 
       <div className="d-flex gap-2">
-        <button className="btn btn-sm btn-primary flex-fill" type="button" onClick={() => onEdit(client)}>
+        <button className="btn btn-sm btn-primary flex-fill text-nowrap" type="button" onClick={() => onEdit(client)}>
+          <i className="bi bi-pencil me-1" aria-hidden="true" />
           Editar
         </button>
 
         {onDelete && (
-          <button className="btn btn-sm btn-outline-danger flex-fill" type="button" onClick={() => onDelete(client)}>
+          <button className="btn btn-sm btn-outline-danger flex-fill text-nowrap" type="button" onClick={() => onDelete(client)}>
+            <i className="bi bi-trash me-1" aria-hidden="true" />
             Eliminar
           </button>
         )}

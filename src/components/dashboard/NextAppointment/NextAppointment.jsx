@@ -1,6 +1,6 @@
 import { APPOINTMENT_STATUS_LABELS, APPOINTMENT_STATUS_COLORS } from "../../../constants/enums";
 import { formatDate, formatTime } from "../../../utils/dates";
-import { formatPrice } from "../../../utils/format";
+import { formatPrice, softBadge } from "../../../utils/format";
 import "./NextAppointment.css";
 
 // Panel con el próximo turno agendado (o un mensaje si no hay)
@@ -25,7 +25,7 @@ const NextAppointment = ({ appointment, clientName, serviceName }) => {
         <div>
           <p className="next-appointment__time">{formatTime(start)}</p>
           <h2 className="next-appointment__client">{clientName}</h2>
-          <span className={`badge rounded-pill text-bg-${APPOINTMENT_STATUS_COLORS[status]}`}>
+          <span className={softBadge(APPOINTMENT_STATUS_COLORS[status])}>
             {APPOINTMENT_STATUS_LABELS[status]}
           </span>
         </div>

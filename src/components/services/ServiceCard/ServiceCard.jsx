@@ -1,4 +1,4 @@
-import { formatPrice } from "../../../utils/format";
+import { formatPrice, softBadge } from "../../../utils/format";
 import "./ServiceCard.css";
 
 // Editar y Eliminar solo se muestran si la vista pasa los callbacks (el barbero solo ve)
@@ -16,11 +16,7 @@ const ServiceCard = ({ service, onEdit, onDelete }) => {
           <h3 className="item-card__title">{name}</h3>
 
           <div className="item-card__detail d-flex flex-wrap align-items-center gap-3">
-            <span
-              className={`badge rounded-pill ${
-                isActive ? "service-card__status--active" : "service-card__status--inactive"
-              }`}
-            >
+            <span className={softBadge(isActive ? "success" : "danger")}>
               {isActive ? "Activo" : "Inactivo"}
             </span>
 
@@ -36,13 +32,15 @@ const ServiceCard = ({ service, onEdit, onDelete }) => {
 
       <div className="d-flex gap-2">
         {onEdit && (
-          <button className="btn btn-sm btn-primary flex-fill" type="button" onClick={() => onEdit(service)}>
+          <button className="btn btn-sm btn-primary flex-fill text-nowrap" type="button" onClick={() => onEdit(service)}>
+            <i className="bi bi-pencil me-1" aria-hidden="true" />
             Editar
           </button>
         )}
 
         {onDelete && (
-          <button className="btn btn-sm btn-outline-danger flex-fill" type="button" onClick={() => onDelete(service)}>
+          <button className="btn btn-sm btn-outline-danger flex-fill text-nowrap" type="button" onClick={() => onDelete(service)}>
+            <i className="bi bi-trash me-1" aria-hidden="true" />
             Eliminar
           </button>
         )}

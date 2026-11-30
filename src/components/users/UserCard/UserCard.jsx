@@ -1,6 +1,5 @@
-import { getInitials } from "../../../utils/format";
+import { getInitials, softBadge } from "../../../utils/format";
 import { USER_ROLE_LABELS } from "../../../constants/enums";
-import "./UserCard.css";
 
 // Editar y Eliminar solo se muestran si la vista pasa los callbacks (según permisos)
 const UserCard = ({ user, onEdit, onDelete }) => {
@@ -20,20 +19,22 @@ const UserCard = ({ user, onEdit, onDelete }) => {
               {email}
             </span>
 
-            <span className="badge rounded-pill user-card__role">{USER_ROLE_LABELS[role] || role}</span>
+            <span className={softBadge("warning")}>{USER_ROLE_LABELS[role] || role}</span>
           </div>
         </div>
       </div>
 
       <div className="d-flex gap-2">
         {onEdit && (
-          <button className="btn btn-sm btn-primary flex-fill" type="button" onClick={() => onEdit(user)}>
+          <button className="btn btn-sm btn-primary flex-fill text-nowrap" type="button" onClick={() => onEdit(user)}>
+            <i className="bi bi-pencil me-1" aria-hidden="true" />
             Editar
           </button>
         )}
 
         {onDelete && (
-          <button className="btn btn-sm btn-outline-danger flex-fill" type="button" onClick={() => onDelete(user)}>
+          <button className="btn btn-sm btn-outline-danger flex-fill text-nowrap" type="button" onClick={() => onDelete(user)}>
+            <i className="bi bi-trash me-1" aria-hidden="true" />
             Eliminar
           </button>
         )}
