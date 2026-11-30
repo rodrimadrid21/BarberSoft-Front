@@ -12,6 +12,7 @@ import {
   endOfMonth,
   getDaysBetween,
   isSameDay,
+  isToday,
   toDateInputValue,
   fromDateInputValue,
   formatDayMonth,
@@ -19,7 +20,7 @@ import {
 import { formatPrice } from "../../../utils/format";
 import DataState from "../../common/DataState/DataState";
 import PeriodSelector from "../PeriodSelector/PeriodSelector";
-import DailyChart from "../DailyChart/DailyChart";
+import IncomeChart from "../IncomeChart/IncomeChart";
 import RankingList from "../RankingList/RankingList";
 
 // Desde y hasta (a la medianoche) según el período elegido
@@ -34,6 +35,25 @@ const getPeriodRange = (period, customFrom, customTo) => {
   }
   return { from: fromDateInputValue(customFrom), to: fromDateInputValue(customTo) };
 };
+
+// Con más de 14 días el gráfico agrupa por semana
+const MAX_DAILY_BARS = 14;
+
+// Junta los días consecutivos de una misma semana (lunes a domingo) en una barra.
+// La primera y la última semana pueden quedar cortadas por el período elegido.
+const groupByWeek = (days) =>
+  days.reduce((weeks, day) => {
+    const lastWeek = weeks[weeks.length - 1];
+
+    if (lastWeek && isSameDay(startOfWeek(lastWeek.from), startOfWeek(day.date))) {
+      lastWeek.to = day.date;
+      lastWeek.total += day.total;
+    } else {
+      weeks.push({ from: day.date, to: day.date, total: day.total });
+    }
+
+    return weeks;
+  }, []);
 
 // Vista de /reports. Todo se calcula en el front a partir de los turnos (estado derivado):
 // la API ya le devuelve al barbero solo sus turnos, así que ve solo sus números.
@@ -73,11 +93,29 @@ const ReportsView = () => {
     { label: "Cancelaciones", value: `${Math.round(cancelRate)}%` },
   ];
 
-  // ----- Cobrado por día -----
+  // ----- Cobrado por día (o por semana si el período es largo) -----
   const days = getDaysBetween(from, to).map((date) => ({
     date,
     total: sumAmounts(completed.filter((item) => isSameDay(item.start, date))),
   }));
+  const showWeeks = days.length > MAX_DAILY_BARS;
+
+  const bars = showWeeks
+    ? groupByWeek(days).map((week) => ({
+        key: week.from.toDateString(),
+        label: formatDayMonth(week.from),
+        sublabel: formatDayMonth(week.to),
+        total: week.total,
+        isCurrent: new Date() >= week.from && new Date() < addDays(week.to, 1),
+        from: week.from,
+        to: week.to,
+      }))
+    : days.map((day) => ({
+        key: day.date.toDateString(),
+        label: formatDayMonth(day.date),
+        total: day.total,
+        isCurrent: isToday(day.date),
+      }));
 
   // ----- Rankings (de mayor a menor) -----
   const serviceRanking = services
@@ -131,6 +169,20 @@ const ReportsView = () => {
     setCustomTo(newTo);
   };
 
+  // Al pasar a "Elegir fechas" se arranca con el período que se estaba mirando
+  const handlePeriodChange = (newPeriod) => {
+    if (newPeriod === "custom") {
+      handleCustomChange(toDateInputValue(from), toDateInputValue(to));
+    }
+    setPeriod(newPeriod);
+  };
+
+  // Tocar una semana del gráfico la elige como rango propio (y se ve por día)
+  const handleWeekClick = (week) => {
+    handleCustomChange(toDateInputValue(week.from), toDateInputValue(week.to));
+    setPeriod("custom");
+  };
+
   return (
     <main className="page">
       <div className="page__content">
@@ -148,7 +200,7 @@ const ReportsView = () => {
               period={period}
               customFrom={customFrom}
               customTo={customTo}
-              onPeriodChange={setPeriod}
+              onPeriodChange={handlePeriodChange}
               onCustomChange={handleCustomChange}
             />
           </div>
@@ -167,9 +219,14 @@ const ReportsView = () => {
           </div>
 
           <section className="card card-body p-3 p-md-4 mb-4">
-            <p className="panel__label">Ingresos</p>
-            <h2 className="panel__title mb-3">Cobrado por día</h2>
-            <DailyChart days={days} />
+            <div className="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-3">
+              <div>
+                <p className="panel__label">Ingresos</p>
+                <h2 className="panel__title">{showWeeks ? "Cobrado por semana" : "Cobrado por día"}</h2>
+              </div>
+              {showWeeks && <span className="text-body-secondary small">Tocá una semana para verla por día</span>}
+            </div>
+            <IncomeChart bars={bars} onBarClick={showWeeks ? handleWeekClick : null} />
           </section>
 
           <div className="row g-4">

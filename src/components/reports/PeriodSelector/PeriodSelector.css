@@ -1,0 +1,14 @@
+/* Ancho fijo: el botón "Elegir fechas" y los dos campos de fecha ocupan el mismo lugar */
+.period-selector__custom {
+  width: 100%;
+}
+
+.period-selector__custom .form-control {
+  min-width: 0;
+}
+
+@media (min-width: 576px) {
+  .period-selector__custom {
+    width: 290px;
+  }
+}
