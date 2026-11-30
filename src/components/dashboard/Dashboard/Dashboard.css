@@ -1,152 +1,33 @@
-/* Mobile first: todo en una columna.
-   768px: hero con la imagen a la derecha y resumen en 4 columnas.
-   1100px: agenda a la izquierda y columna lateral a la derecha. */
-
-.dashboard-page {
-  min-height: 100dvh;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 12px;
-}
-
-/* ===== Hero ===== */
-
-.dashboard-hero {
-  position: relative;
-  min-height: 300px;
-  display: flex;
-  align-items: flex-end;
-  overflow: hidden;
-  border-radius: 18px;
-  background-color: var(--color-hero);
-}
-
-/* En el celular la imagen queda de fondo, apagada para que se lea el texto */
-.dashboard-hero-image {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.3;
-}
-
-.dashboard-hero-content {
-  position: relative;
-  z-index: 1;
-  max-width: 480px;
-  padding: 24px;
-}
-
-.dashboard-hero h1 {
-  margin-bottom: 12px;
-  font-size: clamp(2.3rem, 3.5vw, 3.8rem);
-  font-weight: 600;
-  line-height: 0.98;
-  letter-spacing: -0.05em;
-}
-
-.dashboard-hero h1 span {
-  display: block;
-  color: var(--color-primary);
-}
-
-.dashboard-hero-description {
-  margin-bottom: 18px;
-  color: var(--color-text-soft);
-  font-size: 0.9rem;
-  line-height: 1.5;
-}
-
-/* ===== Resumen ===== */
-
-/* Es una .card: el gap de 1px con fondo de borde dibuja las líneas divisorias */
-.dashboard-summary {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1px;
-  overflow: hidden;
-  background-color: var(--color-border);
-}
-
-/* ===== Paneles ===== */
+/* El Dashboard usa .page y .page-header como el resto de las pantallas.
+   Mobile first: todo en una columna; desde 1100px, agenda a la izquierda y columna lateral. */
 
 .dashboard-content,
 .dashboard-side-column {
   display: grid;
-  gap: 12px;
+  gap: 16px;
+  align-content: start;
 }
 
-/* Los paneles son .card de Bootstrap; acá solo lo propio */
-.dashboard-panel {
-  min-width: 0;
-  padding: 18px 22px;
-}
-
-.panel-label {
-  margin-bottom: 4px;
-  color: var(--color-text-muted);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.panel-header h2 {
-  margin: 0;
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.agenda-link {
+.dashboard-agenda__link {
   padding: 0;
   border: 0;
   color: var(--color-primary);
-  font-size: 0.72rem;
+  font-size: 0.8rem;
+  white-space: nowrap;
 }
 
-.agenda-link:hover {
+.dashboard-agenda__link:hover {
   color: var(--color-primary-hover);
 }
 
 /* Si hay muchos turnos, la lista scrollea dentro del panel */
-.agenda-panel__list {
-  max-height: 340px;
+.dashboard-agenda__list {
+  max-height: 420px;
   overflow-y: auto;
-}
-
-@media (min-width: 768px) {
-  .dashboard-page {
-    padding: 16px 20px;
-  }
-
-  .dashboard-hero {
-    min-height: 260px;
-    align-items: center;
-  }
-
-  /* La imagen ocupa la mitad derecha y se funde con el fondo */
-  .dashboard-hero-image {
-    left: auto;
-    width: 50%;
-    opacity: 1;
-    mask-image: linear-gradient(to right, transparent 0%, black 45%);
-  }
-
-  .dashboard-hero-content {
-    padding: 32px 42px;
-  }
-
-  .dashboard-summary {
-    grid-template-columns: repeat(4, 1fr);
-  }
 }
 
 @media (min-width: 1100px) {
   .dashboard-content {
-    grid-template-columns: minmax(0, 1.6fr) minmax(320px, 0.9fr);
+    grid-template-columns: minmax(0, 1.5fr) minmax(320px, 1fr);
   }
 }

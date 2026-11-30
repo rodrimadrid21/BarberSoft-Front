@@ -102,3 +102,12 @@ export const getDaysBetween = (from, to) => {
   }
   return days;
 };
+
+// Cuánto falta para un horario: "en 25 min" | "en 3 h" | "el dom 20-12"
+export const formatTimeUntil = (dateTime) => {
+  const minutes = Math.round((new Date(dateTime) - new Date()) / 60000);
+
+  if (minutes < 60) return `en ${minutes} min`;
+  if (minutes < 24 * 60) return `en ${Math.floor(minutes / 60)} h`;
+  return `el ${formatDate(dateTime)}`;
+};

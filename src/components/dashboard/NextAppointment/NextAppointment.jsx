@@ -1,50 +1,53 @@
 import { APPOINTMENT_STATUS_LABELS, APPOINTMENT_STATUS_COLORS } from "../../../constants/enums";
-import { formatDate, formatTime } from "../../../utils/dates";
+import { formatTime, formatTimeUntil } from "../../../utils/dates";
 import { formatPrice, softBadge } from "../../../utils/format";
 import "./NextAppointment.css";
 
-// Panel con el próximo turno agendado (o un mensaje si no hay)
-const NextAppointment = ({ appointment, clientName, serviceName }) => {
+// Panel "Ahora mismo": si hay un turno en curso lo muestra con el botón para completarlo (cobrar);
+// si no, muestra el próximo turno y cuánto falta.
+const NextAppointment = ({ appointment, isNow, clientName, serviceName, actionError, onComplete }) => {
   if (!appointment) {
     return (
-      <article className="card card-body dashboard-panel">
-        <p className="panel-label">Próximo turno</p>
-        <p className="next-appointment__empty">No hay turnos próximos agendados.</p>
+      <article className="card card-body p-3 p-md-4">
+        <p className="panel__label">Ahora mismo</p>
+        <p className="next-appointment__empty">No hay turnos en curso ni próximos.</p>
       </article>
     );
   }
 
   const { start, end, totalAmount, status } = appointment;
-  const durationInMinutes = Math.round((new Date(end) - new Date(start)) / 60000);
 
   return (
-    <article className="card card-body dashboard-panel">
-      <p className="panel-label">Próximo turno · {formatDate(start)}</p>
+    <article className={`card card-body p-3 p-md-4 ${isNow ? "next-appointment--now" : ""}`}>
+      <p className="panel__label">{isNow ? "Ahora mismo" : `Próximo turno · ${formatTimeUntil(start)}`}</p>
 
-      <div className="next-appointment__content">
-        <div>
-          <p className="next-appointment__time">{formatTime(start)}</p>
-          <h2 className="next-appointment__client">{clientName}</h2>
-          <span className={softBadge(APPOINTMENT_STATUS_COLORS[status])}>
-            {APPOINTMENT_STATUS_LABELS[status]}
-          </span>
-        </div>
-
-        <div className="next-appointment__details">
-          <div>
-            <span>Duración</span>
-            <strong>{durationInMinutes} min</strong>
-          </div>
-          <div>
-            <span>Servicio</span>
-            <strong>{serviceName}</strong>
-          </div>
-          <div>
-            <span>Monto</span>
-            <strong>{formatPrice(totalAmount)}</strong>
-          </div>
-        </div>
+      <div className="d-flex flex-wrap justify-content-between align-items-baseline column-gap-3">
+        <h2 className="next-appointment__client">{clientName}</h2>
+        <span className="next-appointment__time">
+          {formatTime(start)} – {formatTime(end)}
+        </span>
       </div>
+
+      <div className="d-flex flex-wrap align-items-center gap-2 mt-1">
+        <span className="next-appointment__detail">{serviceName}</span>
+        <span className="next-appointment__amount">{formatPrice(totalAmount)}</span>
+        <span className={softBadge(APPOINTMENT_STATUS_COLORS[status])}>
+          {APPOINTMENT_STATUS_LABELS[status]}
+        </span>
+      </div>
+
+      {actionError && (
+        <div className="alert alert-danger py-2 mt-3 mb-0" role="alert">
+          {actionError}
+        </div>
+      )}
+
+      {isNow && (
+        <button className="btn btn-success btn-sm mt-3 align-self-start" type="button" onClick={() => onComplete(appointment)}>
+          <i className="bi bi-check2-circle me-1" aria-hidden="true" />
+          Completar y cobrar
+        </button>
+      )}
     </article>
   );
 };

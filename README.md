@@ -26,7 +26,9 @@ src/
   components/  un componente por carpeta (.jsx + .css), agrupados por entidad
     common/        Modal, ConfirmModal y DataState (cargando / error / vacío)
     layout/        MainLayout y Sidebar
-    appointments/  agenda de turnos
+    appointments/  agenda de turnos (navegación por día)
+    reports/       reportes del período (calculados a partir de los turnos)
+    settings/      configuración: mi perfil y cambiar contraseña
     clients/  services/  users/  dashboard/  login/
   index.css    variables de colores y estilos compartidos (personalización de Bootstrap)
 ```

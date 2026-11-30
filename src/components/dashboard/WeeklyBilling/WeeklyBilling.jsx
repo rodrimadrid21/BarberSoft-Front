@@ -1,9 +1,9 @@
 import { APPOINTMENT_STATUS } from "../../../constants/enums";
 import { getCurrentWeekDays, isSameDay, isToday, formatWeekday } from "../../../utils/dates";
-import { formatPrice } from "../../../utils/format";
+import { formatPrice, formatCompactPrice } from "../../../utils/format";
 import "./WeeklyBilling.css";
 
-// Lo cobrado en la semana (turnos completados), con una barra por día.
+// Lo cobrado en la semana (turnos completados), con una barra por día y su monto arriba.
 // Todo se calcula a partir de la lista de turnos (estado derivado).
 const WeeklyBilling = ({ appointments }) => {
   const completed = appointments.filter((item) => item.status === APPOINTMENT_STATUS.COMPLETED);
@@ -20,13 +20,14 @@ const WeeklyBilling = ({ appointments }) => {
   const maxTotal = Math.max(...days.map((day) => day.total));
 
   return (
-    <article className="card card-body dashboard-panel weekly-billing">
-      <p className="panel-label">Cobrado esta semana</p>
+    <article className="card card-body p-3 p-md-4 weekly-billing">
+      <p className="panel__label">Cobrado esta semana</p>
       <h2 className="weekly-billing__total">{formatPrice(weekTotal)}</h2>
 
       <div className="weekly-billing__bars">
         {days.map((day) => (
           <div className="weekly-billing__column" key={day.date.toDateString()} title={formatPrice(day.total)}>
+            <span className="weekly-billing__value">{day.total > 0 ? formatCompactPrice(day.total) : ""}</span>
             <div className="weekly-billing__bar-container">
               <div
                 className={`weekly-billing__bar ${isToday(day.date) ? "weekly-billing__bar--today" : ""}`}
