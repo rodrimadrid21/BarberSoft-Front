@@ -39,6 +39,7 @@ const AppointmentCard = ({
         <div className="appointment-card__time">
           <span className="appointment-card__date">{formatDate(start)}</span>
           <strong>{formatTime(start)}</strong>
+          <span className="appointment-card__end">a {formatTime(end)}</span>
         </div>
 
         <div>
@@ -52,10 +53,6 @@ const AppointmentCard = ({
             <span>
               <i className="bi bi-person-badge me-1" aria-hidden="true" />
               {barberName}
-            </span>
-            <span>
-              <i className="bi bi-clock me-1" aria-hidden="true" />
-              hasta {formatTime(end)}
             </span>
             <span className="appointment-card__amount">{formatPrice(totalAmount)}</span>
             <span className={softBadge(APPOINTMENT_STATUS_COLORS[status])}>

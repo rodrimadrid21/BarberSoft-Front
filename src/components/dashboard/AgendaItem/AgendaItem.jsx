@@ -3,10 +3,13 @@ import { softBadge } from "../../../utils/format";
 import "./AgendaItem.css";
 
 // Fila compacta de la "Agenda de hoy" del dashboard
-const AgendaItem = ({ time, clientName, serviceName, status }) => {
+const AgendaItem = ({ time, endTime, clientName, serviceName, status }) => {
   return (
     <div className="agenda-item">
-      <div className="agenda-item__time">{time}</div>
+      <div className="agenda-item__time">
+        {time}
+        <span>a {endTime}</span>
+      </div>
 
       <div className="agenda-item__info">
         <h3>{clientName}</h3>

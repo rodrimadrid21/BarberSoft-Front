@@ -100,6 +100,7 @@ const Dashboard = () => {
                 <AgendaItem
                   key={appointment.id}
                   time={formatTime(appointment.start)}
+                  endTime={formatTime(appointment.end)}
                   clientName={getClientName(appointment.clientId)}
                   serviceName={getServiceName(appointment.serviceId)}
                   status={appointment.status}

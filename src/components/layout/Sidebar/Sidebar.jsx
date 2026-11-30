@@ -29,14 +29,16 @@ const LINK_GROUPS = [
   },
 ];
 
-// Celular: barra de abajo con lo más usado; el "+" va en el medio
+// Celular: barra de abajo con 3 íconos a cada lado del "+", así queda centrado
+// (el tercero de la derecha es el botón de cerrar sesión)
 const MOBILE_LINKS_START = [
   { to: "/dashboard", icon: "bi-house-door", label: "Inicio" },
   { to: "/agenda", icon: "bi-calendar3", label: "Agenda" },
+  { to: "/clients", icon: "bi-person", label: "Clientes" },
 ];
 const MOBILE_LINKS_END = [
-  { to: "/clients", icon: "bi-person", label: "Clientes" },
   { to: "/services", icon: "bi-scissors", label: "Servicios" },
+  { to: "/users", icon: "bi-people", label: "Usuarios" },
 ];
 
 const getLinkClass = ({ isActive }) => (isActive ? "sidebar-link active" : "sidebar-link");
