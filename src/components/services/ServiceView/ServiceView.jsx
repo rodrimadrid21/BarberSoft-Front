@@ -8,7 +8,7 @@ import ServiceList from "../ServiceList/ServiceList";
 import ServiceForm from "../ServiceForm/ServiceForm";
 
 // Vista de /services. Usa los estilos compartidos de index.css
-// (.page, .panel, .stat-card), por eso no tiene .css propio.
+// (.page, .panel), por eso no tiene .css propio.
 const ServiceView = () => {
   const { items: services, loading, error, addItem, editItem, removeItem } = useServices();
   // El barbero solo ve los servicios; Admin y SysAdmin los gestionan
@@ -32,8 +32,6 @@ const ServiceView = () => {
         (activeFilter === "inactive" && !service.isActive)
     )
     .sort((a, b) => Number(b.isActive) - Number(a.isActive) || a.name.localeCompare(b.name, "es"));
-  const activeCount = services.filter((service) => service.isActive).length;
-  const showCount = (count) => (loading || error ? "—" : count);
 
   const openCreateForm = () => {
     setServiceToEdit(null);
@@ -87,32 +85,14 @@ const ServiceView = () => {
           </div>
         </header>
 
-        <div className="row g-3 mb-4">
-          <div className="col-6 col-lg-3">
-            <article className="card card-body h-100 p-4">
-              <p className="stat-card__label">Servicios</p>
-              <h2 className="stat-card__value">{showCount(services.length)}</h2>
-            </article>
-          </div>
-          <div className="col-6 col-lg-3">
-            <article className="card card-body h-100 p-4">
-              <p className="stat-card__label">Activos</p>
-              <h2 className="stat-card__value">{showCount(activeCount)}</h2>
-            </article>
-          </div>
-          <div className="col-6 col-lg-3">
-            <article className="card card-body h-100 p-4">
-              <p className="stat-card__label">Inactivos</p>
-              <h2 className="stat-card__value">{showCount(services.length - activeCount)}</h2>
-            </article>
-          </div>
-        </div>
-
         <section className="card card-body p-3 p-md-4">
           <div className="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4">
             <div>
               <p className="panel__label">Catálogo</p>
-              <h2 className="panel__title">Servicios disponibles</h2>
+              <h2 className="panel__title">
+                Servicios disponibles
+                {!loading && !error && <span className="panel__count"> · {services.length}</span>}
+              </h2>
             </div>
 
             <div className="d-flex flex-column flex-sm-row gap-2">
