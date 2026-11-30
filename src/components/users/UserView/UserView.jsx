@@ -2,13 +2,6 @@ import { useState } from "react";
 import useUsers from "../../../hooks/useUsers";
 import useAuth from "../../../hooks/useAuth";
 import { USER_ROLE } from "../../../constants/enums";
-
-// Títulos de las tarjetas de resumen (cuántos hay de cada rol)
-const ROLE_STATS = [
-  { role: USER_ROLE.BARBER, label: "Barberos" },
-  { role: USER_ROLE.ADMIN, label: "Administradores" },
-  { role: USER_ROLE.SYS_ADMIN, label: "Super administradores" },
-];
 import DataState from "../../common/DataState/DataState";
 import Modal from "../../common/Modal/Modal";
 import ConfirmModal from "../../common/ConfirmModal/ConfirmModal";
@@ -16,7 +9,7 @@ import UserList from "../UserList/UserList";
 import UserForm from "../UserForm/UserForm";
 
 // Vista de /users. Usa los estilos compartidos de index.css
-// (.page, .panel, .stat-card), por eso no tiene .css propio.
+// (.page, .panel), por eso no tiene .css propio.
 const UserView = () => {
   const { items: users, loading, error, addItem, editItem, removeItem } = useUsers();
   const { user: currentUser, isBarber, isSysAdmin, isAdminOrAbove } = useAuth();
@@ -90,25 +83,14 @@ const UserView = () => {
           </div>
         </header>
 
-        {/* Cuántos usuarios hay de cada rol */}
-        <div className="row g-3 mb-4">
-          {ROLE_STATS.map(({ role, label }) => (
-            <div className="col-6 col-lg-3" key={role}>
-              <article className="card card-body h-100 p-4">
-                <p className="stat-card__label">{label}</p>
-                <h2 className="stat-card__value">
-                  {loading || error ? "—" : users.filter((user) => user.role === role).length}
-                </h2>
-              </article>
-            </div>
-          ))}
-        </div>
-
         <section className="card card-body p-3 p-md-4">
           <div className="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4">
             <div>
               <p className="panel__label">Registros</p>
-              <h2 className="panel__title">Todos los usuarios</h2>
+              <h2 className="panel__title">
+                Todos los usuarios
+                {!loading && !error && <span className="panel__count"> · {users.length}</span>}
+              </h2>
             </div>
 
             <input

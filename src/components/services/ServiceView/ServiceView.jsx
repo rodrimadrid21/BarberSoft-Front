@@ -15,6 +15,8 @@ const ServiceView = () => {
   const { isAdminOrAbove } = useAuth();
 
   const [search, setSearch] = useState("");
+  // "all" | "active" | "inactive"
+  const [activeFilter, setActiveFilter] = useState("all");
   const [formOpen, setFormOpen] = useState(false);
   const [serviceToEdit, setServiceToEdit] = useState(null);
   const [serviceToDelete, setServiceToDelete] = useState(null);
@@ -23,6 +25,12 @@ const ServiceView = () => {
   // Activos primero y, dentro de cada grupo, de la A a la Z
   const filteredServices = services
     .filter((service) => service.name.toLowerCase().includes(search.toLowerCase()))
+    .filter(
+      (service) =>
+        activeFilter === "all" ||
+        (activeFilter === "active" && service.isActive) ||
+        (activeFilter === "inactive" && !service.isActive)
+    )
     .sort((a, b) => Number(b.isActive) - Number(a.isActive) || a.name.localeCompare(b.name, "es"));
   const activeCount = services.filter((service) => service.isActive).length;
   const showCount = (count) => (loading || error ? "—" : count);
@@ -107,14 +115,27 @@ const ServiceView = () => {
               <h2 className="panel__title">Servicios disponibles</h2>
             </div>
 
-            <input
-              className="form-control search-input"
-              type="search"
-              placeholder="Buscar servicio..."
-              aria-label="Buscar servicio"
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-            />
+            <div className="d-flex flex-column flex-sm-row gap-2">
+              <select
+                className="form-select"
+                aria-label="Filtrar por estado"
+                value={activeFilter}
+                onChange={(event) => setActiveFilter(event.target.value)}
+              >
+                <option value="all">Todos</option>
+                <option value="active">Activos</option>
+                <option value="inactive">Inactivos</option>
+              </select>
+
+              <input
+                className="form-control search-input"
+                type="search"
+                placeholder="Buscar servicio..."
+                aria-label="Buscar servicio"
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+              />
+            </div>
           </div>
 
           <DataState
@@ -122,8 +143,8 @@ const ServiceView = () => {
             error={error}
             isEmpty={filteredServices.length === 0}
             emptyMessage={
-              search
-                ? "Ningún servicio coincide con la búsqueda."
+              search || activeFilter !== "all"
+                ? "Ningún servicio coincide con los filtros."
                 : "Todavía no hay servicios cargados."
             }
           >
