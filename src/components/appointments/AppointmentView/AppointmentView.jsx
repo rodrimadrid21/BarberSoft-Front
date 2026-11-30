@@ -119,24 +119,25 @@ const AppointmentView = () => {
   return (
     <main className="page">
       <div className="page__content">
-        {/* Con espacio (xl): título a la izquierda y día + "Hoy" + "Nuevo turno" a la derecha.
-            En pantallas más chicas, la barra del día pasa debajo del título. */}
-        <header className="page-header d-flex flex-column flex-xl-row align-items-xl-center justify-content-between gap-3">
-          <div>
-            <p className="page-header__label">Turnos</p>
-            <h1 className="page-header__title">Agenda</h1>
+        {/* El título siempre arriba. Debajo, con espacio (xl): subtítulo a la izquierda y
+            día + "Hoy" + "Nuevo turno" a la derecha; más angosto, todo en columna. */}
+        <header className="page-header">
+          <p className="page-header__label">Turnos</p>
+          <h1 className="page-header__title">Agenda</h1>
+
+          <div className="d-flex flex-column flex-xl-row align-items-xl-center justify-content-between gap-3">
             <p className="page-header__description">
               Agendá turnos, seguí su estado y cobrá al completarlos.
             </p>
-          </div>
 
-          <div className="d-flex flex-column flex-sm-row justify-content-between flex-shrink-0 gap-2">
-            <DayNavigator date={selectedDate} onChange={setSelectedDate} />
+            <div className="d-flex flex-column flex-sm-row justify-content-between flex-shrink-0 gap-2">
+              <DayNavigator date={selectedDate} onChange={setSelectedDate} />
 
-            <button className="btn btn-primary px-4 py-2 text-nowrap" type="button" onClick={openCreateForm} disabled={isLoading}>
-              <i className="bi bi-plus-lg me-2" aria-hidden="true" />
-              Nuevo turno
-            </button>
+              <button className="btn btn-primary px-4 py-2 text-nowrap" type="button" onClick={openCreateForm} disabled={isLoading}>
+                <i className="bi bi-plus-lg me-2" aria-hidden="true" />
+                Nuevo turno
+              </button>
+            </div>
           </div>
         </header>
 
