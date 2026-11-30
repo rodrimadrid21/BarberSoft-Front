@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import useAppointments from "../../../hooks/useAppointments";
 import useClients from "../../../hooks/useClients";
 import useServices from "../../../hooks/useServices";
@@ -24,8 +25,12 @@ const AppointmentView = () => {
 
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
-  const [formOpen, setFormOpen] = useState(false);
   const [appointmentToEdit, setAppointmentToEdit] = useState(null);
+  // El formulario de turno nuevo se abre con ?nuevo=1 en la URL: así lo puede abrir
+  // el botón "+" de la barra del celular desde cualquier pantalla (y "atrás" lo cierra)
+  const [searchParams, setSearchParams] = useSearchParams();
+  const isCreating = searchParams.get("nuevo") === "1";
+  const formOpen = isCreating || appointmentToEdit !== null;
   const [appointmentToCancel, setAppointmentToCancel] = useState(null);
   const [appointmentToDelete, setAppointmentToDelete] = useState(null);
   const [actionError, setActionError] = useState("");
@@ -50,17 +55,16 @@ const AppointmentView = () => {
 
   const openCreateForm = () => {
     setAppointmentToEdit(null);
-    setFormOpen(true);
+    setSearchParams({ nuevo: "1" });
   };
 
   const openEditForm = (appointment) => {
     setAppointmentToEdit(appointment);
-    setFormOpen(true);
   };
 
   const closeForm = () => {
-    setFormOpen(false);
     setAppointmentToEdit(null);
+    setSearchParams({});
   };
 
   const handleSave = async (values) => {
@@ -178,7 +182,8 @@ const AppointmentView = () => {
         </section>
       </div>
 
-      {formOpen && (
+      {/* Se espera a que carguen clientes, servicios y barberos para armar los selects */}
+      {formOpen && !isLoading && (
         <Modal
           label={appointmentToEdit ? "Editar turno" : "Nuevo turno"}
           title={appointmentToEdit ? "Modificar turno" : "Agendar turno"}
