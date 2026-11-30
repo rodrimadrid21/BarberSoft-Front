@@ -20,6 +20,7 @@ La URL se cambia en un solo lugar: `src/api/apiClient.js`.
 ```
 src/
   api/         una función por operación contra el back (listar, obtener, crear, editar, borrar)
+  context/     sesión: AuthContext + AuthProvider (usuario logueado, login, logout, perfil)
   hooks/       custom hooks: useFetch, useForm, useCrud y uno por entidad (useClients, ...)
   constants/   enums del back (roles y estados del turno) con sus etiquetas
   utils/       helpers de fechas, formato y validaciones de formularios
