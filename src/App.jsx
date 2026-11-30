@@ -8,6 +8,7 @@ import ClientView from "./components/clients/ClientView/ClientView";
 import UserView from "./components/users/UserView/UserView";
 import AppointmentView from "./components/appointments/AppointmentView/AppointmentView";
 import ComingSoon from "./components/comingSoon/ComingSoon";
+import SettingsView from "./components/settings/SettingsView/SettingsView";
 
 const App = () => {
   return (
@@ -30,7 +31,7 @@ const App = () => {
         <Route path="/users" element={<UserView />} />
         <Route path="/agenda" element={<AppointmentView />} />
         <Route path="/reports" element={<ComingSoon />} />
-        <Route path="/configuration" element={<ComingSoon />} />
+        <Route path="/configuration" element={<SettingsView />} />
       </Route>
     </Routes>
   );

@@ -34,6 +34,8 @@ const useForm = (initialValues, validate, onSubmit) => {
       await onSubmit(values);
     } catch (error) {
       setErrors({ general: error.message });
+    } finally {
+      // Siempre se apaga: hay formularios que quedan abiertos después de guardar (Configuración)
       setSaving(false);
     }
   };

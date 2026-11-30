@@ -21,3 +21,10 @@ export const clearSession = () => {
   sessionStorage.removeItem("token");
   sessionStorage.removeItem("user");
 };
+
+// Actualiza el usuario guardado (ej. después de editar el perfil),
+// en el mismo lugar donde está la sesión
+export const updateStoredUser = (user) => {
+  const storage = localStorage.getItem("token") ? localStorage : sessionStorage;
+  storage.setItem("user", JSON.stringify(user));
+};

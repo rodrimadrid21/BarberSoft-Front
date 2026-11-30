@@ -100,6 +100,46 @@ export const validateUser = (values, isEditing) => {
   return errors;
 };
 
+// Perfil propio (Configuración)
+export const validateProfile = (values) => {
+  const errors = {};
+  const name = values.name.trim();
+  const email = values.email.trim();
+
+  if (name === "") {
+    errors.name = "Ingresá tu nombre.";
+  } else if (name.length > USER_NAME_MAX) {
+    errors.name = `El nombre no puede superar los ${USER_NAME_MAX} caracteres.`;
+  }
+
+  if (email === "") {
+    errors.email = "Ingresá tu email.";
+  } else if (!isValidEmail(email)) {
+    errors.email = "Ingresá un email válido (ej: juan@email.com).";
+  }
+
+  return errors;
+};
+
+// Cambio de contraseña (Configuración)
+export const validatePasswordChange = (values) => {
+  const errors = {};
+
+  if (values.currentPassword === "") {
+    errors.currentPassword = "Ingresá tu contraseña actual.";
+  }
+
+  if (values.newPassword.length < USER_PASSWORD_MIN) {
+    errors.newPassword = `La contraseña nueva debe tener al menos ${USER_PASSWORD_MIN} caracteres.`;
+  }
+
+  if (values.confirmPassword !== values.newPassword) {
+    errors.confirmPassword = "Las contraseñas no coinciden.";
+  }
+
+  return errors;
+};
+
 // needsBarber: true cuando agenda un Admin o SysAdmin (tienen que elegir el barbero)
 export const validateAppointment = (values, needsBarber) => {
   const errors = {};
