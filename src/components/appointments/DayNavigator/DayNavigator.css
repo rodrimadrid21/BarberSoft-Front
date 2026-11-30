@@ -1,0 +1,66 @@
+.day-navigator__box {
+  position: relative;
+  min-height: 48px;
+  padding: 3px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  background-color: var(--color-surface);
+}
+
+.day-navigator__arrow {
+  color: var(--color-text-muted);
+}
+
+.day-navigator__arrow:hover {
+  color: var(--color-primary);
+  background-color: var(--color-hover);
+}
+
+/* Centro: día escrito + marca "Hoy" */
+.day-navigator__current {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2px 8px;
+  border: 0;
+  border-radius: 6px;
+  color: var(--color-text);
+  background-color: transparent;
+  transition: var(--transition);
+}
+
+.day-navigator__current:hover {
+  background-color: var(--color-hover);
+}
+
+.day-navigator__label {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.day-navigator__label i {
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+}
+
+.day-navigator__today {
+  color: var(--color-primary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* El input del calendario queda invisible debajo del centro (ahí se abre el selector) */
+.day-navigator__input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .day-navigator__box {
+    min-width: 300px;
+  }
+}

@@ -12,11 +12,13 @@ import "./AppointmentCard.css";
 // - Completar (= cobrar): en curso, o agendado cuyo horario ya empezó.
 // - Editar: agendado. Cancelar: agendado o en curso.
 // - Eliminar: solo Admin/SysAdmin (canDelete), y si está cancelado o todavía no empezó.
+// El día solo se muestra con showDate (cuando la búsqueda trae turnos de varios días).
 const AppointmentCard = ({
   appointment,
   clientName,
   serviceName,
   barberName,
+  showDate,
   canDelete,
   onComplete,
   onCancel,
@@ -34,31 +36,29 @@ const AppointmentCard = ({
   const showDelete = canDelete && (isCancelled || (isScheduled && !hasStarted));
 
   return (
-    <article className="card card-body item-card d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
-      <div className="d-flex align-items-center gap-3">
-        <div className="appointment-card__time">
-          <span className="appointment-card__date">{formatDate(start)}</span>
-          <strong>{formatTime(start)}</strong>
-          <span className="appointment-card__end">a {formatTime(end)}</span>
+    <article className="card card-body item-card d-flex flex-column flex-lg-row align-items-lg-center gap-3">
+      <div className="flex-fill">
+        <div className="d-flex flex-wrap align-items-baseline justify-content-between column-gap-3">
+          <h3 className="item-card__title">{clientName}</h3>
+          <span className="appointment-card__time">
+            {showDate && <span className="appointment-card__date">{formatDate(start)} · </span>}
+            {formatTime(start)} – {formatTime(end)}
+          </span>
         </div>
 
-        <div>
-          <h3 className="item-card__title">{clientName}</h3>
-
-          <div className="item-card__detail d-flex flex-wrap align-items-center gap-3">
-            <span>
-              <i className="bi bi-scissors me-1" aria-hidden="true" />
-              {serviceName}
-            </span>
-            <span>
-              <i className="bi bi-person-badge me-1" aria-hidden="true" />
-              {barberName}
-            </span>
-            <span className="appointment-card__amount">{formatPrice(totalAmount)}</span>
-            <span className={softBadge(APPOINTMENT_STATUS_COLORS[status])}>
-              {APPOINTMENT_STATUS_LABELS[status]}
-            </span>
-          </div>
+        <div className="item-card__detail d-flex flex-wrap align-items-center gap-3">
+          <span>
+            <i className="bi bi-scissors me-1" aria-hidden="true" />
+            {serviceName}
+          </span>
+          <span>
+            <i className="bi bi-person-badge me-1" aria-hidden="true" />
+            {barberName}
+          </span>
+          <span className="appointment-card__amount">{formatPrice(totalAmount)}</span>
+          <span className={softBadge(APPOINTMENT_STATUS_COLORS[status])}>
+            {APPOINTMENT_STATUS_LABELS[status]}
+          </span>
         </div>
       </div>
 

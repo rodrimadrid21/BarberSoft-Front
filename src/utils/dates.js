@@ -53,3 +53,31 @@ export const getCurrentWeekDays = () => {
 // "LUN", "MAR"...
 export const formatWeekday = (date) =>
   date.toLocaleDateString("es-AR", { weekday: "short" }).replace(".", "").toUpperCase();
+
+// Date → "2026-12-20" (el formato que usa <input type="date">)
+export const toDateInputValue = (date) =>
+  `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+
+// "2026-12-20" → Date a la medianoche local
+// (new Date("2026-12-20") la interpretaría en UTC y podría caer el día anterior)
+export const fromDateInputValue = (value) => {
+  const [year, month, day] = value.split("-").map(Number);
+  return new Date(year, month - 1, day);
+};
+
+// Mismo día, corrido "days" días (puede ser negativo)
+export const addDays = (date, days) => {
+  const result = new Date(date);
+  result.setDate(result.getDate() + days);
+  return result;
+};
+
+// "Domingo, 20 de diciembre"
+export const formatLongDate = (date) => {
+  const text = date.toLocaleDateString("es-AR", { weekday: "long", day: "numeric", month: "long" });
+  return text.charAt(0).toUpperCase() + text.slice(1);
+};
+
+// "20/12"
+export const formatDayMonth = (date) =>
+  date.toLocaleDateString("es-AR", { day: "2-digit", month: "2-digit" });

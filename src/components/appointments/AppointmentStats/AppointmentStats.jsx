@@ -1,10 +1,10 @@
 import { APPOINTMENT_STATUS } from "../../../constants/enums";
-import { isToday } from "../../../utils/dates";
 import { formatPrice } from "../../../utils/format";
 
-// Números de resumen de la agenda. Todo se calcula a partir de la lista
-// (estado derivado). Cada número es una .card de Bootstrap.
-const AppointmentStats = ({ appointments, unavailable }) => {
+// Números de resumen del día que se está mirando en la agenda.
+// "appointments" ya llega filtrado por ese día; dayLabel es "de hoy" o "del 20/12".
+// Todo se calcula a partir de la lista (estado derivado). Cada número es una .card de Bootstrap.
+const AppointmentStats = ({ appointments, dayLabel, unavailable }) => {
   const countByStatus = (status) => appointments.filter((item) => item.status === status).length;
 
   const totalEarned = appointments
@@ -12,10 +12,13 @@ const AppointmentStats = ({ appointments, unavailable }) => {
     .reduce((total, item) => total + item.totalAmount, 0);
 
   const stats = [
-    { label: "Turnos de hoy", value: appointments.filter((item) => isToday(item.start)).length },
+    {
+      label: `Turnos ${dayLabel}`,
+      value: appointments.filter((item) => item.status !== APPOINTMENT_STATUS.CANCELLED).length,
+    },
     { label: "Agendados", value: countByStatus(APPOINTMENT_STATUS.SCHEDULED) },
     { label: "Completados", value: countByStatus(APPOINTMENT_STATUS.COMPLETED) },
-    { label: "Cobrado", value: formatPrice(totalEarned) },
+    { label: `Cobrado ${dayLabel}`, value: formatPrice(totalEarned) },
   ];
 
   return (

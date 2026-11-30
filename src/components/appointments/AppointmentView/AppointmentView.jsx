@@ -6,9 +6,11 @@ import useServices from "../../../hooks/useServices";
 import useUsers from "../../../hooks/useUsers";
 import useAuth from "../../../hooks/useAuth";
 import { APPOINTMENT_STATUS, APPOINTMENT_STATUS_LABELS, USER_ROLE } from "../../../constants/enums";
+import { isSameDay, isToday, formatDayMonth, toDateInputValue } from "../../../utils/dates";
 import DataState from "../../common/DataState/DataState";
 import Modal from "../../common/Modal/Modal";
 import ConfirmModal from "../../common/ConfirmModal/ConfirmModal";
+import DayNavigator from "../DayNavigator/DayNavigator";
 import AppointmentStats from "../AppointmentStats/AppointmentStats";
 import AppointmentList from "../AppointmentList/AppointmentList";
 import AppointmentForm from "../AppointmentForm/AppointmentForm";
@@ -23,6 +25,8 @@ const AppointmentView = () => {
   const { items: users, loading: loadingUsers, error: errorUsers } = useUsers();
   const { isAdminOrAbove } = useAuth();
 
+  // Día que se está mirando (arranca en hoy)
+  const [selectedDate, setSelectedDate] = useState(() => new Date());
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [appointmentToEdit, setAppointmentToEdit] = useState(null);
@@ -45,13 +49,27 @@ const AppointmentView = () => {
   // Admin y SysAdmin eligen el barbero del turno; para un barbero es él mismo
   const barbers = users.filter((user) => user.role === USER_ROLE.BARBER);
 
-  // Estados derivados: filtro por estado y cliente, ordenados por fecha
-  const filteredAppointments = appointments
+  // Estados derivados (se calculan en cada render):
+  // - los turnos del día elegido (para el resumen y la lista)
+  // - si hay búsqueda, se busca el cliente en TODOS los días ("¿cuándo viene Juan?")
+  const dayAppointments = appointments.filter((appointment) =>
+    isSameDay(appointment.start, selectedDate)
+  );
+  const isSearching = search.trim() !== "";
+  const dayLabel = isToday(selectedDate) ? "de hoy" : `del ${formatDayMonth(selectedDate)}`;
+
+  const filteredAppointments = (isSearching ? appointments : dayAppointments)
     .filter((appointment) => statusFilter === "all" || appointment.status === statusFilter)
     .filter((appointment) =>
-      getClientName(appointment.clientId).toLowerCase().includes(search.toLowerCase())
+      getClientName(appointment.clientId).toLowerCase().includes(search.trim().toLowerCase())
     )
     .sort((a, b) => new Date(a.start) - new Date(b.start));
+
+  const getEmptyMessage = () => {
+    if (isSearching) return "Ningún turno de ese cliente coincide con la búsqueda.";
+    if (statusFilter !== "all") return `No hay turnos con ese estado ${dayLabel}.`;
+    return `No hay turnos ${dayLabel}.`;
+  };
 
   const openCreateForm = () => {
     setAppointmentToEdit(null);
@@ -101,7 +119,8 @@ const AppointmentView = () => {
   return (
     <main className="page">
       <div className="page__content">
-        <header className="page-header d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+        {/* Título arriba y, debajo, la barra con la navegación por día y "Nuevo turno" */}
+        <header className="page-header d-flex flex-column gap-3">
           <div>
             <p className="page-header__label">Turnos</p>
             <h1 className="page-header__title">Agenda</h1>
@@ -110,19 +129,29 @@ const AppointmentView = () => {
             </p>
           </div>
 
-          <button className="btn btn-primary px-4 py-2" type="button" onClick={openCreateForm} disabled={isLoading}>
-            <i className="bi bi-plus-lg me-2" aria-hidden="true" />
-            Nuevo turno
-          </button>
+          <div className="d-flex flex-column flex-sm-row justify-content-between gap-2">
+            <DayNavigator date={selectedDate} onChange={setSelectedDate} />
+
+            <button className="btn btn-primary px-4 py-2 text-nowrap" type="button" onClick={openCreateForm} disabled={isLoading}>
+              <i className="bi bi-plus-lg me-2" aria-hidden="true" />
+              Nuevo turno
+            </button>
+          </div>
         </header>
 
-        <AppointmentStats appointments={appointments} unavailable={isLoading || loadError} />
+        <AppointmentStats
+          appointments={dayAppointments}
+          dayLabel={dayLabel}
+          unavailable={isLoading || loadError}
+        />
 
         <section className="card card-body p-3 p-md-4">
           <div className="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4">
             <div>
-              <p className="panel__label">Agenda</p>
-              <h2 className="panel__title">Todos los turnos</h2>
+              <p className="panel__label">{isSearching ? "Búsqueda" : "Agenda"}</p>
+              <h2 className="panel__title">
+                {isSearching ? "Turnos de todos los días" : `Turnos ${dayLabel}`}
+              </h2>
             </div>
 
             <div className="d-flex flex-column flex-sm-row gap-2">
@@ -161,17 +190,14 @@ const AppointmentView = () => {
             loading={isLoading}
             error={loadError}
             isEmpty={filteredAppointments.length === 0}
-            emptyMessage={
-              search || statusFilter !== "all"
-                ? "Ningún turno coincide con los filtros."
-                : "Todavía no hay turnos agendados."
-            }
+            emptyMessage={getEmptyMessage()}
           >
             <AppointmentList
               appointments={filteredAppointments}
               getClientName={getClientName}
               getServiceName={getServiceName}
               getBarberName={getBarberName}
+              showDate={isSearching}
               canDelete={isAdminOrAbove}
               onComplete={handleComplete}
               onCancel={setAppointmentToCancel}
@@ -194,6 +220,7 @@ const AppointmentView = () => {
             clients={clients}
             services={services}
             barbers={isAdminOrAbove ? barbers : null}
+            defaultDate={toDateInputValue(selectedDate)}
             onSubmit={handleSave}
             onCancel={closeForm}
           />

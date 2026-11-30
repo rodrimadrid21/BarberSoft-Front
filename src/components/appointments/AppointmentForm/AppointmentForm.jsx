@@ -1,26 +1,29 @@
 import useForm from "../../../hooks/useForm";
 import { validateAppointment } from "../../../utils/validations";
-import { toDateTimeInputValue, addMinutes, formatTime } from "../../../utils/dates";
+import { toDateInputValue, addMinutes, formatTime } from "../../../utils/dates";
 import { formatPrice } from "../../../utils/format";
 
 // Alta y reprogramación de turnos. El fin y el monto los calcula el back a
 // partir del servicio; acá solo se muestran como resumen antes de guardar.
 // "barbers" llega solo si agenda un Admin o SysAdmin: ahí hay que elegir el barbero
 // (si agenda un barbero, el back le asigna el turno a él mismo).
+// defaultDate ("2026-12-20"): el día que se está mirando en la agenda, para un turno nuevo.
 // Solo usa clases de Bootstrap, por eso no tiene .css propio.
-const AppointmentForm = ({ appointment, clients, services, barbers, onSubmit, onCancel }) => {
+const AppointmentForm = ({ appointment, clients, services, barbers, defaultDate, onSubmit, onCancel }) => {
   const isEditing = Boolean(appointment);
   const needsBarber = Boolean(barbers);
 
-  // Los selects y el input de fecha trabajan con texto
+  // Los selects y los inputs de día y hora trabajan con texto.
+  // start del back es "2026-12-20T10:00:00": los primeros 10 caracteres son el día y siguen la hora.
   const initialValues = isEditing
     ? {
         clientId: String(appointment.clientId),
         serviceId: String(appointment.serviceId),
         userId: String(appointment.userId),
-        start: toDateTimeInputValue(new Date(appointment.start)),
+        date: appointment.start.slice(0, 10),
+        time: appointment.start.slice(11, 16),
       }
-    : { clientId: "", serviceId: "", userId: "", start: "" };
+    : { clientId: "", serviceId: "", userId: "", date: defaultDate, time: "" };
 
   // Solo servicios activos (en edición también el que ya tenía el turno)
   const availableServices = services.filter(
@@ -31,7 +34,7 @@ const AppointmentForm = ({ appointment, clients, services, barbers, onSubmit, on
     const appointmentData = {
       clientId: Number(values.clientId),
       serviceId: Number(values.serviceId),
-      start: `${values.start}:00`,
+      start: `${values.date}T${values.time}:00`,
     };
 
     return onSubmit(
@@ -47,6 +50,7 @@ const AppointmentForm = ({ appointment, clients, services, barbers, onSubmit, on
 
   // Resumen calculado igual que en el back (estado derivado)
   const selectedService = services.find((service) => service.id === Number(values.serviceId));
+  const start = values.date && values.time ? `${values.date}T${values.time}` : "";
 
   return (
     <form className="d-flex flex-column gap-3" onSubmit={handleSubmit} noValidate>
@@ -121,25 +125,42 @@ const AppointmentForm = ({ appointment, clients, services, barbers, onSubmit, on
         </div>
       )}
 
-      <div>
-        <label className="form-label" htmlFor="appointment-start">
-          Fecha y hora
-        </label>
-        <input
-          className={`form-control ${errors.start ? "is-invalid" : ""}`}
-          id="appointment-start"
-          name="start"
-          type="datetime-local"
-          min={toDateTimeInputValue(new Date())}
-          value={values.start}
-          onChange={handleChange}
-        />
-        {errors.start && <div className="invalid-feedback">{errors.start}</div>}
+      <div className="row g-3">
+        <div className="col-7">
+          <label className="form-label" htmlFor="appointment-date">
+            Día
+          </label>
+          <input
+            className={`form-control ${errors.date ? "is-invalid" : ""}`}
+            id="appointment-date"
+            name="date"
+            type="date"
+            min={toDateInputValue(new Date())}
+            value={values.date}
+            onChange={handleChange}
+          />
+          {errors.date && <div className="invalid-feedback">{errors.date}</div>}
+        </div>
+
+        <div className="col-5">
+          <label className="form-label" htmlFor="appointment-time">
+            Hora
+          </label>
+          <input
+            className={`form-control ${errors.time ? "is-invalid" : ""}`}
+            id="appointment-time"
+            name="time"
+            type="time"
+            value={values.time}
+            onChange={handleChange}
+          />
+          {errors.time && <div className="invalid-feedback">{errors.time}</div>}
+        </div>
       </div>
 
-      {selectedService && values.start && (
+      {selectedService && start && (
         <p className="mb-0 text-body-secondary">
-          Termina a las {formatTime(addMinutes(values.start, selectedService.durationInMinutes))} ·
+          Termina a las {formatTime(addMinutes(start, selectedService.durationInMinutes))} ·
           Total {formatPrice(selectedService.price)}
         </p>
       )}

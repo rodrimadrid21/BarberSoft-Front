@@ -116,11 +116,15 @@ export const validateAppointment = (values, needsBarber) => {
     errors.userId = "Elegí un barbero.";
   }
 
-  // El back no acepta fechas pasadas, ni al crear ni al reprogramar
-  if (values.start === "") {
-    errors.start = "Elegí la fecha y la hora.";
-  } else if (new Date(values.start) < new Date()) {
-    errors.start = "El turno no puede ser en el pasado.";
+  if (values.date === "") {
+    errors.date = "Elegí el día.";
+  }
+
+  // El back no acepta horarios pasados, ni al crear ni al reprogramar
+  if (values.time === "") {
+    errors.time = "Elegí la hora.";
+  } else if (values.date !== "" && new Date(`${values.date}T${values.time}`) < new Date()) {
+    errors.time = "El turno no puede ser en el pasado.";
   }
 
   return errors;
