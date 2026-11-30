@@ -21,6 +21,7 @@
 }
 
 .appointment-card__amount {
+  font-family: var(--font-mono);
   color: var(--color-text);
   font-weight: 600;
 }

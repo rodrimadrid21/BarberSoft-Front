@@ -1,6 +1,6 @@
 /* Se personaliza el modal de Bootstrap cambiando sus variables */
 .app-modal {
-  --bs-modal-bg: var(--color-surface);
+  --bs-modal-bg: var(--color-modal);
   --bs-modal-color: var(--color-text);
   --bs-modal-border-color: var(--color-border);
   --bs-modal-border-radius: var(--radius-lg);
@@ -30,5 +30,7 @@
 .app-modal__title {
   margin: 0;
   font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
   font-size: 1.6rem;
 }

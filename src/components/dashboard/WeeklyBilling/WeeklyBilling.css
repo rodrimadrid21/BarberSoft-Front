@@ -4,6 +4,7 @@
 }
 
 .weekly-billing__total {
+  font-family: var(--font-mono);
   margin-bottom: 0;
   color: var(--color-primary);
   font-size: 1.2rem;
