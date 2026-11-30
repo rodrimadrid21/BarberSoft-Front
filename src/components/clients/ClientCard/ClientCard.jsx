@@ -1,12 +1,12 @@
 import { getInitials } from "../../../utils/format";
 
-// Usa los estilos compartidos .item-card de index.css, por eso no tiene .css propio.
+// Es una .card de Bootstrap con los estilos compartidos .item-card de index.css, por eso no tiene .css propio.
 // "Eliminar" solo se muestra si la vista pasa onDelete (el barbero no puede borrar clientes).
 const ClientCard = ({ client, onEdit, onDelete }) => {
   const { name, phone } = client;
 
   return (
-    <article className="item-card d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+    <article className="card card-body item-card d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
       <div className="d-flex align-items-center gap-3">
         <div className="item-card__avatar">{getInitials(name)}</div>
 

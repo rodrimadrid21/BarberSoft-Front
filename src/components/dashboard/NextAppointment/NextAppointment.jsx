@@ -7,7 +7,7 @@ import "./NextAppointment.css";
 const NextAppointment = ({ appointment, clientName, serviceName }) => {
   if (!appointment) {
     return (
-      <article className="dashboard-panel">
+      <article className="card card-body dashboard-panel">
         <p className="panel-label">Próximo turno</p>
         <p className="next-appointment__empty">No hay turnos próximos agendados.</p>
       </article>
@@ -18,7 +18,7 @@ const NextAppointment = ({ appointment, clientName, serviceName }) => {
   const durationInMinutes = Math.round((new Date(end) - new Date(start)) / 60000);
 
   return (
-    <article className="dashboard-panel">
+    <article className="card card-body dashboard-panel">
       <p className="panel-label">Próximo turno · {formatDate(start)}</p>
 
       <div className="next-appointment__content">

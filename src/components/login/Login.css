@@ -81,13 +81,11 @@
     var(--color-background);
 }
 
+/* Es una .card de Bootstrap; acá solo el ancho, el padding y la sombra */
 .login-card {
   width: 100%;
   max-width: 390px;
   padding: 28px 24px;
-  border: 1px solid var(--color-border);
-  border-radius: 16px;
-  background-color: var(--color-surface);
   box-shadow: var(--shadow-modal);
 }
 

@@ -118,7 +118,7 @@ const AppointmentView = () => {
 
         <AppointmentStats appointments={appointments} unavailable={isLoading || loadError} />
 
-        <section className="panel">
+        <section className="card card-body p-3 p-md-4">
           <div className="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4">
             <div>
               <p className="panel__label">Agenda</p>

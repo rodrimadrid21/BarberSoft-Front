@@ -76,14 +76,14 @@ const ClientView = () => {
 
         <div className="row g-3 mb-4">
           <div className="col-6 col-lg-3">
-            <article className="stat-card">
+            <article className="card card-body h-100 p-4">
               <p className="stat-card__label">Clientes registrados</p>
               <h2 className="stat-card__value">{loading || error ? "—" : clients.length}</h2>
             </article>
           </div>
         </div>
 
-        <section className="panel">
+        <section className="card card-body p-3 p-md-4">
           <div className="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4">
             <div>
               <p className="panel__label">Registros</p>

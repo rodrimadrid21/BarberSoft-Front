@@ -6,7 +6,7 @@ const UserCard = ({ user, onEdit, onDelete }) => {
   const { name, email, role } = user;
 
   return (
-    <article className="item-card d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+    <article className="card card-body item-card d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
       <div className="d-flex align-items-center gap-3">
         <div className="item-card__avatar">{getInitials(name)}</div>
 

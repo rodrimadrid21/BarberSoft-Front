@@ -72,7 +72,7 @@ const Dashboard = () => {
         </div>
       </section>
 
-      <section className="dashboard-summary">
+      <section className="card dashboard-summary">
         <SummaryCard title="Turnos de hoy" value={showValue(todayAppointments.length)} detail="Sin contar cancelados" />
         <SummaryCard title="Completados hoy" value={showValue(completedToday)} detail="Ya atendidos" />
         <SummaryCard title="Clientes" value={showValue(clients.length)} detail="Registrados" />
@@ -80,7 +80,7 @@ const Dashboard = () => {
       </section>
 
       <section className="dashboard-content">
-        <article className="dashboard-panel agenda-panel">
+        <article className="card card-body dashboard-panel agenda-panel">
           <div className="d-flex justify-content-between align-items-center mb-2 panel-header">
             <h2>Agenda de hoy</h2>
 

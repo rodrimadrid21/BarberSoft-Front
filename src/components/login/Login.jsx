@@ -84,7 +84,7 @@ const Login = () => {
       </section>
 
       <section className="login-section">
-        <div className="login-card">
+        <div className="card card-body login-card">
           <div className="login-brand">
             <div className="login-brand-logo">
               B

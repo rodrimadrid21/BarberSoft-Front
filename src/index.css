@@ -47,8 +47,8 @@
   --font-mono: "JetBrains Mono", "SF Mono", monospace;
 
   /* Radios, sombras y transiciones */
-  --border-radius: 14px;
-  --radius-lg: 20px;
+  --border-radius: 0.5rem; /* tarjetas (rounded-3 de la guía) */
+  --radius-lg: 0.75rem; /* modales */
   --shadow-modal: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 40px rgba(245, 158, 11, 0.06);
   --transition: 0.2s ease;
 
@@ -117,6 +117,16 @@ button:focus-visible {
   --bs-btn-disabled-border-color: var(--color-primary);
   --bs-btn-focus-shadow-rgb: 245, 158, 11;
   font-weight: 700;
+}
+
+/* Tarjetas: el componente .card de Bootstrap con la paleta de la guía.
+   Se usa como "card card-body" en paneles, resúmenes y filas de los listados. */
+.card {
+  --bs-card-bg: var(--color-surface);
+  --bs-card-color: var(--color-text);
+  --bs-card-border-color: var(--color-border);
+  --bs-card-border-radius: var(--border-radius);
+  --bs-card-inner-border-radius: var(--border-radius);
 }
 
 /* Botón secundario: transparente, borde tenue y texto claro */
@@ -230,15 +240,7 @@ button:focus-visible {
   color: var(--color-text-muted);
 }
 
-/* Tarjetas de resumen (números) */
-.stat-card {
-  height: 100%;
-  padding: 22px;
-  border: 1px solid var(--color-border);
-  border-radius: 18px;
-  background-color: var(--color-surface);
-}
-
+/* Tarjetas de resumen (números): son .card; acá solo el texto */
 .stat-card__label {
   margin-bottom: 12px;
   color: var(--color-text-muted);
@@ -250,14 +252,7 @@ button:focus-visible {
   font-size: 1.8rem;
 }
 
-/* Panel con el listado */
-.panel {
-  padding: 20px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background-color: var(--color-surface);
-}
-
+/* Panel con el listado: es una .card; acá solo el título */
 .panel__title {
   margin: 0;
   font-size: 1.3rem;
@@ -268,18 +263,16 @@ button:focus-visible {
 }
 
 /* Fila de un listado (ClientCard, ServiceCard, UserCard) */
+/* Es una .card un poco más clara que el panel que la contiene */
 .item-card {
-  padding: 18px;
-  border: 1px solid var(--color-border);
-  border-radius: 15px;
-  background-color: var(--color-card);
+  --bs-card-bg: var(--color-card);
   transition: var(--transition);
 }
 
 .item-card:hover {
+  --bs-card-bg: var(--color-card-hover);
+  --bs-card-border-color: var(--color-border-accent);
   transform: translateY(-2px);
-  border-color: var(--color-border-accent);
-  background-color: var(--color-card-hover);
 }
 
 .item-card__avatar {
@@ -310,10 +303,6 @@ button:focus-visible {
 @media (min-width: 768px) {
   .page {
     padding: 42px;
-  }
-
-  .panel {
-    padding: 28px;
   }
 
   .search-input {

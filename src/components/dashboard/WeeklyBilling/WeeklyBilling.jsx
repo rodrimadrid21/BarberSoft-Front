@@ -20,7 +20,7 @@ const WeeklyBilling = ({ appointments }) => {
   const maxTotal = Math.max(...days.map((day) => day.total));
 
   return (
-    <article className="dashboard-panel weekly-billing">
+    <article className="card card-body dashboard-panel weekly-billing">
       <p className="panel-label">Cobrado esta semana</p>
       <h2 className="weekly-billing__total">{formatPrice(weekTotal)}</h2>
 

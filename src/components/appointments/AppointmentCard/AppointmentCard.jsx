@@ -34,7 +34,7 @@ const AppointmentCard = ({
   const showDelete = canDelete && (isCancelled || (isScheduled && !hasStarted));
 
   return (
-    <article className="item-card d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
+    <article className="card card-body item-card d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
       <div className="d-flex align-items-center gap-3">
         <div className="appointment-card__time">
           <span className="appointment-card__date">{formatDate(start)}</span>

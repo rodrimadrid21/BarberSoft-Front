@@ -59,15 +59,14 @@
   line-height: 1.5;
 }
 
-/* ===== Resumen: el gap de 1px con fondo de borde dibuja las líneas divisorias ===== */
+/* ===== Resumen ===== */
 
+/* Es una .card: el gap de 1px con fondo de borde dibuja las líneas divisorias */
 .dashboard-summary {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1px;
   overflow: hidden;
-  border: 1px solid var(--color-border);
-  border-radius: 16px;
   background-color: var(--color-border);
 }
 
@@ -79,12 +78,10 @@
   gap: 12px;
 }
 
+/* Los paneles son .card de Bootstrap; acá solo lo propio */
 .dashboard-panel {
   min-width: 0;
   padding: 18px 22px;
-  border: 1px solid var(--color-border);
-  border-radius: 16px;
-  background-color: var(--color-surface);
 }
 
 .panel-label {

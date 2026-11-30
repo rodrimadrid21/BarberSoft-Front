@@ -6,7 +6,7 @@ const ServiceCard = ({ service, onEdit, onDelete }) => {
   const { name, durationInMinutes, price, isActive } = service;
 
   return (
-    <article className="item-card d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+    <article className="card card-body item-card d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
       <div className="d-flex align-items-center gap-3">
         <div className="item-card__avatar">
           <i className="bi bi-scissors" aria-hidden="true" />
