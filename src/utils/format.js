@@ -31,3 +31,7 @@ export const formatPrice = (price) => {
     maximumFractionDigits: 2,
   })}`;
 };
+
+// Montos cortos para gráficos: 900 → "$900" | 13000 → "$13k"
+export const formatCompactPrice = (amount) =>
+  amount >= 1000 ? `$${Math.round(amount / 1000)}k` : `$${Math.round(amount)}`;

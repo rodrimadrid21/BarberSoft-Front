@@ -247,9 +247,11 @@ button:focus-visible {
   font-size: 0.88rem;
 }
 
+/* El número no se corta en dos líneas: si es largo (ej. un monto) se achica un poco */
 .stat-card__value {
   margin: 0;
-  font-size: 1.8rem;
+  font-size: clamp(1.3rem, 2.2vw, 1.8rem);
+  white-space: nowrap;
 }
 
 /* Panel con el listado: es una .card; acá solo el título */

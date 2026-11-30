@@ -81,3 +81,24 @@ export const formatLongDate = (date) => {
 // "20/12"
 export const formatDayMonth = (date) =>
   date.toLocaleDateString("es-AR", { day: "2-digit", month: "2-digit" });
+
+// Lunes de la semana de "date", a la medianoche
+export const startOfWeek = (date) => {
+  const monday = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
+  return monday;
+};
+
+export const startOfMonth = (date) => new Date(date.getFullYear(), date.getMonth(), 1);
+
+// Último día del mes (el día 0 del mes siguiente)
+export const endOfMonth = (date) => new Date(date.getFullYear(), date.getMonth() + 1, 0);
+
+// Todos los días entre "from" y "to" (incluidos)
+export const getDaysBetween = (from, to) => {
+  const days = [];
+  for (let day = new Date(from); day <= to; day = addDays(day, 1)) {
+    days.push(day);
+  }
+  return days;
+};

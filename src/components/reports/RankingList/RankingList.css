@@ -1,0 +1,56 @@
+.ranking-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ranking-list__label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+/* Número de puesto en un círculo */
+.ranking-list__position {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  color: var(--color-primary);
+  background-color: var(--color-primary-soft);
+  font-size: 0.72rem;
+}
+
+.ranking-list__value {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ranking-list__track {
+  height: 6px;
+  margin-top: 6px;
+  border-radius: 3px;
+  background-color: var(--color-border);
+}
+
+.ranking-list__bar {
+  height: 100%;
+  border-radius: 3px;
+  background-color: var(--color-primary);
+}
+
+.ranking-list__detail {
+  color: var(--color-text-muted);
+  font-size: 0.78rem;
+}
+
+.ranking-list__empty {
+  color: var(--color-text-muted);
+}
