@@ -119,8 +119,9 @@ const AppointmentView = () => {
   return (
     <main className="page">
       <div className="page__content">
-        {/* Título arriba y, debajo, la barra con la navegación por día y "Nuevo turno" */}
-        <header className="page-header d-flex flex-column gap-3">
+        {/* Con espacio (xl): título a la izquierda y día + "Hoy" + "Nuevo turno" a la derecha.
+            En pantallas más chicas, la barra del día pasa debajo del título. */}
+        <header className="page-header d-flex flex-column flex-xl-row align-items-xl-center justify-content-between gap-3">
           <div>
             <p className="page-header__label">Turnos</p>
             <h1 className="page-header__title">Agenda</h1>
@@ -129,7 +130,7 @@ const AppointmentView = () => {
             </p>
           </div>
 
-          <div className="d-flex flex-column flex-sm-row justify-content-between gap-2">
+          <div className="d-flex flex-column flex-sm-row justify-content-between flex-shrink-0 gap-2">
             <DayNavigator date={selectedDate} onChange={setSelectedDate} />
 
             <button className="btn btn-primary px-4 py-2 text-nowrap" type="button" onClick={openCreateForm} disabled={isLoading}>
