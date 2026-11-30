@@ -1,5 +1,5 @@
 import useForm from "../../../hooks/useForm";
-import { validateClient, isOnlyDigits } from "../../../utils/validations";
+import { validateClient, isValidPhoneText } from "../../../utils/validations";
 
 const EMPTY_CLIENT = { name: "", phone: "" };
 
@@ -19,9 +19,9 @@ const ClientForm = ({ client, onSubmit, onCancel }) => {
     submitClient
   );
 
-  // El teléfono solo acepta números
+  // El teléfono acepta números, "+", espacios y guiones
   const handlePhoneChange = (event) => {
-    if (isOnlyDigits(event.target.value)) {
+    if (isValidPhoneText(event.target.value)) {
       handleChange(event);
     }
   };
@@ -53,8 +53,7 @@ const ClientForm = ({ client, onSubmit, onCancel }) => {
           id="client-phone"
           name="phone"
           type="tel"
-          inputMode="numeric"
-          placeholder="Ej: 1155551234"
+          placeholder="Ej: +54 9 11 5555-1234"
           value={values.phone}
           onChange={handlePhoneChange}
         />

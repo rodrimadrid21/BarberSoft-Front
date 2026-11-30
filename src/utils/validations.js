@@ -2,9 +2,13 @@
 // Cada función recibe los valores del form y devuelve un objeto
 // { campo: "mensaje" } solo con los campos que tienen error.
 
-// true si el texto tiene solo dígitos (o está vacío)
-export const isOnlyDigits = (text) =>
-  !text.split("").some((char) => char < "0" || char > "9");
+// Caracteres válidos en un teléfono: dígitos, "+", espacios y guiones (ej: +54 9 11 5555-1234)
+const PHONE_SYMBOLS = ["+", " ", "-"];
+
+export const isValidPhoneText = (text) =>
+  !text
+    .split("")
+    .some((char) => (char < "0" || char > "9") && !PHONE_SYMBOLS.includes(char));
 
 // Chequeo simple de formato: algo@algo.algo
 export const isValidEmail = (email) => {
@@ -38,7 +42,7 @@ export const validateClient = (values) => {
   if (phone === "") {
     errors.phone = "Ingresá un teléfono.";
   } else if (phone.length > CLIENT_PHONE_MAX) {
-    errors.phone = `El teléfono no puede superar los ${CLIENT_PHONE_MAX} dígitos.`;
+    errors.phone = `El teléfono no puede superar los ${CLIENT_PHONE_MAX} caracteres.`;
   }
 
   return errors;
