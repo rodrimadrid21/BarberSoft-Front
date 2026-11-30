@@ -258,6 +258,12 @@ button:focus-visible {
   font-size: 1.3rem;
 }
 
+/* Cantidad al lado del título del panel ("Todos los clientes · 8") */
+.panel__count {
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
 .search-input {
   width: 100%;
 }
@@ -287,6 +293,24 @@ button:focus-visible {
   font-family: var(--font-display);
   font-size: 1.1rem;
   font-weight: 700;
+}
+
+/* Que un texto largo (ej. un email) no empuje los botones fuera de la tarjeta */
+.item-card__info {
+  min-width: 0;
+}
+
+.item-card__detail {
+  overflow-wrap: anywhere;
+}
+
+/* Tarjeta apagada (ej. servicio inactivo) */
+.item-card--muted {
+  opacity: 0.6;
+}
+
+.item-card--muted:hover {
+  opacity: 1;
 }
 
 .item-card__title {

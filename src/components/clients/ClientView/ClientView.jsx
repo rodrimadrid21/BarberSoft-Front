@@ -8,7 +8,7 @@ import ClientList from "../ClientList/ClientList";
 import ClientForm from "../ClientForm/ClientForm";
 
 // Vista de /clients. Usa los estilos compartidos de index.css
-// (.page, .panel, .stat-card), por eso no tiene .css propio.
+// (.page, .panel), por eso no tiene .css propio.
 const ClientView = () => {
   const { items: clients, loading, error, addItem, editItem, removeItem } = useClients();
   // Solo Admin y SysAdmin pueden borrar clientes
@@ -19,10 +19,13 @@ const ClientView = () => {
   const [clientToEdit, setClientToEdit] = useState(null);
   const [clientToDelete, setClientToDelete] = useState(null);
 
-  // Estado derivado: se calcula en cada render, no hace falta guardarlo en useState
-  const filteredClients = clients.filter((client) =>
-    client.name.toLowerCase().includes(search.toLowerCase())
-  );
+  // Estado derivado: busca por nombre o teléfono y ordena de la A a la Z
+  const filteredClients = clients
+    .filter(
+      (client) =>
+        client.name.toLowerCase().includes(search.toLowerCase()) || client.phone.includes(search)
+    )
+    .sort((a, b) => a.name.localeCompare(b.name, "es"));
 
   const openCreateForm = () => {
     setClientToEdit(null);
@@ -59,42 +62,38 @@ const ClientView = () => {
   return (
     <main className="page">
       <div className="page__content">
-        <header className="page-header d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
-          <div>
-            <p className="page-header__label">Administración</p>
-            <h1 className="page-header__title">Clientes</h1>
+        {/* Igual que la Agenda: el título arriba y, debajo, el subtítulo con el botón */}
+        <header className="page-header">
+          <p className="page-header__label">Administración</p>
+          <h1 className="page-header__title">Clientes</h1>
+
+          <div className="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
             <p className="page-header__description">
               Gestioná los clientes registrados en la barbería.
             </p>
-          </div>
 
-          <button className="btn btn-primary px-4 py-2" type="button" onClick={openCreateForm}>
-            <i className="bi bi-plus-lg me-2" aria-hidden="true" />
-            Nuevo cliente
-          </button>
+            <button className="btn btn-primary px-4 py-2" type="button" onClick={openCreateForm}>
+              <i className="bi bi-plus-lg me-2" aria-hidden="true" />
+              Nuevo cliente
+            </button>
+          </div>
         </header>
-
-        <div className="row g-3 mb-4">
-          <div className="col-6 col-lg-3">
-            <article className="card card-body h-100 p-4">
-              <p className="stat-card__label">Clientes registrados</p>
-              <h2 className="stat-card__value">{loading || error ? "—" : clients.length}</h2>
-            </article>
-          </div>
-        </div>
 
         <section className="card card-body p-3 p-md-4">
           <div className="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4">
             <div>
               <p className="panel__label">Registros</p>
-              <h2 className="panel__title">Todos los clientes</h2>
+              <h2 className="panel__title">
+                Todos los clientes
+                {!loading && !error && <span className="panel__count"> · {clients.length}</span>}
+              </h2>
             </div>
 
             <input
               className="form-control search-input"
               type="search"
-              placeholder="Buscar cliente..."
-              aria-label="Buscar cliente"
+              placeholder="Buscar por nombre o teléfono..."
+              aria-label="Buscar cliente por nombre o teléfono"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
             />

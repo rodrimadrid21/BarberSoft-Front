@@ -5,6 +5,13 @@
 export const softBadge = (color) =>
   `badge rounded-pill bg-${color} bg-opacity-10 text-${color} border border-${color} border-opacity-25`;
 
+// "+54 9 11 5555-1234" → "https://wa.me/5491155551234" (WhatsApp usa solo los dígitos)
+export const getWhatsAppLink = (phone) =>
+  `https://wa.me/${phone
+    .split("")
+    .filter((char) => char >= "0" && char <= "9")
+    .join("")}`;
+
 // "Juan Pérez" → "JP"
 export const getInitials = (name) =>
   name

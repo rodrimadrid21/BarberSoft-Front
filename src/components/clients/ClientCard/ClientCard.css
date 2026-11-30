@@ -1,0 +1,17 @@
+/* Ícono de WhatsApp al lado del teléfono */
+.client-card__whatsapp {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  color: var(--bs-success);
+  background-color: var(--color-success-soft);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.client-card__whatsapp:hover {
+  color: var(--color-text);
+  background-color: var(--bs-success);
+}
