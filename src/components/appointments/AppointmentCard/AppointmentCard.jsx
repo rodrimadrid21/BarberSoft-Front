@@ -7,12 +7,7 @@ import { formatDate, formatTime } from "../../../utils/dates";
 import { formatPrice, softBadge } from "../../../utils/format";
 import "./AppointmentCard.css";
 
-// Los botones siguen las reglas del back:
-// - "En curso" es automático (no hay botón Iniciar).
-// - Completar (= cobrar): en curso, o agendado cuyo horario ya empezó.
-// - Editar: agendado. Cancelar: agendado o en curso.
-// - Eliminar: solo Admin/SysAdmin (canDelete), y si está cancelado o todavía no empezó.
-// El día solo se muestra con showDate (cuando la búsqueda trae turnos de varios días).
+// Botones según las reglas del back ("En curso" es automático)
 const AppointmentCard = ({
   appointment,
   clientName,

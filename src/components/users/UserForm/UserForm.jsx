@@ -3,10 +3,7 @@ import { validateUser } from "../../../utils/validations";
 import { USER_ROLE, USER_ROLE_LABELS } from "../../../constants/enums";
 import useAuth from "../../../hooks/useAuth";
 
-// Alta y edición de usuarios (misma idea que ClientForm).
-// Rol y contraseña solo se piden al crear: el back no cambia el rol.
-// Un Admin solo puede crear barberos; un SysAdmin, cualquier rol.
-// Solo usa clases de Bootstrap, por eso no tiene .css propio.
+// Rol y contraseña solo al crear (el back no cambia el rol)
 const UserForm = ({ user, onSubmit, onCancel }) => {
   const { isSysAdmin } = useAuth();
   const isEditing = Boolean(user);

@@ -3,18 +3,12 @@ import { validateAppointment } from "../../../utils/validations";
 import { toDateInputValue, addMinutes, formatTime } from "../../../utils/dates";
 import { formatPrice } from "../../../utils/format";
 
-// Alta y reprogramación de turnos. El fin y el monto los calcula el back a
-// partir del servicio; acá solo se muestran como resumen antes de guardar.
-// "barbers" llega solo si agenda un Admin o SysAdmin: ahí hay que elegir el barbero
-// (si agenda un barbero, el back le asigna el turno a él mismo).
-// defaultDate ("2026-12-20"): el día que se está mirando en la agenda, para un turno nuevo.
-// Solo usa clases de Bootstrap, por eso no tiene .css propio.
+// end y totalAmount los calcula el back; barbers solo llega para Admin/SysAdmin
 const AppointmentForm = ({ appointment, clients, services, barbers, defaultDate, onSubmit, onCancel }) => {
   const isEditing = Boolean(appointment);
   const needsBarber = Boolean(barbers);
 
-  // Los selects y los inputs de día y hora trabajan con texto.
-  // start del back es "2026-12-20T10:00:00": los primeros 10 caracteres son el día y siguen la hora.
+  // start viene como "2026-12-20T10:00:00"
   const initialValues = isEditing
     ? {
         clientId: String(appointment.clientId),
@@ -25,7 +19,7 @@ const AppointmentForm = ({ appointment, clients, services, barbers, defaultDate,
       }
     : { clientId: "", serviceId: "", userId: "", date: defaultDate, time: "" };
 
-  // Solo servicios activos (en edición también el que ya tenía el turno)
+  // Activos, más el que ya tenía el turno
   const availableServices = services.filter(
     (service) => service.isActive || service.id === appointment?.serviceId
   );
@@ -48,7 +42,6 @@ const AppointmentForm = ({ appointment, clients, services, barbers, defaultDate,
     submitAppointment
   );
 
-  // Resumen calculado igual que en el back (estado derivado)
   const selectedService = services.find((service) => service.id === Number(values.serviceId));
   const start = values.date && values.time ? `${values.date}T${values.time}` : "";
 

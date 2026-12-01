@@ -8,16 +8,13 @@ import {
 } from "../../../utils/dates";
 import "./DayNavigator.css";
 
-// Navegación por día de la agenda: ‹ Domingo, 20 de diciembre ›
-// Tocando el centro se abre el calendario del navegador (<input type="date">),
-// que en el celular es el selector nativo del sistema.
+// El centro abre el calendario del navegador
 const DayNavigator = ({ date, onChange }) => {
   const dateInputRef = useRef(null);
   const showingToday = isToday(date);
 
   const openCalendar = () => {
-    // showPicker abre el calendario; si el navegador no lo soporta o no lo permite,
-    // se enfoca el input como alternativa
+    // Si showPicker falla, se enfoca el input
     try {
       dateInputRef.current.showPicker();
     } catch {
@@ -51,7 +48,7 @@ const DayNavigator = ({ date, onChange }) => {
           {showingToday && <span className="day-navigator__today">Hoy</span>}
         </button>
 
-        {/* Input oculto: solo sirve para abrir el calendario y leer el día elegido */}
+        {/* Oculto: solo abre el calendario */}
         <input
           ref={dateInputRef}
           className="day-navigator__input"

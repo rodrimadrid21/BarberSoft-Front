@@ -4,9 +4,6 @@ import { validatePasswordChange } from "../../../utils/validations";
 
 const EMPTY_PASSWORDS = { currentPassword: "", newPassword: "", confirmPassword: "" };
 
-// Cambiar la contraseña propia. Al terminar, la vista lo vuelve a montar (key)
-// para que los campos queden vacíos, y muestra el mensaje de éxito.
-// Solo usa clases de Bootstrap, por eso no tiene .css propio.
 const PasswordForm = ({ onSaved }) => {
   const { changePassword } = useAuth();
 

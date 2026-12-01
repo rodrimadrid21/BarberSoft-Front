@@ -2,9 +2,7 @@ import { useState } from "react";
 import Modal from "../Modal/Modal";
 import "./ConfirmModal.css";
 
-// Confirmación para acciones que no se pueden deshacer (ej. eliminar).
-// onConfirm puede ser async: mientras corre se deshabilitan los botones,
-// y si falla se muestra el error sin cerrar el modal.
+// onConfirm puede ser async; si falla, muestra el error
 const ConfirmModal = ({ title, confirmText = "Eliminar", onConfirm, onCancel, children }) => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");

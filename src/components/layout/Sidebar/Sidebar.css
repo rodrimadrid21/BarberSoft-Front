@@ -1,5 +1,4 @@
-/* Mobile first: barra fija abajo (solo íconos) con el botón "+" en el medio.
-   Desde 851px: barra lateral con logo, links agrupados por sección y usuario. */
+/* Celular: barra abajo. Desde 851px: barra lateral */
 
 .sidebar {
   position: fixed;
@@ -11,14 +10,12 @@
   background-color: var(--color-sidebar);
 }
 
-/* En el celular solo se ve la barra de abajo */
 .sidebar-header,
 .sidebar-navigation,
 .sidebar-footer {
   display: none;
 }
 
-/* 7 columnas iguales: 3 íconos + el "+" en la del medio + 3 íconos */
 .sidebar-mobile {
   height: 100%;
   display: grid;
@@ -26,8 +23,6 @@
   align-items: center;
   gap: 2px;
 }
-
-/* ===== Links ===== */
 
 .sidebar-link,
 .sidebar-logout {
@@ -80,7 +75,6 @@
   color: var(--color-primary);
 }
 
-/* Marca del link activo: abajo en el celular, a la izquierda en escritorio */
 .sidebar-link.active::before {
   content: "";
   position: absolute;
@@ -101,7 +95,6 @@
   color: var(--color-danger-text);
 }
 
-/* Botón "+" (nuevo turno): círculo ámbar que sobresale de la barra */
 .sidebar-mobile__new {
   width: 54px;
   height: 54px;
@@ -122,8 +115,6 @@
   color: var(--color-on-primary);
   background-color: var(--color-primary-hover);
 }
-
-/* ===== Escritorio ===== */
 
 @media (min-width: 851px) {
   .sidebar {

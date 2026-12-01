@@ -1,8 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap");
 
-/* ===== Identidad visual: los CSS de componentes usan solo estas variables =====
-   El modo oscuro base lo da Bootstrap (data-bs-theme="dark" en index.html);
-   acá se ajusta a la paleta de la marca: carbón + ámbar. */
+/* Los CSS de componentes usan solo estas variables */
 :root {
   /* Fondos y superficies */
   --color-background: #0e0e10;
@@ -41,7 +39,7 @@
   --color-overlay: rgba(10, 10, 12, 0.85);
   --color-hover: rgba(255, 255, 255, 0.04);
 
-  /* Tipografías: Space Grotesk para todo, JetBrains Mono para montos */
+  /* Tipografías */
   --font-body: "Space Grotesk", system-ui, -apple-system, sans-serif;
   --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", "SF Mono", monospace;
@@ -55,7 +53,7 @@
   /* Layout */
   --sidebar-width: 260px;
 
-  /* ===== Bootstrap personalizado con sus propias variables ===== */
+  /* Bootstrap */
   --bs-body-font-family: var(--font-body);
   --bs-body-bg: var(--color-background);
   --bs-body-color: var(--color-text);
@@ -63,7 +61,6 @@
   --bs-border-color: var(--color-border);
   --bs-primary: var(--color-primary);
   --bs-primary-rgb: 245, 158, 11;
-  /* Colores de estado de la guía (los usan text-*, bg-* y border-* de los badges) */
   --bs-success: #10b981;
   --bs-success-rgb: 16, 185, 129;
   --bs-warning: #f59e0b;
@@ -94,14 +91,13 @@ body {
   background-color: var(--color-background);
 }
 
-/* Foco visible con teclado en links y botones propios (accesibilidad) */
+/* Foco visible con teclado */
 a:focus-visible,
 button:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
 
-/* Botón principal dorado */
 .btn-primary {
   --bs-btn-color: var(--color-on-primary);
   --bs-btn-bg: var(--color-primary);
@@ -119,8 +115,6 @@ button:focus-visible {
   font-weight: 700;
 }
 
-/* Tarjetas: el componente .card de Bootstrap con la paleta de la guía.
-   Se usa como "card card-body" en paneles, resúmenes y filas de los listados. */
 .card {
   --bs-card-bg: var(--color-surface);
   --bs-card-color: var(--color-text);
@@ -129,7 +123,6 @@ button:focus-visible {
   --bs-card-inner-border-radius: var(--border-radius);
 }
 
-/* Botón secundario: transparente, borde tenue y texto claro */
 .btn-outline-secondary {
   --bs-btn-color: var(--color-text);
   --bs-btn-border-color: var(--color-border-hover);
@@ -143,7 +136,6 @@ button:focus-visible {
   --bs-btn-disabled-border-color: var(--color-border);
 }
 
-/* Completar turno: verde de la guía */
 .btn-success {
   --bs-btn-bg: var(--bs-success);
   --bs-btn-border-color: var(--bs-success);
@@ -154,7 +146,6 @@ button:focus-visible {
   font-weight: 600;
 }
 
-/* Botón de acciones destructivas (eliminar) */
 .btn-outline-danger {
   --bs-btn-color: var(--color-danger-text);
   --bs-btn-border-color: var(--color-danger);
@@ -167,15 +158,14 @@ button:focus-visible {
   font-weight: 600;
 }
 
-/* Inputs: el modo oscuro de Bootstrap ya los pone oscuros; solo se ajusta el fondo
-   (Bootstrap usa --bs-body-bg, que acá es el fondo de la página) */
+/* Los inputs usan --bs-body-bg como fondo */
 .form-control,
 .form-select {
   --bs-body-bg: var(--color-surface-light);
   --bs-secondary-color: var(--color-placeholder);
 }
 
-/* El color "checked" de Bootstrap viene fijo en azul */
+/* Bootstrap lo trae fijo en azul */
 .form-check-input:checked {
   border-color: var(--color-primary);
   background-color: var(--color-primary);
@@ -192,13 +182,8 @@ button:focus-visible {
   box-shadow: 0 0 0 3px var(--color-primary-soft);
 }
 
-/* =====================================================================
-   Estilos compartidos por las vistas de las entidades
-   (Clientes, Servicios, Usuarios). Mobile first.
-   ===================================================================== */
+/* ===== Estilos compartidos de las vistas ===== */
 
-/* Página: fondo, márgenes y ancho máximo
-   (el espacio para la barra de abajo en el celular lo deja MainLayout) */
 .page {
   min-height: 100vh;
   padding: 26px 16px;
@@ -212,7 +197,6 @@ button:focus-visible {
   margin: 0 auto;
 }
 
-/* Encabezado de la página */
 .page-header {
   margin-bottom: 2rem;
 }
@@ -240,27 +224,23 @@ button:focus-visible {
   color: var(--color-text-muted);
 }
 
-/* Tarjetas de resumen (números): son .card; acá solo el texto */
 .stat-card__label {
   margin-bottom: 12px;
   color: var(--color-text-muted);
   font-size: 0.88rem;
 }
 
-/* El número no se corta en dos líneas: si es largo (ej. un monto) se achica un poco */
 .stat-card__value {
   margin: 0;
   font-size: clamp(1.3rem, 2.2vw, 1.8rem);
   white-space: nowrap;
 }
 
-/* Panel con el listado: es una .card; acá solo el título */
 .panel__title {
   margin: 0;
   font-size: 1.3rem;
 }
 
-/* Cantidad al lado del título del panel ("Todos los clientes · 8") */
 .panel__count {
   color: var(--color-text-muted);
   font-weight: 400;
@@ -270,8 +250,6 @@ button:focus-visible {
   width: 100%;
 }
 
-/* Fila de un listado (ClientCard, ServiceCard, UserCard) */
-/* Es una .card un poco más clara que el panel que la contiene */
 .item-card {
   --bs-card-bg: var(--color-card);
   transition: var(--transition);
@@ -297,7 +275,6 @@ button:focus-visible {
   font-weight: 700;
 }
 
-/* Que un texto largo (ej. un email) no empuje los botones fuera de la tarjeta */
 .item-card__info {
   min-width: 0;
 }
@@ -306,7 +283,6 @@ button:focus-visible {
   overflow-wrap: anywhere;
 }
 
-/* Tarjeta apagada (ej. servicio inactivo) */
 .item-card--muted {
   opacity: 0.6;
 }

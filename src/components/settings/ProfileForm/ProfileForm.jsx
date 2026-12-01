@@ -2,8 +2,6 @@ import useForm from "../../../hooks/useForm";
 import useAuth from "../../../hooks/useAuth";
 import { validateProfile } from "../../../utils/validations";
 
-// Editar nombre y email propios. onSaved avisa a la vista para mostrar el mensaje de éxito.
-// Solo usa clases de Bootstrap, por eso no tiene .css propio.
 const ProfileForm = ({ onSaved }) => {
   const { user, updateProfile } = useAuth();
 

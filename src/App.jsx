@@ -17,7 +17,7 @@ const App = () => {
 
       <Route path="/login" element={<Login />} />
 
-      {/* Todo lo que está adentro de MainLayout necesita sesión */}
+      {/* Rutas que requieren sesión */}
       <Route
         element={
           <ProtectedRoute>

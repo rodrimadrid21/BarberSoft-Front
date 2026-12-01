@@ -3,7 +3,6 @@ import useAuth from "../../../hooks/useAuth";
 import { USER_ROLE_LABELS } from "../../../constants/enums";
 import "./Sidebar.css";
 
-// Escritorio: links agrupados por sección
 const LINK_GROUPS = [
   {
     title: "Operativa",
@@ -29,8 +28,7 @@ const LINK_GROUPS = [
   },
 ];
 
-// Celular: barra de abajo con 3 íconos a cada lado del "+", así queda centrado
-// (el tercero de la derecha es el botón de cerrar sesión)
+// Celular: 3 íconos a cada lado del "+" (el último es cerrar sesión)
 const MOBILE_LINKS_START = [
   { to: "/dashboard", icon: "bi-house-door", label: "Inicio" },
   { to: "/agenda", icon: "bi-calendar3", label: "Agenda" },
@@ -96,7 +94,6 @@ const Sidebar = () => {
       <nav className="sidebar-mobile" aria-label="Navegación">
         {MOBILE_LINKS_START.map(renderLink)}
 
-        {/* Abre la agenda con el formulario de nuevo turno (?nuevo=1) */}
         <Link to="/agenda?nuevo=1" className="sidebar-mobile__new" aria-label="Nuevo turno">
           <i className="bi bi-plus-lg" aria-hidden="true"></i>
         </Link>

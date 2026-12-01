@@ -15,7 +15,7 @@ import AgendaItem from "../AgendaItem/AgendaItem";
 import NextAppointment from "../NextAppointment/NextAppointment";
 import WeeklyBilling from "../WeeklyBilling/WeeklyBilling";
 
-// Pantalla de inicio: lo que pasa hoy. La API ya le devuelve al barbero solo sus turnos.
+// El back ya filtra los turnos del barbero
 const Dashboard = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
@@ -31,7 +31,6 @@ const Dashboard = () => {
   const getClientName = (id) => clients.find((client) => client.id === id)?.name || "Cliente eliminado";
   const getServiceName = (id) => services.find((service) => service.id === id)?.name || "Servicio eliminado";
 
-  // ----- Datos calculados (estado derivado) -----
   const now = new Date();
   const isHappeningNow = (item) =>
     item.status === APPOINTMENT_STATUS.IN_PROGRESS ||
@@ -44,7 +43,7 @@ const Dashboard = () => {
   const completedToday = todayAppointments.filter((item) => item.status === APPOINTMENT_STATUS.COMPLETED);
   const earnedToday = completedToday.reduce((total, item) => total + item.totalAmount, 0);
 
-  // "Ahora mismo": el turno en curso o, si no hay, el próximo agendado
+  // En curso o, si no hay, el próximo
   const currentAppointment = appointments.find(isHappeningNow);
   const nextAppointment = appointments
     .filter((item) => item.status === APPOINTMENT_STATUS.SCHEDULED && new Date(item.start) > now)
@@ -58,7 +57,7 @@ const Dashboard = () => {
     { label: "Cobrado hoy", value: formatPrice(earnedToday) },
   ];
 
-  // Completar = cobrar el turno
+  // Completar = cobrar
   const handleComplete = async (appointment) => {
     setActionError("");
 

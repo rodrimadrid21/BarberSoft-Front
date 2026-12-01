@@ -1,6 +1,5 @@
 import ServiceCard from "../ServiceCard/ServiceCard";
 
-// Solo usa utilidades de Bootstrap, por eso no tiene .css propio
 const ServiceList = ({ services, onEdit, onDelete }) => {
   return (
     <div className="d-flex flex-column gap-3">

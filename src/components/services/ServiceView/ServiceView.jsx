@@ -7,11 +7,8 @@ import ConfirmModal from "../../common/ConfirmModal/ConfirmModal";
 import ServiceList from "../ServiceList/ServiceList";
 import ServiceForm from "../ServiceForm/ServiceForm";
 
-// Vista de /services. Usa los estilos compartidos de index.css
-// (.page, .panel), por eso no tiene .css propio.
 const ServiceView = () => {
   const { items: services, loading, error, addItem, editItem, removeItem } = useServices();
-  // El barbero solo ve los servicios; Admin y SysAdmin los gestionan
   const { isAdminOrAbove } = useAuth();
 
   const [search, setSearch] = useState("");
@@ -21,8 +18,7 @@ const ServiceView = () => {
   const [serviceToEdit, setServiceToEdit] = useState(null);
   const [serviceToDelete, setServiceToDelete] = useState(null);
 
-  // Estados derivados: se calculan en cada render
-  // Activos primero y, dentro de cada grupo, de la A a la Z
+  // Activos primero, después A-Z
   const filteredServices = services
     .filter((service) => service.name.toLowerCase().includes(search.toLowerCase()))
     .filter(
@@ -66,7 +62,6 @@ const ServiceView = () => {
   return (
     <main className="page">
       <div className="page__content">
-        {/* Igual que la Agenda: el título arriba y, debajo, el subtítulo con el botón */}
         <header className="page-header">
           <p className="page-header__label">Administración</p>
           <h1 className="page-header__title">Servicios</h1>

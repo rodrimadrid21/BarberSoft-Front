@@ -15,23 +15,19 @@ import AppointmentStats from "../AppointmentStats/AppointmentStats";
 import AppointmentList from "../AppointmentList/AppointmentList";
 import AppointmentForm from "../AppointmentForm/AppointmentForm";
 
-// Vista de /agenda. Usa los estilos compartidos de index.css, por eso no tiene .css propio.
 const AppointmentView = () => {
   const { items: appointments, loading, error, addItem, editItem, removeItem, changeStatus } =
     useAppointments();
-  // Se necesitan para mostrar nombres y para los selects del formulario
   const { items: clients, loading: loadingClients, error: errorClients } = useClients();
   const { items: services, loading: loadingServices, error: errorServices } = useServices();
   const { items: users, loading: loadingUsers, error: errorUsers } = useUsers();
   const { isAdminOrAbove } = useAuth();
 
-  // Día que se está mirando (arranca en hoy)
   const [selectedDate, setSelectedDate] = useState(() => new Date());
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [appointmentToEdit, setAppointmentToEdit] = useState(null);
-  // El formulario de turno nuevo se abre con ?nuevo=1 en la URL: así lo puede abrir
-  // el botón "+" de la barra del celular desde cualquier pantalla (y "atrás" lo cierra)
+  // ?nuevo=1 abre el form (lo usa el "+" del celular)
   const [searchParams, setSearchParams] = useSearchParams();
   const isCreating = searchParams.get("nuevo") === "1";
   const formOpen = isCreating || appointmentToEdit !== null;
@@ -46,12 +42,9 @@ const AppointmentView = () => {
   const getServiceName = (id) => services.find((service) => service.id === id)?.name || "Servicio eliminado";
   const getBarberName = (id) => users.find((user) => user.id === id)?.name || "Barbero";
 
-  // Admin y SysAdmin eligen el barbero del turno; para un barbero es él mismo
   const barbers = users.filter((user) => user.role === USER_ROLE.BARBER);
 
-  // Estados derivados (se calculan en cada render):
-  // - los turnos del día elegido (para el resumen y la lista)
-  // - si hay búsqueda, se busca el cliente en TODOS los días ("¿cuándo viene Juan?")
+  // Con búsqueda, se busca en todos los días
   const dayAppointments = appointments.filter((appointment) =>
     isSameDay(appointment.start, selectedDate)
   );
@@ -95,7 +88,7 @@ const AppointmentView = () => {
     closeForm();
   };
 
-  // Completar = cobrar el turno (el monto es totalAmount)
+  // Completar = cobrar
   const handleComplete = async (appointment) => {
     setActionError("");
 
@@ -119,8 +112,6 @@ const AppointmentView = () => {
   return (
     <main className="page">
       <div className="page__content">
-        {/* El título siempre arriba. Debajo, con espacio (xl): subtítulo a la izquierda y
-            día + "Hoy" + "Nuevo turno" a la derecha; más angosto, todo en columna. */}
         <header className="page-header">
           <p className="page-header__label">Turnos</p>
           <h1 className="page-header__title">Agenda</h1>
@@ -210,7 +201,7 @@ const AppointmentView = () => {
         </section>
       </div>
 
-      {/* Se espera a que carguen clientes, servicios y barberos para armar los selects */}
+      {/* Espera los datos de los selects */}
       {formOpen && !isLoading && (
         <Modal
           label={appointmentToEdit ? "Editar turno" : "Nuevo turno"}

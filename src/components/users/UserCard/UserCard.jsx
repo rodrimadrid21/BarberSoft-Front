@@ -1,9 +1,6 @@
 import { getInitials, softBadge } from "../../../utils/format";
 import { USER_ROLE_LABELS } from "../../../constants/enums";
 
-// Editar y Eliminar solo se muestran si la vista pasa los callbacks (según permisos).
-// En el celular los botones son solo íconos (el texto aparece desde md).
-// isCurrentUser marca la tarjeta del usuario logueado con "Vos".
 const UserCard = ({ user, isCurrentUser, onEdit, onDelete }) => {
   const { name, email, role } = user;
 

@@ -2,8 +2,6 @@ import { APPOINTMENT_STATUS_LABELS, APPOINTMENT_STATUS_COLORS } from "../../../c
 import { softBadge } from "../../../utils/format";
 import "./AgendaItem.css";
 
-// Fila compacta de la "Agenda de hoy": cliente y horario arriba, servicio y estado abajo
-// (igual que las tarjetas de la Agenda)
 const AgendaItem = ({ time, endTime, clientName, serviceName, status }) => {
   return (
     <div className="agenda-item">

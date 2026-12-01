@@ -1,16 +1,13 @@
 import { useEffect, useState } from "react";
 
-// Pide datos al montar el componente y maneja loading y error.
-// fetchFn tiene que ser una función de src/api/ (referencia estable),
-// así el efecto corre una sola vez.
+// fetchFn debe ser estable (de src/api) para que el efecto corra una vez
 const useFetch = (fetchFn) => {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    // Si el componente se desmonta antes de que llegue la respuesta,
-    // no actualizamos el estado (cleanup del efecto)
+    // Cleanup: no actualizar si ya se desmontó
     let ignore = false;
 
     const loadData = async () => {

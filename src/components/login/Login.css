@@ -1,5 +1,4 @@
-/* Mobile first: solo la tarjeta de login, centrada.
-   Desde 992px: imagen de presentación a la izquierda y login a la derecha. */
+/* Desde 992px se suma la imagen a la izquierda */
 
 .login-page {
   min-height: 100dvh;
@@ -7,8 +6,6 @@
   grid-template-columns: 1fr;
   background-color: var(--color-background);
 }
-
-/* ===== Presentación (solo escritorio) ===== */
 
 .login-presentation {
   display: none;
@@ -22,7 +19,6 @@
   object-fit: cover;
 }
 
-/* Oscurece la imagen desde abajo para que se lea el texto */
 .login-presentation-overlay {
   position: absolute;
   inset: 0;
@@ -69,8 +65,6 @@
   font-weight: 500;
 }
 
-/* ===== Sección del login ===== */
-
 .login-section {
   display: flex;
   align-items: center;
@@ -81,7 +75,6 @@
     var(--color-background);
 }
 
-/* Es una .card de Bootstrap; acá solo el ancho, el padding y la sombra */
 .login-card {
   width: 100%;
   max-width: 390px;
@@ -141,7 +134,6 @@
   font-size: 0.8rem;
 }
 
-/* Los inputs y el checkbox usan los estilos globales de index.css */
 .login-card .form-control {
   min-height: 46px;
 }
@@ -161,8 +153,6 @@
   font-size: 0.66rem;
   text-align: center;
 }
-
-/* ===== Escritorio ===== */
 
 @media (min-width: 992px) {
   .login-page {

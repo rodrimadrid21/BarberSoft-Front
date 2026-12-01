@@ -1,9 +1,7 @@
 import { formatCompactPrice, formatPrice } from "../../../utils/format";
 import "./IncomeChart.css";
 
-// Gráfico de barras hecho con CSS con lo cobrado (por día o por semana).
-// bars: [{ key, label, sublabel?, total, isCurrent }]. La barra más alta ocupa el 100%.
-// Si llega onBarClick, cada barra es un botón (ej. tocar una semana para verla por día).
+// Con onBarClick, cada barra es un botón
 const IncomeChart = ({ bars, onBarClick }) => {
   const maxTotal = Math.max(...bars.map((bar) => bar.total), 0);
 

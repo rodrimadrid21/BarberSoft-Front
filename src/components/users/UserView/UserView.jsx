@@ -8,13 +8,10 @@ import ConfirmModal from "../../common/ConfirmModal/ConfirmModal";
 import UserList from "../UserList/UserList";
 import UserForm from "../UserForm/UserForm";
 
-// Vista de /users. Usa los estilos compartidos de index.css
-// (.page, .panel), por eso no tiene .css propio.
 const UserView = () => {
   const { items: users, loading, error, addItem, editItem, removeItem } = useUsers();
   const { user: currentUser, isBarber, isSysAdmin, isAdminOrAbove } = useAuth();
 
-  // SysAdmin gestiona a todos; Admin solo a los barberos; el barbero solo mira la lista
   const canManage = (user) => isSysAdmin || (isAdminOrAbove && user.role === USER_ROLE.BARBER);
 
   const [search, setSearch] = useState("");
@@ -22,7 +19,6 @@ const UserView = () => {
   const [userToEdit, setUserToEdit] = useState(null);
   const [userToDelete, setUserToDelete] = useState(null);
 
-  // Estado derivado: busca por nombre o email y ordena de la A a la Z
   const filteredUsers = users
     .filter(
       (user) =>
@@ -64,7 +60,6 @@ const UserView = () => {
   return (
     <main className="page">
       <div className="page__content">
-        {/* Igual que la Agenda: el título arriba y, debajo, el subtítulo con el botón */}
         <header className="page-header">
           <p className="page-header__label">Administración</p>
           <h1 className="page-header__title">Usuarios</h1>

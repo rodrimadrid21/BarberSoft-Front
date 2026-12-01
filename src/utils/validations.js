@@ -1,8 +1,5 @@
-// Validaciones de los formularios: mismas reglas que el back.
-// Cada función recibe los valores del form y devuelve un objeto
-// { campo: "mensaje" } solo con los campos que tienen error.
+// Mismas reglas que el back; devuelven { campo: mensaje }
 
-// Caracteres válidos en un teléfono: dígitos, "+", espacios y guiones (ej: +54 9 11 5555-1234)
 const PHONE_SYMBOLS = ["+", " ", "-"];
 
 export const isValidPhoneText = (text) =>
@@ -10,7 +7,7 @@ export const isValidPhoneText = (text) =>
     .split("")
     .some((char) => (char < "0" || char > "9") && !PHONE_SYMBOLS.includes(char));
 
-// Chequeo simple de formato: algo@algo.algo
+// algo@algo.algo
 export const isValidEmail = (email) => {
   const parts = email.split("@");
 
@@ -71,7 +68,7 @@ export const validateService = (values) => {
   return errors;
 };
 
-// En edición no se piden rol ni contraseña (el back no cambia el rol)
+// Al editar no se piden rol ni contraseña
 export const validateUser = (values, isEditing) => {
   const errors = {};
   const name = values.name.trim();
@@ -100,7 +97,6 @@ export const validateUser = (values, isEditing) => {
   return errors;
 };
 
-// Perfil propio (Configuración)
 export const validateProfile = (values) => {
   const errors = {};
   const name = values.name.trim();
@@ -121,7 +117,6 @@ export const validateProfile = (values) => {
   return errors;
 };
 
-// Cambio de contraseña (Configuración)
 export const validatePasswordChange = (values) => {
   const errors = {};
 
@@ -140,7 +135,6 @@ export const validatePasswordChange = (values) => {
   return errors;
 };
 
-// needsBarber: true cuando agenda un Admin o SysAdmin (tienen que elegir el barbero)
 export const validateAppointment = (values, needsBarber) => {
   const errors = {};
 
@@ -160,7 +154,7 @@ export const validateAppointment = (values, needsBarber) => {
     errors.date = "Elegí el día.";
   }
 
-  // El back no acepta horarios pasados, ni al crear ni al reprogramar
+  // El back no acepta horarios pasados
   if (values.time === "") {
     errors.time = "Elegí la hora.";
   } else if (values.date !== "" && new Date(`${values.date}T${values.time}`) < new Date()) {

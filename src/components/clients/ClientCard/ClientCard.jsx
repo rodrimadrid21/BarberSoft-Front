@@ -1,9 +1,6 @@
 import { getInitials, getWhatsAppLink } from "../../../utils/format";
 import "./ClientCard.css";
 
-// Es una .card de Bootstrap con los estilos compartidos .item-card de index.css.
-// En el celular los botones son solo íconos (el texto aparece desde md) para que la tarjeta sea baja.
-// "Eliminar" solo se muestra si la vista pasa onDelete (el barbero no puede borrar clientes).
 const ClientCard = ({ client, onEdit, onDelete }) => {
   const { name, phone } = client;
 

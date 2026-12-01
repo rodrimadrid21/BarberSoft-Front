@@ -1,9 +1,6 @@
 import { useState } from "react";
 
-// Formulario controlado: valores, errores, validación y envío.
-// - validate: función de src/utils/validations.js
-// - onSubmit: recibe los valores ya validados (puede ser async).
-//   Si falla, su mensaje se muestra como error general del formulario.
+// Si onSubmit falla, su mensaje queda como error general
 const useForm = (initialValues, validate, onSubmit) => {
   const [values, setValues] = useState(initialValues);
   const [errors, setErrors] = useState({});
@@ -35,7 +32,7 @@ const useForm = (initialValues, validate, onSubmit) => {
     } catch (error) {
       setErrors({ general: error.message });
     } finally {
-      // Siempre se apaga: hay formularios que quedan abiertos después de guardar (Configuración)
+      // También al guardar bien: hay forms que no se cierran
       setSaving(false);
     }
   };

@@ -16,7 +16,6 @@
   font-weight: 600;
 }
 
-/* Horario a la derecha del nombre, como en la Agenda */
 .agenda-item__time {
   color: var(--color-primary);
   font-family: var(--font-mono);

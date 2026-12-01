@@ -7,8 +7,7 @@ export const getUsers = () => apiRequest(ENDPOINT);
 
 export const getUserById = (id) => apiRequest(`${ENDPOINT}/${id}`);
 
-// Un barbero se crea en POST /user (sin rol).
-// Un Admin o SysAdmin, en POST /user/privileged con el rol (solo lo puede hacer un SysAdmin).
+// Barber → /user; Admin o SysAdmin → /user/privileged
 export const createUser = ({ role, ...user }) =>
   role === USER_ROLE.BARBER
     ? apiRequest(ENDPOINT, {

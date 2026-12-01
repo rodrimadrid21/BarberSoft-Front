@@ -1,4 +1,3 @@
-/* Turno en curso: borde ámbar para que se note */
 .next-appointment--now {
   --bs-card-border-color: var(--color-border-accent);
 }

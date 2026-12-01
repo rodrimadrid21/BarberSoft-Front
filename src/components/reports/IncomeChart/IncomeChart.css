@@ -1,4 +1,3 @@
-/* Si hay muchas barras el gráfico se desplaza de costado */
 .income-chart {
   display: flex;
   align-items: flex-end;
@@ -22,7 +21,6 @@
   background-color: transparent;
 }
 
-/* Barras por semana: se pueden tocar para ver esos días */
 .income-chart__column--clickable {
   cursor: pointer;
   transition: var(--transition);
@@ -48,7 +46,6 @@
   justify-content: center;
 }
 
-/* Barra apagada; la del día o semana actual se resalta en ámbar */
 .income-chart__bar {
   width: 70%;
   max-width: 40px;

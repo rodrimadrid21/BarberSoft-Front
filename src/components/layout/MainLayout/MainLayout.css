@@ -3,14 +3,13 @@
   background-color: var(--color-background);
 }
 
-/* Mobile first: deja lugar abajo para la barra de navegación */
+/* Lugar para la barra de abajo del celular */
 .main-content {
   min-width: 0;
   flex: 1;
   padding-bottom: 76px;
 }
 
-/* En escritorio el contenido arranca donde termina la barra lateral */
 @media (min-width: 851px) {
   .main-content {
     margin-left: var(--sidebar-width);

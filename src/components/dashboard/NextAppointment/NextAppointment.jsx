@@ -3,8 +3,6 @@ import { formatTime, formatTimeUntil } from "../../../utils/dates";
 import { formatPrice, softBadge } from "../../../utils/format";
 import "./NextAppointment.css";
 
-// Panel "Ahora mismo": si hay un turno en curso lo muestra con el botón para completarlo (cobrar);
-// si no, muestra el próximo turno y cuánto falta.
 const NextAppointment = ({ appointment, isNow, clientName, serviceName, actionError, onComplete }) => {
   if (!appointment) {
     return (

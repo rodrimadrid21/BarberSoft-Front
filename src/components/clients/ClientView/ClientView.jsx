@@ -7,11 +7,8 @@ import ConfirmModal from "../../common/ConfirmModal/ConfirmModal";
 import ClientList from "../ClientList/ClientList";
 import ClientForm from "../ClientForm/ClientForm";
 
-// Vista de /clients. Usa los estilos compartidos de index.css
-// (.page, .panel), por eso no tiene .css propio.
 const ClientView = () => {
   const { items: clients, loading, error, addItem, editItem, removeItem } = useClients();
-  // Solo Admin y SysAdmin pueden borrar clientes
   const { isAdminOrAbove } = useAuth();
 
   const [search, setSearch] = useState("");
@@ -19,7 +16,6 @@ const ClientView = () => {
   const [clientToEdit, setClientToEdit] = useState(null);
   const [clientToDelete, setClientToDelete] = useState(null);
 
-  // Estado derivado: busca por nombre o teléfono y ordena de la A a la Z
   const filteredClients = clients
     .filter(
       (client) =>
@@ -42,7 +38,6 @@ const ClientView = () => {
     setClientToEdit(null);
   };
 
-  // Si falla, el error lo muestra el formulario y el modal queda abierto
   const handleSave = async (values) => {
     if (clientToEdit) {
       await editItem(clientToEdit.id, values);
@@ -53,7 +48,6 @@ const ClientView = () => {
     closeForm();
   };
 
-  // Si falla, el error lo muestra ConfirmModal y el modal queda abierto
   const handleDelete = async () => {
     await removeItem(clientToDelete.id);
     setClientToDelete(null);
@@ -62,7 +56,6 @@ const ClientView = () => {
   return (
     <main className="page">
       <div className="page__content">
-        {/* Igual que la Agenda: el título arriba y, debajo, el subtítulo con el botón */}
         <header className="page-header">
           <p className="page-header__label">Administración</p>
           <h1 className="page-header__title">Clientes</h1>

@@ -3,10 +3,7 @@ import { validateClient, isValidPhoneText } from "../../../utils/validations";
 
 const EMPTY_CLIENT = { name: "", phone: "" };
 
-// Sirve para alta y edición: si recibe "client" arranca con sus datos.
-// Se monta cada vez que se abre el modal, así que el estado inicial
-// sale de las props sin necesidad de un useEffect.
-// Solo usa clases de Bootstrap, por eso no tiene .css propio.
+// Se monta al abrir el modal: el estado inicial sale de las props
 const ClientForm = ({ client, onSubmit, onCancel }) => {
   const initialValues = client ? { name: client.name, phone: client.phone } : EMPTY_CLIENT;
 
@@ -19,7 +16,6 @@ const ClientForm = ({ client, onSubmit, onCancel }) => {
     submitClient
   );
 
-  // El teléfono acepta números, "+", espacios y guiones
   const handlePhoneChange = (event) => {
     if (isValidPhoneText(event.target.value)) {
       handleChange(event);

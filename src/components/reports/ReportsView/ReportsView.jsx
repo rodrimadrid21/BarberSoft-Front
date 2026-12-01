@@ -23,7 +23,6 @@ import PeriodSelector from "../PeriodSelector/PeriodSelector";
 import IncomeChart from "../IncomeChart/IncomeChart";
 import RankingList from "../RankingList/RankingList";
 
-// Desde y hasta (a la medianoche) según el período elegido
 const getPeriodRange = (period, customFrom, customTo) => {
   const today = new Date();
 
@@ -36,11 +35,9 @@ const getPeriodRange = (period, customFrom, customTo) => {
   return { from: fromDateInputValue(customFrom), to: fromDateInputValue(customTo) };
 };
 
-// Con más de 14 días el gráfico agrupa por semana
 const MAX_DAILY_BARS = 14;
 
-// Junta los días consecutivos de una misma semana (lunes a domingo) en una barra.
-// La primera y la última semana pueden quedar cortadas por el período elegido.
+// Agrupa los días consecutivos de una misma semana
 const groupByWeek = (days) =>
   days.reduce((weeks, day) => {
     const lastWeek = weeks[weeks.length - 1];
@@ -55,8 +52,7 @@ const groupByWeek = (days) =>
     return weeks;
   }, []);
 
-// Vista de /reports. Todo se calcula en el front a partir de los turnos (estado derivado):
-// la API ya le devuelve al barbero solo sus turnos, así que ve solo sus números.
+// El back ya filtra los turnos del barbero
 const ReportsView = () => {
   const { items: appointments, loading, error } = useAppointments();
   const { items: clients, loading: loadingClients, error: errorClients } = useClients();
@@ -72,7 +68,6 @@ const ReportsView = () => {
   const isLoading = loading || loadingClients || loadingServices || loadingUsers;
   const loadError = error || errorClients || errorServices || errorUsers;
 
-  // ----- Turnos del período -----
   const { from, to } = getPeriodRange(period, customFrom, customTo);
   const periodAppointments = appointments.filter((appointment) => {
     const start = new Date(appointment.start);
@@ -93,7 +88,6 @@ const ReportsView = () => {
     { label: "Cancelaciones", value: `${Math.round(cancelRate)}%` },
   ];
 
-  // ----- Cobrado por día (o por semana si el período es largo) -----
   const days = getDaysBetween(from, to).map((date) => ({
     date,
     total: sumAmounts(completed.filter((item) => isSameDay(item.start, date))),
@@ -117,7 +111,6 @@ const ReportsView = () => {
         isCurrent: isToday(day.date),
       }));
 
-  // ----- Rankings (de mayor a menor) -----
   const serviceRanking = services
     .map((service) => {
       const done = completed.filter((item) => item.serviceId === service.id);
@@ -147,7 +140,6 @@ const ReportsView = () => {
     .filter((item) => item.amount > 0)
     .sort((a, b) => b.amount - a.amount);
 
-  // Clientes que más vinieron (turnos no cancelados)
   const clientRanking = clients
     .map((client) => {
       const visits = periodAppointments.filter(
@@ -169,7 +161,7 @@ const ReportsView = () => {
     setCustomTo(newTo);
   };
 
-  // Al pasar a "Elegir fechas" se arranca con el período que se estaba mirando
+  // Arranca con el período que se estaba mirando
   const handlePeriodChange = (newPeriod) => {
     if (newPeriod === "custom") {
       handleCustomChange(toDateInputValue(from), toDateInputValue(to));
@@ -177,7 +169,6 @@ const ReportsView = () => {
     setPeriod(newPeriod);
   };
 
-  // Tocar una semana del gráfico la elige como rango propio (y se ve por día)
   const handleWeekClick = (week) => {
     handleCustomChange(toDateInputValue(week.from), toDateInputValue(week.to));
     setPeriod("custom");

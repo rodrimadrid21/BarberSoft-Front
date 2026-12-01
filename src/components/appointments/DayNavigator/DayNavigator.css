@@ -16,7 +16,6 @@
   background-color: var(--color-hover);
 }
 
-/* Centro: día escrito + marca "Hoy" */
 .day-navigator__current {
   display: flex;
   flex-direction: column;
@@ -51,7 +50,7 @@
   text-transform: uppercase;
 }
 
-/* El input del calendario queda invisible debajo del centro (ahí se abre el selector) */
+/* Invisible: ahí se abre el calendario */
 .day-navigator__input {
   position: absolute;
   inset: 0;

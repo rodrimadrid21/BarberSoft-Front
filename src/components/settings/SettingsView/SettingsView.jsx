@@ -5,14 +5,12 @@ import { getInitials } from "../../../utils/format";
 import ProfileForm from "../ProfileForm/ProfileForm";
 import PasswordForm from "../PasswordForm/PasswordForm";
 
-// Vista de /configuration: datos de la cuenta propia.
-// Usa los estilos compartidos de index.css, por eso no tiene .css propio.
 const SettingsView = () => {
   const { user } = useAuth();
 
   const [profileSaved, setProfileSaved] = useState(false);
   const [passwordSaved, setPasswordSaved] = useState(false);
-  // Cambiar la key vuelve a montar el formulario de contraseña con los campos vacíos
+  // Cambiar la key remonta el form vacío
   const [passwordFormKey, setPasswordFormKey] = useState(0);
 
   const handlePasswordSaved = () => {

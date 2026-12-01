@@ -26,7 +26,6 @@
   font-size: 0.62rem;
 }
 
-/* Monto del día arriba de la barra */
 .weekly-billing__column .weekly-billing__value {
   min-height: 0.9rem;
   color: var(--color-text-soft);
@@ -41,7 +40,6 @@
   justify-content: center;
 }
 
-/* Barra apagada; la de hoy se resalta en ámbar */
 .weekly-billing__bar {
   width: clamp(12px, 2vw, 24px);
   min-height: 2px;

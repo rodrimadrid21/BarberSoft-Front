@@ -1,11 +1,10 @@
 import { getToken, clearSession } from "../utils/session";
 
-// Único lugar con la URL del back, los headers comunes y el manejo de errores
+// Única puerta hacia el back: URL, token y errores
 const BASE_URL = "https://localhost:7284/api";
 
-// Mensajes conocidos del back traducidos para mostrar al usuario
+// Mensajes del back traducidos
 const BACK_ERROR_MESSAGES = {
-  // Sesión y usuarios
   "Invalid credentials.": "Email o contraseña incorrectos.",
   "Username already exists.": "Ya existe un usuario con ese nombre.",
   "Email already exists.": "Ya existe un usuario con ese email.",
@@ -20,7 +19,6 @@ const BACK_ERROR_MESSAGES = {
   "Name cannot be blank.": "El nombre no puede estar vacío.",
   "Could not change the password. Check your current password.":
     "No se pudo cambiar la contraseña. Revisá la contraseña actual.",
-  // Clientes y servicios
   "Client not found.": "El cliente no existe.",
   "The client has appointments and cannot be deleted.": "El cliente tiene turnos y no se puede eliminar.",
   "Service not found.": "El servicio no existe.",
@@ -28,7 +26,6 @@ const BACK_ERROR_MESSAGES = {
   "The service does not exist or is inactive.": "El servicio no existe o está inactivo.",
   "The service has appointments and cannot be deleted. Deactivate it instead.":
     "El servicio tiene turnos: desactivalo en lugar de eliminarlo.",
-  // Turnos
   "Appointment not found.": "El turno no existe.",
   "Appointments cannot be booked in the past.": "El turno no puede ser en el pasado.",
   "The barber already has an appointment at that time.": "El barbero ya tiene un turno en ese horario.",
@@ -44,7 +41,7 @@ const BACK_ERROR_MESSAGES = {
 };
 
 const translateMessage = (message) => {
-  // Este mensaje trae los estados en el medio ("from X to Y"), no se puede buscar exacto
+  // Trae los estados en el texto: no se puede buscar exacto
   if (message?.startsWith("Cannot change the appointment status")) {
     return "No se puede cambiar el estado del turno.";
   }
@@ -52,13 +49,12 @@ const translateMessage = (message) => {
   return BACK_ERROR_MESSAGES[message] || message;
 };
 
-// Arma el mensaje de error a partir de la respuesta del back ({ message })
 const getErrorMessage = async (response) => {
   try {
     const data = await response.json();
     return translateMessage(data.message || data.title) || `Ocurrió un error (código ${response.status}).`;
   } catch {
-    // 403 de [Authorize(Roles)] llega sin cuerpo
+    // El 403 de [Authorize] llega sin cuerpo
     return response.status === 403
       ? "No tenés permiso para hacer esta acción."
       : `Ocurrió un error (código ${response.status}).`;
@@ -74,17 +70,16 @@ export const apiRequest = async (endpoint, options = {}) => {
       ...options,
       headers: {
         "Content-Type": "application/json",
-        // Todos los endpoints (salvo el login) piden el token
         ...(token && { Authorization: `Bearer ${token}` }),
         ...options.headers,
       },
     });
   } catch {
-    // fetch solo falla así cuando no hay conexión con el back
+    // Sin conexión con el back
     throw new Error("No se pudo conectar con el servidor.");
   }
 
-  // Token vencido (dura 1 hora) o inválido: se cierra la sesión y se vuelve al login
+  // Token vencido o inválido
   if (response.status === 401 && endpoint !== "/auth/login") {
     clearSession();
     window.location.href = "/login";
@@ -96,7 +91,7 @@ export const apiRequest = async (endpoint, options = {}) => {
     throw new Error(message);
   }
 
-  // 204 No Content (por ejemplo, un DELETE) no trae cuerpo
+  // 204 no trae cuerpo
   if (response.status === 204) {
     return null;
   }

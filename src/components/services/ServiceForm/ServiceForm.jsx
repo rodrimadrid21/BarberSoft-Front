@@ -3,8 +3,6 @@ import { validateService } from "../../../utils/validations";
 
 const EMPTY_SERVICE = { name: "", durationInMinutes: "", price: "", isActive: true };
 
-// Alta y edición de servicios (misma idea que ClientForm).
-// Solo usa clases de Bootstrap, por eso no tiene .css propio.
 const ServiceForm = ({ service, onSubmit, onCancel }) => {
   const initialValues = service
     ? {
@@ -15,7 +13,7 @@ const ServiceForm = ({ service, onSubmit, onCancel }) => {
       }
     : EMPTY_SERVICE;
 
-  // Los inputs devuelven texto: se convierten a número antes de enviar
+  // Los inputs devuelven texto
   const submitService = (values) =>
     onSubmit({
       name: values.name.trim(),

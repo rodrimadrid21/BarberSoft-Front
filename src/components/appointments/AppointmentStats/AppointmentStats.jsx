@@ -1,9 +1,7 @@
 import { APPOINTMENT_STATUS } from "../../../constants/enums";
 import { formatPrice } from "../../../utils/format";
 
-// Números de resumen del día que se está mirando en la agenda.
-// "appointments" ya llega filtrado por ese día; dayLabel es "de hoy" o "del 20/12".
-// Todo se calcula a partir de la lista (estado derivado). Cada número es una .card de Bootstrap.
+// appointments ya llega filtrado por el día
 const AppointmentStats = ({ appointments, dayLabel, unavailable }) => {
   const countByStatus = (status) => appointments.filter((item) => item.status === status).length;
 

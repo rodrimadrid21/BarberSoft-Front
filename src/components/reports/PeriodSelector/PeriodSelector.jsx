@@ -1,8 +1,6 @@
 import "./PeriodSelector.css";
 
-// Elegir el período del reporte: tres botones rápidos y un lugar fijo para un rango propio.
-// En ese lugar se ve el botón "Elegir fechas" o, si está elegido, los dos campos de fecha:
-// así el resto de la pantalla no se mueve.
+// Botón o fechas en el mismo lugar: la pantalla no se mueve
 const PRESETS = [
   { id: "week", label: "Esta semana" },
   { id: "month", label: "Este mes" },

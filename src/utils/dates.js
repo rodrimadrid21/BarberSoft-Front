@@ -1,10 +1,8 @@
-// Helpers de fechas. Todas las fechas del back (start/end) pasan por acá.
-// Se trabaja en hora local y se manda al back sin zona horaria
-// ("2026-11-27T16:30:00"), así el turno se guarda con la hora que eligió el usuario.
+// Hora local sin zona horaria, como el back
 
 const pad = (number) => String(number).padStart(2, "0");
 
-// Date → "2026-11-27T16:30" (el formato que usa <input type="datetime-local">)
+// Date → "2026-11-27T16:30"
 export const toDateTimeInputValue = (date) =>
   `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(
     date.getHours()
@@ -38,7 +36,7 @@ export const formatTime = (dateTime) =>
 export const isSameDay = (dateA, dateB) =>
   new Date(dateA).toDateString() === new Date(dateB).toDateString();
 
-// Días de lunes a domingo de la semana actual
+// Lunes a domingo de esta semana
 export const getCurrentWeekDays = () => {
   const monday = new Date();
   monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
@@ -54,18 +52,16 @@ export const getCurrentWeekDays = () => {
 export const formatWeekday = (date) =>
   date.toLocaleDateString("es-AR", { weekday: "short" }).replace(".", "").toUpperCase();
 
-// Date → "2026-12-20" (el formato que usa <input type="date">)
+// Date → "2026-12-20"
 export const toDateInputValue = (date) =>
   `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 
-// "2026-12-20" → Date a la medianoche local
-// (new Date("2026-12-20") la interpretaría en UTC y podría caer el día anterior)
+// new Date("2026-12-20") lo tomaría en UTC
 export const fromDateInputValue = (value) => {
   const [year, month, day] = value.split("-").map(Number);
   return new Date(year, month - 1, day);
 };
 
-// Mismo día, corrido "days" días (puede ser negativo)
 export const addDays = (date, days) => {
   const result = new Date(date);
   result.setDate(result.getDate() + days);
@@ -82,7 +78,6 @@ export const formatLongDate = (date) => {
 export const formatDayMonth = (date) =>
   date.toLocaleDateString("es-AR", { day: "2-digit", month: "2-digit" });
 
-// Lunes de la semana de "date", a la medianoche
 export const startOfWeek = (date) => {
   const monday = new Date(date.getFullYear(), date.getMonth(), date.getDate());
   monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
@@ -91,10 +86,9 @@ export const startOfWeek = (date) => {
 
 export const startOfMonth = (date) => new Date(date.getFullYear(), date.getMonth(), 1);
 
-// Último día del mes (el día 0 del mes siguiente)
+// Día 0 del mes siguiente = último de este
 export const endOfMonth = (date) => new Date(date.getFullYear(), date.getMonth() + 1, 0);
 
-// Todos los días entre "from" y "to" (incluidos)
 export const getDaysBetween = (from, to) => {
   const days = [];
   for (let day = new Date(from); day <= to; day = addDays(day, 1)) {
@@ -103,7 +97,7 @@ export const getDaysBetween = (from, to) => {
   return days;
 };
 
-// Cuánto falta para un horario: "en 25 min" | "en 3 h" | "el dom 20-12"
+// "en 25 min" | "en 3 h" | "el dom 20-12"
 export const formatTimeUntil = (dateTime) => {
   const minutes = Math.round((new Date(dateTime) - new Date()) / 60000);
 

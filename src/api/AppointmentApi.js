@@ -18,7 +18,7 @@ export const updateAppointment = (id, appointment) =>
     body: JSON.stringify(appointment),
   });
 
-// Completar (= cobrar) o cancelar. "En curso" lo pone el back solo.
+// "En curso" lo pone el back solo
 export const changeAppointmentStatus = (id, status) =>
   apiRequest(`${ENDPOINT}/${id}/status`, {
     method: "PUT",

@@ -1,6 +1,4 @@
-// Guarda la sesión (token + usuario) en el navegador.
-// "Recordar sesión" → localStorage (queda al cerrar el navegador).
-// Si no → sessionStorage (se borra al cerrar la pestaña).
+// "Recordar sesión" → localStorage; si no, sessionStorage
 
 export const saveSession = (token, user, remember) => {
   const storage = remember ? localStorage : sessionStorage;
@@ -22,8 +20,7 @@ export const clearSession = () => {
   sessionStorage.removeItem("user");
 };
 
-// Actualiza el usuario guardado (ej. después de editar el perfil),
-// en el mismo lugar donde está la sesión
+// Donde esté guardada la sesión
 export const updateStoredUser = (user) => {
   const storage = localStorage.getItem("token") ? localStorage : sessionStorage;
   storage.setItem("user", JSON.stringify(user));

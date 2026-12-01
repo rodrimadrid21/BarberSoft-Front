@@ -1,4 +1,4 @@
-// Enums del back. En el JSON viajan como texto ("Barber", "Scheduled", ...).
+// En el JSON viajan como texto
 
 export const USER_ROLE = {
   BARBER: "Barber",
@@ -26,7 +26,6 @@ export const APPOINTMENT_STATUS_LABELS = {
   Cancelled: "Cancelado",
 };
 
-// Color de Bootstrap del badge de cada estado (se usa con softBadge de utils/format.js)
 export const APPOINTMENT_STATUS_COLORS = {
   Scheduled: "info",
   InProgress: "warning",

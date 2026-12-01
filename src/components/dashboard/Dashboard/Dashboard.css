@@ -1,6 +1,3 @@
-/* El Dashboard usa .page y .page-header como el resto de las pantallas.
-   Mobile first: todo en una columna; desde 1100px, agenda a la izquierda y columna lateral. */
-
 .dashboard-content,
 .dashboard-side-column {
   display: grid;
@@ -20,7 +17,6 @@
   color: var(--color-primary-hover);
 }
 
-/* Si hay muchos turnos, la lista scrollea dentro del panel */
 .dashboard-agenda__list {
   max-height: 420px;
   overflow-y: auto;

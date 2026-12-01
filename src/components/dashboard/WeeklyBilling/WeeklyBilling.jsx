@@ -3,8 +3,6 @@ import { getCurrentWeekDays, isSameDay, isToday, formatWeekday } from "../../../
 import { formatPrice, formatCompactPrice } from "../../../utils/format";
 import "./WeeklyBilling.css";
 
-// Lo cobrado en la semana (turnos completados), con una barra por día y su monto arriba.
-// Todo se calcula a partir de la lista de turnos (estado derivado).
 const WeeklyBilling = ({ appointments }) => {
   const completed = appointments.filter((item) => item.status === APPOINTMENT_STATUS.COMPLETED);
 
@@ -16,7 +14,6 @@ const WeeklyBilling = ({ appointments }) => {
   }));
 
   const weekTotal = days.reduce((sum, day) => sum + day.total, 0);
-  // El día que más cobró ocupa el 100% de la altura
   const maxTotal = Math.max(...days.map((day) => day.total));
 
   return (

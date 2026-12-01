@@ -1,6 +1,6 @@
 import "./DataState.css";
 
-// Muestra cargando / error / vacío y, si está todo bien, el contenido (children).
+// Cargando, error, vacío o el contenido
 const DataState = ({
   loading,
   error,

@@ -9,7 +9,7 @@ const Login = () => {
   const navigate = useNavigate();
   const { user, login } = useAuth();
 
-  // Inputs no controlados: se leen con useRef recién al enviar
+  // Inputs no controlados
   const emailRef = useRef(null);
   const passwordRef = useRef(null);
   const rememberRef = useRef(null);
@@ -17,7 +17,6 @@ const Login = () => {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  // Si ya hay sesión, no tiene sentido mostrar el login
   if (user) {
     return <Navigate to="/dashboard" replace />;
   }

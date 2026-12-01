@@ -1,8 +1,6 @@
 import "./RankingList.css";
 
-// Ranking con barra de progreso (servicios, barberos, clientes).
-// items: [{ id, label, detail, value, amount }]. "amount" es lo que se compara para el largo
-// de la barra; "value" es el texto que se muestra a la derecha.
+// amount define el largo de la barra; value es el texto
 const RankingList = ({ items, emptyMessage }) => {
   if (items.length === 0) {
     return <p className="ranking-list__empty mb-0">{emptyMessage}</p>;

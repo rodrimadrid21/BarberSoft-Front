@@ -1,8 +1,6 @@
 import { formatPrice, softBadge } from "../../../utils/format";
 import "./ServiceCard.css";
 
-// Editar y Eliminar solo se muestran si la vista pasa los callbacks (el barbero solo ve).
-// En el celular los botones son solo íconos. Los servicios inactivos se ven apagados.
 const ServiceCard = ({ service, onEdit, onDelete }) => {
   const { name, durationInMinutes, price, isActive } = service;
 
