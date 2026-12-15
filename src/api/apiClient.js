@@ -34,8 +34,8 @@ const BACK_ERROR_MESSAGES = {
   "Only scheduled appointments can be rescheduled.": "Solo se pueden reprogramar turnos agendados.",
   "An appointment cannot be completed before it starts.":
     "El turno no se puede completar antes de que empiece.",
-  "The in-progress status is set automatically during the appointment time.":
-    "\"En curso\" se asigna solo durante el horario del turno.",
+  "The status can only be changed to Completed or Cancelled.":
+    "Solo se puede completar o cancelar el turno.",
   "Only cancelled appointments or scheduled ones that have not started can be deleted.":
     "Solo se pueden eliminar turnos cancelados o agendados que no empezaron.",
 };

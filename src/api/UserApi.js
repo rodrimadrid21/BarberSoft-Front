@@ -7,17 +7,12 @@ export const getUsers = () => apiRequest(ENDPOINT);
 
 export const getUserById = (id) => apiRequest(`${ENDPOINT}/${id}`);
 
-// Barber → /user; Admin o SysAdmin → /user/privileged
+// Sin role, el back crea un barbero
 export const createUser = ({ role, ...user }) =>
-  role === USER_ROLE.BARBER
-    ? apiRequest(ENDPOINT, {
-        method: "POST",
-        body: JSON.stringify(user),
-      })
-    : apiRequest(`${ENDPOINT}/privileged`, {
-        method: "POST",
-        body: JSON.stringify({ ...user, role }),
-      });
+  apiRequest(ENDPOINT, {
+    method: "POST",
+    body: JSON.stringify(role === USER_ROLE.BARBER ? user : { ...user, role }),
+  });
 
 export const updateUser = (id, user) =>
   apiRequest(`${ENDPOINT}/${id}`, {
